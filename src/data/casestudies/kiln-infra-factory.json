@@ -1,0 +1,203 @@
+{
+  "name": "kiln-infra-factory",
+  "pushed_at": "2026-11-30T09:46:36Z",
+  "source": "readme-template",
+  "tldr": "Terraform modules for AWS, Azure and GCP with Terragrunt promotion, drift detection, OPA policy, Ansible hardening, a working PKI and a software TPM.",
+  "purpose": "Terraform modules for AWS, Azure and GCP with Terragrunt promotion, drift detection, policy as code, Ansible hardening, a two-tier PKI and a software TPM, each with runnable proof on local containers.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "HCL",
+      "why": "needs input"
+    },
+    {
+      "name": "Shell",
+      "why": "needs input"
+    },
+    {
+      "name": "PowerShell",
+      "why": "needs input"
+    },
+    {
+      "name": "Open Policy Agent",
+      "why": "needs input"
+    },
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "Dockerfile",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "The diagram source is docs/diagrams/architecture.mmd."
+  ],
+  "mermaid": "flowchart LR\n  subgraph repo[\"Repository\"]\n    mods[\"modules/<br/>aws, azure, gcp, secrets\"]\n    live[\"live/dev, stage, prod<br/>Terragrunt units\"]\n    pol[\"policies/<br/>Rego for Terraform and k8s\"]\n    ans[\"ansible/<br/>7 roles\"]\n    pki[\"pki/<br/>OpenSSL CA scripts\"]\n    tpm[\"tpm/<br/>tpm2-tools scripts\"]\n    k8s[\"k8s/base\"]\n  end\n  subgraph local[\"Local containers\"]\n    tb[\"toolbox<br/>pinned IaC and policy tools\"]\n    moto[\"emulator<br/>Moto 5.2.5\"]\n    sw[\"swtpm<br/>software TPM\"]\n    rocky[\"Rocky Linux 10.2 targets\"]\n    kind[\"kind-runner<br/>local only\"]\n  end\n  mods --> live -->|plan, apply, destroy| tb\n  tb -->|S3, SQS, Lambda, IAM, STS| moto\n  pol --> tb\n  ans -->|SSH| rocky\n  pki -->|rotate --deploy| rocky\n  tpm --> sw\n  k8s --> kind",
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "docker compose build toolbox; docker compose up -d emulator\n./scripts/tb.ps1 versions\ndocker compose run --rm --no-deps toolbox bash scripts/test-modules.sh"
+    ],
+    "demo": null
+  },
+  "results": [
+    "Terraform modules: scripts/test-modules.sh: 17 modules: fmt, validate and examples pass. 28 terraform test runs passed, 0 failed",
+    "TFLint: scripts/run-tflint.sh: 34 directories, 0 findings",
+    "Checkov: checkov --config-file .checkov.yaml -d modules -d live: 687 passed, 0 failed, 34 accepted skips each with a written justification",
+    "OPA unit tests: opa test policies/terraform policies/k8s: 34 of 34 passed",
+    "Conftest on HCL: conftest test --parser hcl2 --namespace terraform: 3861 checks passed on modules and live. The bad fixtures produce 12 denials",
+    "Kubernetes: kubeconform, conftest, k8s/kind-apply.sh: 6 resources valid. 72 Conftest checks passed. kind: 7 PASS, pods run as uid 101 on a read-only root filesystem"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "47 test files in the repository, for example modules/aws/cloudfront-static/tests/basic.tftest.hcl and modules/aws/github-oidc/tests/basic.tftest.hcl.",
+    "CI workflows: ci.yml, drift.yml, secrets.yml.",
+    "Last CI run (CI): failure."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [
+    "Planned: deploy the AWS, Azure and GCP modules to real sandbox accounts with OIDC federation.",
+    "Planned: end-to-end Lambda delivery test, KMS customer keys, Lambda code signing.",
+    "Planned: Rocky virtual machine for firewalld, auditd and kernel parameter checks.",
+    "Planned: TPM attestation with endorsement key certificate checks on hardware."
+  ],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "From the README: The diagram source is docs/diagrams/architecture.mmd."
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "The repository has a SECURITY.md with a reporting policy."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "47 test files in the repository, for example modules/aws/cloudfront-static/tests/basic.tftest.hcl and modules/aws/github-oidc/tests/basic.tftest.hcl. CI workflows: ci.yml, drift.yml, secrets.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why HCL and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/kiln-infra-factory/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/kiln-infra-factory/blob/main/modules/aws/cloudfront-static/tests/basic.tftest.hcl",
+      "https://github.com/siiick-brain/kiln-infra-factory/blob/main/modules/aws/github-oidc/tests/basic.tftest.hcl",
+      "https://github.com/siiick-brain/kiln-infra-factory/blob/main/modules/aws/lambda-sqs-consumer/tests/basic.tftest.hcl"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/kiln-infra-factory/blob/main/.github/workflows/ci.yml",
+      "https://github.com/siiick-brain/kiln-infra-factory/blob/main/.github/workflows/drift.yml",
+      "https://github.com/siiick-brain/kiln-infra-factory/blob/main/.github/workflows/secrets.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/kiln-infra-factory/actions/runs/46393715987",
+    "security": "https://github.com/siiick-brain/kiln-infra-factory/blob/main/SECURITY.md"
+  },
+  "checks": {
+    "score": 84,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": false,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": true,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}

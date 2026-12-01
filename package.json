@@ -1,0 +1,37 @@
+{
+  "name": "atelier-portfolio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "sync": "node scripts/sync-github.mjs",
+    "select": "node scripts/select.mjs",
+    "enrich": "node scripts/enrich.mjs",
+    "skills": "node scripts/skills.mjs",
+    "casestudy": "node scripts/casestudy.mjs",
+    "classify": "node scripts/classify.mjs",
+    "pipeline": "npm run sync && npm run select && npm run enrich && npm run media && npm run skills && npm run casestudy && npm run classify",
+    "check": "node scripts/check-selection.mjs",
+    "build": "npm run check && astro check && astro build",
+    "preview": "astro preview",
+    "test:unit": "node --test tests/unit/pipeline.test.mjs",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run test:e2e",
+    "media": "node scripts/media.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.3.0",
+    "astro": "7.4.13",
+    "simple-icons": "16.38.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  }
+}

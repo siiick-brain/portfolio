@@ -1,0 +1,424 @@
+{
+  "version": 2,
+  "name": "AegisGuard",
+  "pushed_at": "2026-10-27T00:42:29Z",
+  "topics": [],
+  "stars": 0,
+  "homepage": null,
+  "languages": {
+    "C++": 76.9,
+    "Python": 15.6,
+    "PowerShell": 5.3,
+    "CMake": 2.2,
+    "Shell": 0.1
+  },
+  "readme": "# AegisGuard\n\nAegisGuard is a C++20 server-side game simulation and protocol validator for authoritative movement and combat.\n\n[![CI](https://github.com/siiick-brain/AegisGuard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/siiick-brain/AegisGuard/actions/workflows/ci.yml)\n[![CodeQL](https://github.com/siiick-brain/AegisGuard/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/siiick-brain/AegisGuard/actions/workflows/codeql.yml)\n\n## Architecture\n\n```mermaid\nflowchart LR\n    subgraph client_boundary[\"Untrusted client boundary\"]\n        Client[\"Game client<br/>movement and FIRE intents\"]\n    end\n    subgraph service_boundary[\"AegisGuard service boundary\"]\n        TLS[\"TLS 1.3 TCP listener<br/>bounded protocol and session checks\"]\n        Sim[\"Authoritative fixed-tick simulation<br/>movement, health and hit validation\"]\n        Detect[\"Protocol and movement signals<br/>observe-only findings\"]\n        Store[\"Bounded session store\"]\n        TLS --> Sim\n        TLS --> Store\n        TLS --> Detect\n    end\n    subgraph operator_boundary[\"Local operator boundary\"]\n        Status[\"HTTPS status and metrics<br/>mTLS protected\"]\n    end\n    Client -->|\"authenticated intents\"| TLS\n    Sim -. \"No game-state replication\" .-> Client\n    Operator[\"Trusted operator\"] --> Status\n```\n\nThe service is a development prototype. It does not provide client-side\nreplication, game login, player provisioning or a complete match lifecycle.\nIntegrate it through one authoritative game-server state and adapt its rules to\nthe target game before deployment.\n\n## What it detects\n\nThe detector records protocol violations. A signal does not establish cheating\nor intent. Invalid traffic is rejected under the existing protocol controls.\nThe detector's applied action remains `observe`; it does not ban players or\napply account-level penalties.\n\n| Cheat type or violation | Signal | Action |\n|---|---|---|\n| Out-of-range movement | `movement_out_of_range` | Reject frame and close connection |\n| Replayed input | `replayed_sequence` | Reject frame and close connection |\n| Excessive per-connection input rate | `movement_rate_exceeded` | Reject frame and close connection |\n| Excessive reported movement speed | `speed_exceeded` | Reject frame and close connection |\n| Teleport-sized reported displacement | `teleport_distance_exceeded` | Reject frame and close connection |\n| Excessive aim rotation rate | `aim_snap_exceeded` | Reject frame and close connection |\n| Excessive shared source-address rate | `ip_rate_exceeded` | Reject frame and close connection |\n| Full pending movement queue | `movement_intent_queue_full` | Reject frame and close connection |\n\nThese are engineering rules with deterministic tests. No real-player false\npositive rate or real-cheat coverage has been measured.\n\n## Quick start\n\nUse CMake 3.25 or newer, Ninja, a C++20 compiler, standalone Asio and OpenSSL\n3.0 or newer with SSL and Crypto libraries. The initial configure fetches\nGoogleTest and RapidCheck. On MSYS2 UCRT64 install the system packages:\n\n```powershell\npacman -S --needed mingw-w64-ucrt-x86_64-asio mingw-w64-ucrt-x86_64-openssl\n```\n\nFrom the repository root in PowerShell, install the Python test tools and build\nthe server:\n\n```powershell\npython -m pip install -r requirements-dev.txt\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug\ncmake --build build --parallel 2\n```\n\nRun the C++ and Python test suites plus the Python linters:\n\n```powershell\nctest --test-dir build --output-on-failure --no-tests=error\n$env:AEGISGUARD_BUILD_DIR = (Resolve-Path .\\build).Path\npython -m pytest -q tests/python\npython -m ruff check .\npython -m mypy tools\n```\n\nProvision local demo certificates outside the repository and start the server:\n\n```powershell\n.\\scripts\\setup-demo-secrets.ps1\n.\\build\\server\\aegisguard_server.exe --config config\\demo.json\n```\n\nThe demo binds to loopback. Keep the server running in that terminal. In a\nsecond terminal run the existing anti-cheat and simulation scenarios:\n\n```powershell\n.\\scripts\\run-scenarios.ps1 -BuildDirectory build\n```\n\nThe scenario script runs existing CTest cases in isolated loopback fixtures.\nIt does not connect a game client to the separately started server.\n\n### Captured scenario output\n\nCaptured from `scripts/run-scenarios.ps1` on the checked-in test build:\n\n```text\nRunning six existing server-authority scenarios.\n1/6 Test  #52: NetworkServiceTest.ForgedPositionRejected ...........................   Passed    0.37 sec\n2/6 Test  #53: NetworkServiceTest.SpeedCheatRejected ...............................   Passed    0.20 sec\n3/6 Test  #54: NetworkServiceTest.TeleportCheatRejected ............................   Passed    0.22 sec\n4/6 Test  #55: NetworkServiceTest.AimSnapCheatRejected .............................   Passed    0.17 sec\n5/6 Test #113: SimulationTest.FireDamagesTheNearestServerOwnedTarget ...............   Passed    0.04 sec\n6/6 Test #117: SimulationTest.RespawnsEliminatedPlayerAtItsServerOwnedSpawnPoint ...   Passed    0.06 sec\n100% tests passed, 0 tests failed out of 6\nTotal Test time (real) =   1.32 sec\n```\n\n## Spatial benchmark\n\n![Quadtree and brute-force query repetitions](benchmarks/results/spatial-query-percentiles.svg)\n\nThe graph shows p50, p95 and p99 from 20 raw repetitions for eight query cases\nwith 10,000 entities. The checked-in benchmark report describes the machine,\nworkloads and command sequence. The Quadtree was slower for the clustered\nwidth-101 query: its p50 was 998.26 microseconds, compared with 52.04\nmicroseconds for the brute-force scan. The graph is a synthetic spatial\nmicrobenchmark, not a game-server performance claim.\n\n## Security controls and limits\n\n- The game listener uses TLS 1.3 and bounded protocol frames.\n- Sessions use server-issued 256-bit credentials with expiry and revocation.\n- Sequence checks and per-connection plus shared per-IP rate limits reject\n  replayed or excessive input.\n- The server owns movement, health and hit results. Client-reported position is\n  used only for anomaly checks.\n- Status and metrics endpoints require a trusted client certificate. The\n  health endpoint is public on its configured listener.\n- Demo credentials and keys are stored outside the repository with\n  user-restricted permissions.\n\nThe service has no production credential issuance, certificate rotation,\nplayer provisioning or state replication. The detector is observe-only and\nhas not been calibrated on real gameplay. Do not expose the current service to\npublic traffic.\n\n## Testing\n\nThe latest recorded complete local CTest run passed 125 of 125 tests. Python\ndiscovery passed 28 tests and two subtests. A fresh coverage build passed the\nsame 125 CTest tests and measured 91.5% line coverage, 81.0% branch coverage\nand 97.5% function coverage for the defined core-source scope. The required\nline and branch thresholds are 90% and 80%.\n\nReproduce the coverage run with the steps in\n[the coverage report](docs/testing/COVERAGE_REPORT.md). For fuzz and sanitizer\nstatus see the [release acceptance checklist](docs/testing/RELEASE_ACCEPTANCE.md).\nThe local scenario command above exercises six existing anti-cheat and\nserver-simulation cases.\n\n## Project layout\n\n| Path | Purpose |\n|---|---|\n| `server/include/aegisguard` | Public C++ interfaces |\n| `server/src` | Simulation, protocol and service implementations |\n| `tests/unit` | Unit and network integration tests |\n| `tests/property` | Property-based tests |\n| `tests/fuzz` | Fuzz targets and regression inputs |\n| `tests/python` | Python utility and server smoke tests |\n| `tools` | Offline movement evaluation and benchmark utilities |\n| `benchmarks/results` | Captured benchmark inputs and graph |\n| `docs` | Architecture, protocol, security and test documentation |\n| `scripts` | Local provisioning, style and scenario checks |\n\n## Roadmap\n\n### Planned\n\n- Integrate with a specific game's server loop, player lifecycle and replication path.\n- Match movement, combat, collision, respawn and match rules to the target game.\n- Add outbound state replication and client-facing acknowledgments through the\n  selected game's existing network protocol.\n- Define production credential issuance and certificate provisioning plus\n  rotation before any public deployment.\n- Evaluate detection thresholds against representative, consented gameplay data.\n- Verify load, soak, recovery, sanitizer, fuzzing and container security checks\n  on supported release environments.\n- Define telemetry retention and deletion controls before collecting persistent\n  player data.\n\nThe detailed list is in the [roadmap](docs/roadmap.md). Server-side health and\nhit validation are implemented; connecting those systems to a specific game\nremains planned.\n\n## License\n\nMIT. See [LICENSE](LICENSE).\n",
+  "readmeFile": "README.md",
+  "headings": [
+    "AegisGuard",
+    "Architecture",
+    "What it detects",
+    "Quick start",
+    "Captured scenario output",
+    "Spatial benchmark",
+    "Security controls and limits",
+    "Testing",
+    "Project layout",
+    "Roadmap",
+    "Planned",
+    "License"
+  ],
+  "files": [
+    ".github/CODEOWNERS",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    ".github/ISSUE_TEMPLATE/feature_request.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/scorecard.yml",
+    ".gitignore",
+    "benchmarks/CMakeLists.txt",
+    "benchmarks/results/spatial-gcc-15.2.0.json",
+    "benchmarks/results/spatial-query-percentiles.svg",
+    "benchmarks/results/spatial-query-raw-gcc-15.2.0.json",
+    "benchmarks/spatial_benchmark.cpp",
+    "CHANGELOG.md",
+    "CMakeLists.txt",
+    "CODE_OF_CONDUCT.md",
+    "config/demo.json",
+    "CONTRIBUTING.md",
+    "docker-compose.yml",
+    "docs/architecture/overview.md",
+    "docs/detection/movement-statistics.md",
+    "docs/detection/rule-detection.md",
+    "docs/operations/ci-and-supply-chain.md",
+    "docs/operations/cloudflare.md",
+    "docs/operations/container-deployment.md",
+    "docs/operations/spatial-benchmarks.md",
+    "docs/protocol.md",
+    "docs/README.md",
+    "docs/requirements-matrix.md",
+    "docs/roadmap.md",
+    "docs/security/application-security-checklist.md",
+    "docs/security/owasp-assessment.md",
+    "docs/security/requirements-verification.md",
+    "docs/telemetry/replay.md",
+    "docs/testing/COVERAGE_REPORT.md",
+    "docs/testing/KNOWN_FAILURES.md",
+    "docs/testing/ML_EVALUATION.md",
+    "docs/testing/MUTATION_TESTING.md",
+    "docs/testing/PERFORMANCE_TEST_PLAN.md",
+    "docs/testing/PROPERTY_TESTING.md",
+    "docs/testing/PROTOCOL_FUZZING.md",
+    "docs/testing/RELEASE_ACCEPTANCE.md",
+    "docs/testing/RESILIENCE_TEST_PLAN.md",
+    "docs/testing/SECURITY_TEST_PLAN.md",
+    "docs/testing/TEST_CATALOG.md",
+    "docs/testing/TEST_ENVIRONMENT.md",
+    "docs/testing/TEST_MATRIX.md",
+    "docs/testing/TEST_STRATEGY.md",
+    "docs/threat-model/stride.md",
+    "LICENSE",
+    "pyproject.toml",
+    "README.md",
+    "requirements-dev.txt",
+    "scripts/check-style.ps1",
+    "scripts/hooks/commit-msg",
+    "scripts/mutation-test.ps1",
+    "scripts/run-scenarios.ps1",
+    "scripts/setup-demo-secrets.ps1",
+    "SECURITY.md",
+    "server/CMakeLists.txt",
+    "server/src/ip_rate_limiter.cpp",
+    "server/src/main.cpp",
+    "server/src/movement_anomaly.cpp",
+    "server/src/movement_statistics.cpp",
+    "server/src/network_service.cpp",
+    "server/src/protocol.cpp",
+    "server/src/quadtree.cpp",
+    "server/src/replay_session.cpp",
+    "server/src/rule_detector.cpp",
+    "server/src/server_config.cpp",
+    "server/src/session_store.cpp",
+    "server/src/simulation.cpp",
+    "tests/CMakeLists.txt",
+    "tests/fuzz/config_fuzz.cpp",
+    "tests/fuzz/decoder_fuzz.cpp",
+    "tests/fuzz/frame.dict",
+    "tests/fuzz/fuzz_regression_test.cpp",
+    "tests/fuzz/hello_fuzz.cpp",
+    "tests/fuzz/protocol_fuzz.cpp",
+    "tests/mutation/mutations.json",
+    "tests/property/protocol_property_test.cpp",
+    "tests/property/quadtree_property_test.cpp",
+    "tests/property/rate_limit_property_test.cpp",
+    "tests/property/session_state_property_test.cpp",
+    "tests/python/test_ml_evaluation.py",
+    "tests/python/test_render_benchmark_graph.py",
+    "tests/python/test_sanitize_benchmark_json.py",
+    "tests/python/test_server_smoke.py",
+    "tests/python/test_tool_properties.py",
+    "tests/unit/intent_queue_test.cpp",
+    "tests/unit/ip_rate_limiter_test.cpp",
+    "tests/unit/json_log_probe.cpp",
+    "tests/unit/movement_anomaly_test.cpp",
+    "tests/unit/movement_statistics_test.cpp",
+    "tests/unit/network_service_test.cpp",
+    "tests/unit/protocol_test.cpp",
+    "tests/unit/quadtree_test.cpp",
+    "tests/unit/replay_session_test.cpp",
+    "tests/unit/rule_detector_test.cpp",
+    "tests/unit/server_config_test.cpp",
+    "tests/unit/session_store_test.cpp",
+    "tests/unit/simulation_test.cpp",
+    "tools/evaluate.py",
+    "tools/evaluation/render_benchmark_graph.py",
+    "tools/evaluation/sanitize_benchmark_json.py",
+    "tools/synth.py",
+    "tools/__init__.py"
+  ],
+  "fileCount": 136,
+  "manifests": {
+    "benchmarks/CMakeLists.txt": "include(FetchContent)\r\n\r\nset(BENCHMARK_ENABLE_TESTING OFF CACHE BOOL \"\" FORCE)\r\nset(BENCHMARK_ENABLE_GTEST_TESTS OFF CACHE BOOL \"\" FORCE)\r\nset(BENCHMARK_ENABLE_INSTALL OFF CACHE BOOL \"\" FORCE)\r\n\r\nFetchContent_Declare(\r\n    googlebenchmark\r\n    GIT_REPOSITORY https://github.com/google/benchmark.git\r\n    GIT_TAG v1.9.4\r\n    GIT_SHALLOW TRUE\r\n)\r\nFetchContent_MakeAvailable(googlebenchmark)\r\n\r\nadd_executable(aegisguard_spatial_benchmarks\r\n    spatial_benchmark.cpp\r\n)\r\n\r\ntarget_link_libraries(aegisguard_spatial_benchmarks\r\n    PRIVATE aegisguard_simulation benchmark::benchmark\r\n)\r\n\r\nif(MSVC)\r\n    target_compile_options(aegisguard_spatial_benchmarks PRIVATE /W4 /WX /permissive-)\r\nelse()\r\n    target_compile_options(aegisguard_spatial_benchmarks PRIVATE -Wall -Wextra -Wpedantic -Werror)\r\nendif()\r\n",
+    "CMakeLists.txt": "cmake_minimum_required(VERSION 3.25)\r\n\r\nproject(AegisGuard VERSION 0.1.0 LANGUAGES CXX)\r\n\r\nget_filename_component(AG_COMPILER_BIN \"${CMAKE_CXX_COMPILER}\" DIRECTORY)\r\nget_filename_component(AG_COMPILER_PREFIX \"${AG_COMPILER_BIN}\" DIRECTORY)\r\nfind_path(ASIO_INCLUDE_DIR NAMES asio.hpp HINTS \"${AG_COMPILER_PREFIX}/include\" REQUIRED)\r\nif(EXISTS \"${AG_COMPILER_PREFIX}/include/openssl/evp.h\")\r\n    set(OPENSSL_ROOT_DIR \"${AG_COMPILER_PREFIX}\")\r\nendif()\r\nfind_package(OpenSSL 3.0 REQUIRED COMPONENTS Crypto SSL)\r\n\r\nset(CMAKE_CXX_STANDARD 20)\r\nset(CMAKE_CXX_STANDARD_REQUIRED ON)\r\nset(CMAKE_CXX_EXTENSIONS OFF)\r\n\r\ninclude(CTest)\r\n\r\noption(AG_BUILD_BENCHMARKS \"Build spatial-engine benchmarks\" OFF)\r\noption(AG_BUILD_FUZZERS \"Build libFuzzer targets (Clang on Linux/macOS)\" OFF)\r\noption(AEGIS_COVERAGE \"Enable gcov-compatible coverage instrumentation\" OFF)\r\noption(AG_ENABLE_COVERAGE \"Compatibility alias for AEGIS_COVERAGE\" OFF)\r\n\r\nif(AG_ENABLE_COVERAGE)\r\n    set(AEGIS_COVERAGE ON)\r\nendif()\r\n\r\nif(AEGIS_COVERAGE)\r\n    if(NOT CMAKE_CXX_COMPILER_ID STREQUAL \"GNU\")\r\n        message(FATAL_ERROR \"AEGIS_COVERAGE requires GCC/gcov\")\r\n    endif()\r\n    add_compile_options(--coverage -O0 -g)\r\n    add_link_options(--coverage)\r\nendif()\r\n\r\nadd_subdirectory(server)\r\n\r\nif(BUILD_TESTING)\r\n    add_subdirectory(tests)\r\nendif()\r\n\r\nif(AG_BUILD_BENCHMARKS)\r\n    add_subdirectory(benchmarks)\r\nendif()\r\n\r\nif(AG_BUILD_FUZZERS)\r\n    if(NOT CMAKE_CXX_COMPILER_ID STREQUAL \"Clang\" OR WIN32)\r\n        message(FATAL_ERROR \"AG_BUILD_FUZZERS requires Clang on Linux or macOS\")\r\n    endif()\r\n    target_compile_options(aegisguard_simulation PRIVATE\r\n        -fsanitize=fuzzer-no-link,address,undefined\r\n        -fno-omit-frame-pointer\r\n    )\r\n    target_link_options(aegisguard_simulation INTERFACE\r\n        -fsanitize=address,undefined\r\n    )\r\n    foreach(fuzz_target IN ITEMS decoder hello config)\r\n        add_executable(aegisguard_fuzz_${fuzz_target}\r\n            tests/fuzz/${fuzz_target}_fuzz.cpp\r\n        )\r\n        target_link_libraries(aegisguard_fuzz_${fuzz_target}\r\n            PRIVATE aegisguard_simulation\r\n        )\r\n        target_compile_options(aegisguard_fuzz_${fuzz_target} PRIVATE\r\n            -Wall -Wextra -Wpedantic -Werror\r\n            -fsanitize=fuzzer,address,undefined\r\n            -fno-omit-frame-pointer\r\n        )\r\n        target_link_options(aegisguard_fuzz_${fuzz_target} PRIVATE\r\n            -fsanitize=fuzzer,address,undefined\r\n        )\r\n        add_test(\r\n            NAME FuzzRegression_${fuzz_target}\r\n            COMMAND aegisguard_fuzz_${fuzz_target}\r\n                ${CMAKE_CURRENT_SOURCE_DIR}/tests/fuzz/regression\r\n                -runs=0\r\n        )\r\n    endforeach()\r\nendif()\r\n",
+    "pyproject.toml": "[tool.ruff]\r\ntarget-version = \"py310\"\r\nline-length = 88\r\n\r\n[tool.ruff.lint]\r\nselect = [\"E4\", \"E7\", \"E9\", \"F\"]\r\n\r\n[tool.mypy]\r\npython_version = \"3.10\"\r\nstrict = true\r\nfiles = [\"tools\"]\r\n",
+    "requirements-dev.txt": "gcovr\r\nhypothesis\r\nmypy\r\npytest\r\nruff\r\nscikit-learn>=1.7.2\r\n",
+    "server/CMakeLists.txt": "add_library(aegisguard_simulation\r\n    src/network_service.cpp\r\n    src/movement_statistics.cpp\r\n    src/movement_anomaly.cpp\r\n    src/ip_rate_limiter.cpp\r\n    src/protocol.cpp\r\n    src/replay_session.cpp\r\n    src/rule_detector.cpp\r\n    src/session_store.cpp\r\n    src/server_config.cpp\r\n    src/simulation.cpp\r\n    src/quadtree.cpp\r\n)\r\n\r\nadd_executable(aegisguard_server src/main.cpp)\r\ntarget_link_libraries(aegisguard_server PRIVATE aegisguard_simulation)\r\nif(WIN32)\r\n    target_link_libraries(aegisguard_server PRIVATE advapi32)\r\nendif()\r\nif(MSVC)\r\n    target_compile_options(aegisguard_server PRIVATE /W4 /WX /permissive-)\r\nelse()\r\n    target_compile_options(aegisguard_server PRIVATE -Wall -Wextra -Wpedantic -Werror)\r\nendif()\r\n\r\ntarget_include_directories(aegisguard_simulation\r\n    PUBLIC include\r\n)\r\n\r\ntarget_include_directories(aegisguard_simulation SYSTEM PUBLIC ${ASIO_INCLUDE_DIR})\r\ntarget_compile_definitions(aegisguard_simulation PUBLIC ASIO_STANDALONE)\r\nif(MINGW)\r\n    target_compile_definitions(aegisguard_simulation PUBLIC ASIO_HAS_PTHREADS=1)\r\nendif()\r\ntarget_link_libraries(aegisguard_simulation PUBLIC OpenSSL::SSL OpenSSL::Crypto)\r\n\r\nif(WIN32)\r\n    target_compile_definitions(aegisguard_simulation PUBLIC _WIN32_WINNT=0x0A00)\r\n    target_link_libraries(aegisguard_simulation PUBLIC mswsock ws2_32)\r\nendif()\r\n\r\ntarget_compile_features(aegisguard_simulation PUBLIC cxx_std_20)\r\n\r\nif(MSVC)\r\n    target_compile_options(aegisguard_simulation PRIVATE /W4 /WX /permissive-)\r\nelse()\r\n    target_compile_options(aegisguard_simulation PRIVATE -Wall -Wextra -Wpedantic -Werror)\r\nendif()\r\n",
+    "tests/CMakeLists.txt": "include(FetchContent)\r\n\r\nset(BUILD_GMOCK OFF CACHE BOOL \"\" FORCE)\r\nset(RC_ENABLE_GTEST ON CACHE BOOL \"\" FORCE)\r\n\r\nFetchContent_Declare(\r\n    googletest\r\n    GIT_REPOSITORY https://github.com/google/googletest.git\r\n    GIT_TAG v1.17.0\r\n    GIT_SHALLOW TRUE\r\n)\r\nFetchContent_MakeAvailable(googletest)\r\n\r\nFetchContent_Declare(\r\n    rapidcheck\r\n    GIT_REPOSITORY https://github.com/emil-e/rapidcheck.git\r\n    GIT_TAG 2c3c4365aca21ef4e612768fdc95b1ce8b39a651\r\n    GIT_SHALLOW FALSE\r\n)\r\nFetchContent_MakeAvailable(rapidcheck)\r\n\r\nadd_executable(aegisguard_simulation_tests\r\n    unit/simulation_test.cpp\r\n    unit/quadtree_test.cpp\r\n    unit/protocol_test.cpp\r\n    unit/replay_session_test.cpp\r\n    unit/rule_detector_test.cpp\r\n    unit/network_service_test.cpp\r\n    unit/movement_statistics_test.cpp\r\n    unit/movement_anomaly_test.cpp\r\n    unit/intent_queue_test.cpp\r\n    unit/ip_rate_limiter_test.cpp\r\n    unit/session_store_test.cpp\r\n    unit/server_config_test.cpp\r\n    fuzz/fuzz_regression_test.cpp\r\n)\r\ntarget_compile_definitions(aegisguard_simulation_tests PRIVATE\r\n    AEGISGUARD_FUZZ_REGRESSION_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/fuzz/regression\"\r\n)\r\n\r\nadd_executable(aegisguard_property_tests\r\n    property/quadtree_property_test.cpp\r\n    property/protocol_property_test.cpp\r\n    property/rate_limit_property_test.cpp\r\n    property/session_state_property_test.cpp\r\n)\r\ntarget_link_libraries(aegisguard_property_tests\r\n    PRIVATE aegisguard_simulation rapidcheck_gtest GTest::gtest_main\r\n)\r\nif(MSVC)\r\n    target_compile_options(aegisguard_property_tests PRIVATE /W4 /WX /permissive-)\r\nelse()\r\n    target_compile_options(aegisguard_property_tests\r\n        PRIVATE -Wall -Wextra -Wpedantic -Werror\r\n    )\r\nendif()\r\n\r\nadd_executable(aegisguard_json_log_probe unit/json_log_probe.cpp)\r\ntarget_link_libraries(aegisguard_json_log_probe PRIVATE aegisguard_simulation)\r\nif(MSVC)\r\n    target_compile_options(aegisguard_json_log_probe PRIVATE /W4 /WX /permissive-)\r\nelse()\r\n    target_compile_options(aegisguard_json_log_probe PRIVATE -Wall -Wextra -Wpedantic -Werror)\r\nendif()\r\n\r\ntarget_link_libraries(aegisguard_simulation_tests\r\n    PRIVATE aegisguard_simulation GTest::gtest_main\r\n)\r\n\r\nif(MSVC)\r\n    target_compile_options(aegisguard_simulation_tests PRIVATE /W4 /WX /permissive-)\r\nelse()\r\n    target_compile_options(aegisguard_simulation_tests PRIVATE -Wall -Wextra -Wpedantic -Werror)\r\nendif()\r\n\r\ninclude(GoogleTest)\r\ngtest_discover_tests(aegisguard_simulation_tests)\r\ngtest_discover_tests(aegisguard_property_tests)\r\n\r\nfind_package(Python3 REQUIRED COMPONENTS Interpreter)\r\nadd_test(\r\n    NAME aegisguard_python_tests\r\n    COMMAND ${Python3_EXECUTABLE} -m pytest -q\r\n        ${PROJECT_SOURCE_DIR}/tests/python\r\n)\r\nset_tests_properties(aegisguard_python_tests PROPERTIES\r\n    ENVIRONMENT \"AEGISGUARD_BUILD_DIR=${CMAKE_BINARY_DIR}\"\r\n    WORKING_DIRECTORY \"${PROJECT_SOURCE_DIR}\"\r\n)\r\n"
+  },
+  "tests": [
+    "tests/CMakeLists.txt",
+    "tests/fuzz/config_fuzz.cpp",
+    "tests/fuzz/corpus/config/invalid-config",
+    "tests/fuzz/corpus/config/valid-config",
+    "tests/fuzz/corpus/decoder/old-version",
+    "tests/fuzz/corpus/decoder/truncated-move",
+    "tests/fuzz/corpus/decoder/valid-move",
+    "tests/fuzz/corpus/hello/old-version",
+    "tests/fuzz/corpus/hello/valid-hello",
+    "tests/fuzz/decoder_fuzz.cpp",
+    "tests/fuzz/frame.dict",
+    "tests/fuzz/fuzz_regression_test.cpp",
+    "tests/fuzz/hello_fuzz.cpp",
+    "tests/fuzz/protocol_fuzz.cpp",
+    "tests/fuzz/regression/invalid-config.json",
+    "tests/fuzz/regression/old-version-move.bin",
+    "tests/fuzz/regression/truncated-move.bin",
+    "tests/fuzz/regression/valid-config.json",
+    "tests/fuzz/regression/valid-hello.bin",
+    "tests/fuzz/regression/valid-move.bin",
+    "tests/mutation/mutations.json",
+    "tests/property/protocol_property_test.cpp",
+    "tests/property/quadtree_property_test.cpp",
+    "tests/property/rate_limit_property_test.cpp",
+    "tests/property/session_state_property_test.cpp",
+    "tests/python/test_ml_evaluation.py",
+    "tests/python/test_render_benchmark_graph.py",
+    "tests/python/test_sanitize_benchmark_json.py",
+    "tests/python/test_server_smoke.py",
+    "tests/python/test_tool_properties.py",
+    "tests/unit/intent_queue_test.cpp",
+    "tests/unit/ip_rate_limiter_test.cpp",
+    "tests/unit/json_log_probe.cpp",
+    "tests/unit/movement_anomaly_test.cpp",
+    "tests/unit/movement_statistics_test.cpp",
+    "tests/unit/network_service_test.cpp",
+    "tests/unit/protocol_test.cpp",
+    "tests/unit/quadtree_test.cpp",
+    "tests/unit/replay_session_test.cpp",
+    "tests/unit/rule_detector_test.cpp",
+    "tests/unit/server_config_test.cpp",
+    "tests/unit/session_store_test.cpp",
+    "tests/unit/simulation_test.cpp"
+  ],
+  "workflows": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
+    ".github/workflows/scorecard.yml"
+  ],
+  "docker": [
+    "docker-compose.yml"
+  ],
+  "iac": [],
+  "docs": [
+    "docs/architecture/decisions/0001-cpp20-cmake.md",
+    "docs/architecture/decisions/0002-tcp-tls-transport.md",
+    "docs/architecture/overview.md",
+    "docs/detection/movement-statistics.md",
+    "docs/detection/rule-detection.md",
+    "docs/operations/ci-and-supply-chain.md",
+    "docs/operations/cloudflare.md",
+    "docs/operations/container-deployment.md",
+    "docs/operations/spatial-benchmarks.md",
+    "docs/protocol.md",
+    "docs/README.md",
+    "docs/requirements-matrix.md",
+    "docs/roadmap.md",
+    "docs/security/application-security-checklist.md",
+    "docs/security/owasp-assessment.md",
+    "docs/security/requirements-verification.md",
+    "docs/telemetry/replay.md",
+    "docs/testing/COVERAGE_REPORT.md",
+    "docs/testing/KNOWN_FAILURES.md",
+    "docs/testing/ML_EVALUATION.md",
+    "docs/testing/MUTATION_TESTING.md",
+    "docs/testing/PERFORMANCE_TEST_PLAN.md",
+    "docs/testing/PROPERTY_TESTING.md",
+    "docs/testing/PROTOCOL_FUZZING.md",
+    "docs/testing/RELEASE_ACCEPTANCE.md",
+    "docs/testing/RESILIENCE_TEST_PLAN.md",
+    "docs/testing/SECURITY_TEST_PLAN.md",
+    "docs/testing/TEST_CATALOG.md",
+    "docs/testing/TEST_ENVIRONMENT.md",
+    "docs/testing/TEST_MATRIX.md",
+    "docs/testing/TEST_STRATEGY.md",
+    "docs/threat-model/stride.md"
+  ],
+  "diagrams": [],
+  "screenshots": [],
+  "mermaid": [
+    "flowchart LR\n    subgraph client_boundary[\"Untrusted client boundary\"]\n        Client[\"Game client<br/>movement and FIRE intents\"]\n    end\n    subgraph service_boundary[\"AegisGuard service boundary\"]\n        TLS[\"TLS 1.3 TCP listener<br/>bounded protocol and session checks\"]\n        Sim[\"Authoritative fixed-tick simulation<br/>movement, health and hit validation\"]\n        Detect[\"Protocol and movement signals<br/>observe-only findings\"]\n        Store[\"Bounded session store\"]\n        TLS --> Sim\n        TLS --> Store\n        TLS --> Detect\n    end\n    subgraph operator_boundary[\"Local operator boundary\"]\n        Status[\"HTTPS status and metrics<br/>mTLS protected\"]\n    end\n    Client -->|\"authenticated intents\"| TLS\n    Sim -. \"No game-state replication\" .-> Client\n    Operator[\"Trusted operator\"] --> Status"
+  ],
+  "license": true,
+  "securityMd": "# Security\r\n\r\nAegisGuard is a local educational prototype. It is not production-ready and\r\nhas not completed an independent security assessment.\r\n\r\nDo not expose the current service to public traffic. It has no production\r\ncertificate provisioning, key rotation, administrator authentication or\r\noperational monitoring.\r\n\r\n## Reporting a vulnerability\r\n\r\nDo not report vulnerabilities in public issues. Use GitHub's private\r\nvulnerability reporting for this repository when available. If it is\r\nunavailable, contact @siiick-brain through the GitHub profile.\r\n\r\nReports should include the affected commit, configuration, reproduction steps\r\nagainst a local copy and the impact. Do not include real credentials,\r\ncertificates or player data.\r\n",
+  "todo": [],
+  "roadmapSection": "### Planned\n\n- Integrate with a specific game's server loop, player lifecycle and replication path.\n- Match movement, combat, collision, respawn and match rules to the target game.\n- Add outbound state replication and client-facing acknowledgments through the\n  selected game's existing network protocol.\n- Define production credential issuance and certificate provisioning plus\n  rotation before any public deployment.\n- Evaluate detection thresholds against representative, consented gameplay data.\n- Verify load, soak, recovery, sanitizer, fuzzing and container security checks\n  on supported release environments.\n- Define telemetry retention and deletion controls before collecting persistent\n  player data.\n\nThe detailed list is in the [roadmap](docs/roadmap.md). Server-side health and\nhit validation are implemented; connecting those systems to a specific game\nremains planned.",
+  "commits": {
+    "count": 33,
+    "first": "2026-10-22T17:34:56+02:00",
+    "last": "2026-10-27T01:18:23+01:00",
+    "perWeek": 33,
+    "activeWeeks": 1,
+    "recent": [
+      {
+        "sha": "110de3b",
+        "date": "2026-10-27T01:18:23+01:00",
+        "message": "docs: record clean-clone scenario output"
+      },
+      {
+        "sha": "882ccb0",
+        "date": "2026-10-27T00:13:20+01:00",
+        "message": "docs: set build path for standalone pytest"
+      },
+      {
+        "sha": "79aa673",
+        "date": "2026-10-26T23:52:37+01:00",
+        "message": "test: add focused server scenarios command"
+      },
+      {
+        "sha": "7a75e40",
+        "date": "2026-10-26T23:52:30+01:00",
+        "message": "docs: prepare project release documentation"
+      },
+      {
+        "sha": "60dad5e",
+        "date": "2026-10-26T23:52:21+01:00",
+        "message": "chore: clean repository checks and private workflows"
+      },
+      {
+        "sha": "9023613",
+        "date": "2026-10-26T23:52:13+01:00",
+        "message": "docs: add repository contribution policies"
+      },
+      {
+        "sha": "81559b5",
+        "date": "2026-10-26T13:33:10+01:00",
+        "message": "docs: record verified testing results"
+      },
+      {
+        "sha": "e52a831",
+        "date": "2026-10-26T13:33:03+01:00",
+        "message": "docs: clarify server and detection capabilities"
+      },
+      {
+        "sha": "7c14ae4",
+        "date": "2026-10-26T13:32:54+01:00",
+        "message": "test: stabilize network lifecycle regressions"
+      },
+      {
+        "sha": "07064ee",
+        "date": "2026-10-26T13:32:46+01:00",
+        "message": "test: cover simulation and movement boundaries"
+      },
+      {
+        "sha": "d77bb9e",
+        "date": "2026-10-26T13:32:35+01:00",
+        "message": "build: add coverage option alias"
+      },
+      {
+        "sha": "a1126b8",
+        "date": "2026-10-26T13:32:06+01:00",
+        "message": "ci: stabilize Python coverage and fuzz checks"
+      },
+      {
+        "sha": "24df5a3",
+        "date": "2026-10-26T00:15:10+01:00",
+        "message": "feat: add authoritative fire and respawn"
+      },
+      {
+        "sha": "cea5f6f",
+        "date": "2026-10-26T00:13:48+01:00",
+        "message": "chore: install authorship and writing guards"
+      },
+      {
+        "sha": "0e69ce2",
+        "date": "2026-10-25T23:16:03+01:00",
+        "message": "feat: add synthetic movement evaluation baseline"
+      },
+      {
+        "sha": "7abc021",
+        "date": "2026-10-25T23:01:19+01:00",
+        "message": "test: bind smoke checks to the active build"
+      },
+      {
+        "sha": "82ee33c",
+        "date": "2026-10-25T22:12:32+01:00",
+        "message": "docs: record observed workflow status"
+      },
+      {
+        "sha": "e337c42",
+        "date": "2026-10-25T22:12:04+01:00",
+        "message": "fix: derive graph repetition labels from input data"
+      },
+      {
+        "sha": "d9bb4e5",
+        "date": "2026-10-25T21:54:42+01:00",
+        "message": "docs: record demo token file permissions"
+      },
+      {
+        "sha": "e543d5e",
+        "date": "2026-10-25T21:53:23+01:00",
+        "message": "security: restrict demo token file permissions"
+      },
+      {
+        "sha": "f85e014",
+        "date": "2026-10-25T21:28:58+01:00",
+        "message": "fix: make demo secret provisioning idempotent"
+      },
+      {
+        "sha": "3905bbc",
+        "date": "2026-10-25T21:13:48+01:00",
+        "message": "security: store demo secrets outside repository"
+      },
+      {
+        "sha": "ec36b30",
+        "date": "2026-10-25T20:53:18+01:00",
+        "message": "test: add property and fuzz testing gates"
+      },
+      {
+        "sha": "d3d43d2",
+        "date": "2026-10-25T17:38:47+01:00",
+        "message": "Implement protocol defenses and benchmark evidence"
+      },
+      {
+        "sha": "6509c86",
+        "date": "2026-10-25T16:24:16+01:00",
+        "message": "feat: add configured server entrypoint and demo TLS"
+      },
+      {
+        "sha": "6b77566",
+        "date": "2026-10-25T15:53:04+01:00",
+        "message": "docs: apply prose style checks"
+      },
+      {
+        "sha": "340c79c",
+        "date": "2026-10-25T15:30:56+01:00",
+        "message": "chore: ignore local secrets and tooling"
+      },
+      {
+        "sha": "95958f4",
+        "date": "2026-10-25T15:30:44+01:00",
+        "message": "docs: add license and project policies"
+      },
+      {
+        "sha": "01284f9",
+        "date": "2026-10-25T15:29:21+01:00",
+        "message": "docs: update benchmark and CI status"
+      },
+      {
+        "sha": "41ebb28",
+        "date": "2026-10-25T15:29:06+01:00",
+        "message": "docs: organize testing evidence and limitations"
+      }
+    ]
+  },
+  "apiAvailable": true,
+  "ci": {
+    "workflow": "OpenSSF Scorecard",
+    "status": "completed",
+    "conclusion": "success",
+    "at": "2026-11-30T16:12:33Z",
+    "url": "https://github.com/siiick-brain/AegisGuard/actions/runs/46459130374"
+  },
+  "releases": [],
+  "tags": [],
+  "issues": [],
+  "pulls": 0,
+  "milestones": [],
+  "contributors": [
+    "siiick-brain"
+  ],
+  "secretHits": 0,
+  "localOnly": false
+}

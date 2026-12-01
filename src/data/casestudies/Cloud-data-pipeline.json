@@ -1,0 +1,183 @@
+{
+  "name": "Cloud-data-pipeline",
+  "pushed_at": "2026-11-25T15:11:50Z",
+  "source": "readme-template",
+  "tldr": "An end to end e-commerce data pipeline that runs on one laptop: streaming ingest, a Kimball star schema, a Delta lakehouse, orchestration with data quality...",
+  "purpose": "A shop emits order line events all day. The business wants trusted daily sales numbers and the data team wants to prove that the numbers are right. That means no lost events, no double counting, bad records quarantined instead of silently dropped, every load safe to rerun and every number traceable to its source. It also has to fit in 4 CPUs and 8 GB of RAM.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "Shell",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "needs input"
+  ],
+  "mermaid": null,
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "git clone <this repo> && cd cloud-data-pipeline\ncp .env.example .env\nmake demo          # 100k events, about 9 minutes from a cold start\nmake demo-small    # 10k events, about 5 minutes from a cold start"
+    ],
+    "demo": null
+  },
+  "results": [
+    "Cold start, every service healthy: 78 s to 174 s across runs (budget 180 s). The slow end was with another monitoring stack busy on the same machine",
+    "make demo 100k events, wall time including start: 559 s (budget 15 min)",
+    "make demo-small 10k events, wall time including start: 302 s, of which the demo itself took 181 s (budget 5 min)",
+    "100k events in: 96,966 landed, 2,052 duplicates rejected by Redis, 982 malformed sent to the DLQ. 96,966 + 2,052 + 982 = 100,000",
+    "Star schema: 96,958 fact rows, 0 orphan foreign keys, raw and fact counts reconciled",
+    "Quality checks failed: 0"
+  ],
+  "decisions": [
+    "Airflow 2.11, not 3. Airflow 3 dropped task SLAs, which this project needs. The slim image cut startup from over 4 minutes to under 2.",
+    "Spark local mode in one container. It is the only way to fit 1.5 GB. The jobs would run unchanged on a cluster. spark/DATABRICKS.md maps each piece to Databricks.",
+    "PostgreSQL gold and Delta gold side by side. Grafana reads PostgreSQL. The MCP server reads Delta with the deltalake package so it needs no JVM. The same aggregation exists twice, which is the price of keeping both readers light.",
+    "load_date is the receive date. Loads are partitioned by when data arrived, not when the sale happened, so late events land in the next partition instead of rewriting history."
+  ],
+  "security": [
+    "needs input"
+  ],
+  "testing": [
+    "37 test files in the repository, for example tests/conftest.py and tests/dags/conftest.py.",
+    "CI workflows: ci.yml.",
+    "Last CI run (ci): failure."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "Airflow 2.11, not 3. Airflow 3 dropped task SLAs, which this project needs. The slim image cut startup from over 4 minutes to under 2. Spark local mode in one container. It is the only way to fit 1.5 GB. The jobs would run unchanged on a cluster. spark/DATABRICKS.md maps each piece to Databricks."
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "needs input"
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "37 test files in the repository, for example tests/conftest.py and tests/dags/conftest.py. CI workflows: ci.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/Cloud-data-pipeline/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/Cloud-data-pipeline/blob/main/tests/conftest.py",
+      "https://github.com/siiick-brain/Cloud-data-pipeline/blob/main/tests/dags/conftest.py",
+      "https://github.com/siiick-brain/Cloud-data-pipeline/blob/main/tests/dags/test_dags.py"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/Cloud-data-pipeline/blob/main/.github/workflows/ci.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/Cloud-data-pipeline/actions/runs/45642411925",
+    "security": null
+  },
+  "checks": {
+    "score": 72,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": false,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": false,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}

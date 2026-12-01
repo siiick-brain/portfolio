@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+# graph caches and temp clones
+graphify-out/
+.cache/
+tmp/
+# local-only reports (never published)
+reports/
+src/data/local/
+test-results/
+playwright-report/
+# owner fix list: names files and lines of possible secrets, local only
+src/data/NEEDS_INPUT.md
+src/data/notes/

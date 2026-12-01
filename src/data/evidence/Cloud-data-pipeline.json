@@ -1,0 +1,466 @@
+{
+  "version": 2,
+  "name": "Cloud-data-pipeline",
+  "pushed_at": "2026-11-25T15:11:50Z",
+  "topics": [],
+  "stars": 0,
+  "homepage": null,
+  "languages": {
+    "Python": 89.5,
+    "Shell": 4.4,
+    "HCL": 2.1,
+    "Dockerfile": 1.8,
+    "Makefile": 1.3,
+    "Mermaid": 0.9
+  },
+  "readme": "# Cloud Data Pipeline\n\n[![ci](https://github.com/siiick-brain/Cloud-data-pipeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/siiick-brain/Cloud-data-pipeline/actions/workflows/ci.yml)\n\nAn end to end e-commerce data pipeline that runs on one laptop: streaming ingest, a Kimball star schema, a Delta lakehouse, orchestration with data quality gates, governance, dashboards, FinOps against an emulated AWS and a read-only MCP server for AI agents.\n\n![Architecture](docs/diagrams/architecture.png)\n\n![Demo: architecture, then the sales, pipeline health and quality dashboards after a run](docs/demo.gif)\n\n## The problem\n\nA shop emits order line events all day. The business wants trusted daily sales numbers and the data team wants to prove that the numbers are right. That means no lost events, no double counting, bad records quarantined instead of silently dropped, every load safe to rerun and every number traceable to its source. It also has to fit in 4 CPUs and 8 GB of RAM.\n\n## How to run\n\nNeeds Docker with Compose v2, GNU make and bash. [uv](https://docs.astral.sh/uv/) is only needed for the tests.\n\n```bash\ngit clone <this repo> && cd cloud-data-pipeline\ncp .env.example .env\nmake demo          # 100k events, about 9 minutes from a cold start\nmake demo-small    # 10k events, about 5 minutes from a cold start\n```\n\n`make demo` builds the images, waits for every service to be healthy, seeds master data, produces events and runs both DAGs. The first ETL try fails on purpose and the retry succeeds. Then it runs Spark, builds the FinOps report and prints a results block.\n\n| What | Where (default ports, all bound to 127.0.0.1) |\n|---|---|\n| Grafana (admin and `GRAFANA_ADMIN_PASSWORD`) | http://localhost:3000 |\n| Airflow (`AIRFLOW_ADMIN_USER` and password) | http://localhost:8080 |\n| Prometheus | http://localhost:9090 |\n| MCP server (bearer `MCP_TOKEN`) | http://localhost:8765/mcp |\n\nIf a port is taken on your machine, change `GRAFANA_PORT`, `AIRFLOW_PORT`, `PROMETHEUS_PORT` or `MCP_PORT` in `.env`. On Windows, Hyper-V can reserve 8765.\n\nOther targets: `make up`, `make down`, `make seed`, `make test-unit`, `make test` (needs a running stack), `make lint`, `make audit` and `make drills`.\n\n## What I built and why\n\n| Part | What it does | Why this way |\n|---|---|---|\n| Data model (`sql/`) | Star schema with `fact_order_line`, SCD2 `dim_customer`, `dim_product`, `dim_store` and a pre-built `dim_date` | Integer surrogate keys and a -1 unknown member in every dimension, so a fact row never has a NULL key and foreign keys stay real constraints |\n| Ingest (`ingest/`) | Seeded producer, consumer that validates against a JSON schema, dead-letter topic, Redis dedupe, replay tool | Offsets are committed only after the database commit, and the raw primary key is the final dedupe guard. Redis is the fast first filter |\n| Lakehouse (`spark/`) | Bronze, silver and gold Delta tables, MERGE on event_id, time travel demo | A 60 line stdlib HTTP trigger service runs jobs in one reused SparkSession. No Docker socket and no JVM in the Airflow image |\n| Orchestration (`dags/`) | `etl_orders` transforms in Python and loads staging, then the fact with `ON CONFLICT DO NOTHING`. `elt_gold` replaces one load date of gold in a single SQL transaction | Two different idempotency tools for two different load styles, both proven by running each DAG twice |\n| Quality (`quality/`) | Nulls, uniqueness, referential integrity, row count reconciliation, freshness and schema checks | Results go to `quality.dq_results` and Prometheus. A broken rule fails the task and the build |\n| Governance (`governance/`) | Catalog with owners and PII tags, generated lineage graph, retention with dry run default | The data dictionary CSV is the single source for the docs and the catalog table |\n| Dashboards (`dashboards/`) | Sales, pipeline health and quality, all provisioned from JSON and YAML | No manual UI edits, so the dashboards are code reviewed like everything else |\n| FinOps (`finops/`) | Cost report by service and tag from Cost Explorer and Budgets, idle resource cleanup | Runs against floci locally. Dry run is the default and `keep=true` resources are always skipped |\n| Observability | OpenTelemetry in the consumer and DAG tasks, through the collector to Prometheus | One path for every metric, so there is one place to look when a number is missing |\n| MCP server (`mcp/`) | Read-only tools `pipeline_status`, `dq_scores` and `gold_query` with allowlisted queries | Localhost bind, Origin check, constant-time token compare, audit log without secrets. See `docs/security/mcp-review.md` |\n\nA plain-words tour of every component is in [docs/walkthrough.md](docs/walkthrough.md).\n\n## Diagrams\n\n| | |\n|---|---|\n| Star schema | 96,966 fact rows, 0 orphan foreign keys, raw and fact counts reconciled |\n| DAG flow ![DAG flow](docs/diagrams/dag_flow.png) | Lineage ![Lineage](docs/diagrams/lineage.png) |\n\nThe lineage graph is generated by `governance/lineage.py`. All diagrams are rendered in one style by `infra/render_diagrams.py`.\n\n## Results\n\nMeasured on 2026-11-25 on a Windows 11 laptop with Docker Desktop (8 CPUs, 16 GB) while another monitoring stack was also running.\n\n| Measure | Result |\n|---|---|\n| Cold start, every service healthy | 78 s to 174 s across runs (budget 180 s). The slow end was with another monitoring stack busy on the same machine |\n| `make demo` 100k events, wall time including start | 559 s (budget 15 min) |\n| `make demo-small` 10k events, wall time including start | 302 s, of which the demo itself took 181 s (budget 5 min) |\n| 100k events in | 96,966 landed, 2,052 duplicates rejected by Redis, 982 malformed sent to the DLQ. 96,966 + 2,052 + 982 = 100,000 |\n| Star schema | 96,958 fact rows, 0 orphan foreign keys, raw and fact counts reconciled |\n| Quality checks failed | 0 |\n| ETL forced failure | first try failed, retry succeeded, `FORCE_FAIL` cleared. 5 of 5 Airflow REST API checks pass after the run |\n| Recovery drills | 4 of 4 pass, see [docs/recovery.md](docs/recovery.md) |\n| Containers killed for memory | 0. Total cap 6.6 GB across 12 services |\n| Tests | 173 host tests, 8 DAG tests, 11 Spark tests and 3 Grafana browser tests pass |\n| Coverage | overall 97, ingest 96, quality 98, finops 97, mcp 100, dags 99, spark 96 (floors 80, 85, 85, 90, 85, 75, 70) |\n| Security audit | 0 high, 0 medium across bandit, pip-audit, gitleaks, trivy and hadolint |\n\nPeak memory during the final 100k demo, against each cap: webserver 360 of 500 MiB, Spark 983 MiB of 1.47 GiB, scheduler 633 of 1000 MiB, Kafka 506 of 800 MiB. Everything else stayed under 50 percent. An earlier run had the scheduler at 93 percent because the ETL extract held a whole day in memory. Extract now streams rows in batches of 5,000, which fixed the cause instead of raising the cap.\n\n## Tradeoffs\n\n- **Airflow 2.11, not 3.** Airflow 3 dropped task SLAs, which this project needs. The slim image cut startup from over 4 minutes to under 2.\n- **Spark local mode in one container.** It is the only way to fit 1.5 GB. The jobs would run unchanged on a cluster. `spark/DATABRICKS.md` maps each piece to Databricks.\n- **PostgreSQL gold and Delta gold side by side.** Grafana reads PostgreSQL. The MCP server reads Delta with the `deltalake` package so it needs no JVM. The same aggregation exists twice, which is the price of keeping both readers light.\n- **load_date is the receive date.** Loads are partitioned by when data arrived, not when the sale happened, so late events land in the next partition instead of rewriting history.\n- **floci for AWS.** It covers EC2, EBS, S3, Cost Explorer and Budgets with no account. It does not support snapshot create and delete, so the snapshot rule is proven in unit tests against the mock shape. `finops/README.md` shows how to point the same code at a real account.\n- **Binary quality score.** A check passes or fails. A graded score would need per-check tuning that this data does not justify yet.\n\n## Tests and checks\n\n| Check | Command |\n|---|---|\n| Unit tests, no services | `make test-unit` |\n| Integration, DAG, Spark and Grafana e2e tests | `make test` |\n| Coverage floors (ingest 85, quality 85, finops 90, mcp 85, dags 75, spark 70, overall 80) | part of `make test` |\n| ruff, mypy and bandit | `make lint` |\n| bandit, pip-audit, gitleaks, trivy and hadolint | `make audit` |\n\n## Repo layout\n\n```\nsql/          DDL, dim_date, unknown members, roles, SCD2 load\ningest/       generator, producer, consumer, DLQ replay, seed\nspark/        Delta jobs, trigger service, time travel, Databricks notes\ndags/         etl_orders, elt_gold, Airflow image\nquality/      checks and runner\ngovernance/   catalog, lineage, retention\ndashboards/   Grafana JSON and provisioning\nfinops/       floci seed, cost report, cleanup\nmcp/          read-only MCP server\ninfra/        collector and Prometheus config, Terraform, demo and drill scripts\ndocs/         contracts, diagrams, dictionary, recovery, walkthrough, security review\ntests/        one folder per part\n```\n",
+  "readmeFile": "README.md",
+  "headings": [
+    "Cloud Data Pipeline",
+    "The problem",
+    "How to run",
+    "What I built and why",
+    "Diagrams",
+    "Results",
+    "Tradeoffs",
+    "Tests and checks",
+    "Repo layout"
+  ],
+  "files": [
+    ".dockerignore",
+    ".env.example",
+    ".gitattributes",
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "dags/dag_common.py",
+    "dags/Dockerfile",
+    "dags/elt_gold.py",
+    "dags/etl_orders.py",
+    "dags/start_scheduler.sh",
+    "dashboards/json/pipeline_health.json",
+    "dashboards/json/quality.json",
+    "dashboards/json/sales.json",
+    "docker-compose.yml",
+    "docs/contracts/delta_tables.md",
+    "docs/contracts/env.md",
+    "docs/contracts/finops_mock.json",
+    "docs/contracts/kafka.md",
+    "docs/contracts/mcp_tools.md",
+    "docs/contracts/metrics.md",
+    "docs/contracts/order_event.schema.json",
+    "docs/contracts/tables.md",
+    "docs/data_dictionary.csv",
+    "docs/data_dictionary.md",
+    "docs/demo.gif",
+    "docs/diagrams/architecture.html",
+    "docs/diagrams/architecture.mmd",
+    "docs/diagrams/architecture.png",
+    "docs/diagrams/dag_flow.html",
+    "docs/diagrams/dag_flow.mmd",
+    "docs/diagrams/dag_flow.png",
+    "docs/diagrams/data_flow.html",
+    "docs/diagrams/data_flow.mmd",
+    "docs/diagrams/data_flow.png",
+    "docs/diagrams/erd.html",
+    "docs/diagrams/erd.mmd",
+    "docs/diagrams/erd.png",
+    "docs/diagrams/lineage.html",
+    "docs/diagrams/lineage.mmd",
+    "docs/diagrams/lineage.png",
+    "docs/erd.md",
+    "docs/map.md",
+    "docs/plan.md",
+    "docs/recovery.md",
+    "docs/screenshots/pipeline-health.png",
+    "docs/screenshots/quality.png",
+    "docs/screenshots/sales.png",
+    "docs/security/mcp-review.md",
+    "docs/source_to_target.md",
+    "docs/walkthrough.md",
+    "finops/cleanup.py",
+    "finops/cost_report.py",
+    "finops/README.md",
+    "finops/seed.py",
+    "finops/__init__.py",
+    "governance/catalog.py",
+    "governance/lineage.mmd",
+    "governance/lineage.py",
+    "governance/README.md",
+    "governance/retention.py",
+    "governance/__init__.py",
+    "infra/demo.sh",
+    "infra/drills.sh",
+    "infra/fernet_key.py",
+    "infra/otel-collector.yaml",
+    "infra/otel.Dockerfile",
+    "infra/prometheus.yml",
+    "infra/render_diagrams.py",
+    "infra/terraform/.terraform.lock.hcl",
+    "infra/terraform/main.tf",
+    "ingest/consumer.py",
+    "ingest/Dockerfile",
+    "ingest/Dockerfile.dockerignore",
+    "ingest/generator.py",
+    "ingest/producer.py",
+    "ingest/replay_dlq.py",
+    "ingest/seed.py",
+    "ingest/__init__.py",
+    "Makefile",
+    "mcp/Dockerfile",
+    "mcp/Dockerfile.dockerignore",
+    "mcp/pipeline_mcp/server.py",
+    "mcp/pipeline_mcp/__init__.py",
+    "pyproject.toml",
+    "quality/runner.py",
+    "quality/telemetry.py",
+    "quality/__init__.py",
+    "README.md",
+    "spark/DATABRICKS.md",
+    "spark/Dockerfile",
+    "spark/jobs.py",
+    "spark/time_travel.py",
+    "spark/trigger.py",
+    "sql/00_roles.sh",
+    "sql/01_schema.sql",
+    "sql/02_dim_date.sql",
+    "sql/03_unknown_members.sql",
+    "sql/04_grants.sql",
+    "sql/load_dimensions.sql",
+    "tests/conftest.py",
+    "tests/dags/conftest.py",
+    "tests/dags/test_dags.py",
+    "tests/dags/__init__.py",
+    "tests/e2e/test_grafana.py",
+    "tests/e2e/__init__.py",
+    "tests/finops/fakes.py",
+    "tests/finops/test_finops_integration.py",
+    "tests/finops/test_finops_unit.py",
+    "tests/finops/__init__.py",
+    "tests/governance/test_catalog.py",
+    "tests/governance/test_lineage.py",
+    "tests/governance/test_retention.py",
+    "tests/governance/__init__.py",
+    "tests/ingest/fakes.py",
+    "tests/ingest/test_generator.py",
+    "tests/ingest/test_ingest_integration.py",
+    "tests/ingest/test_ingest_unit.py",
+    "tests/ingest/test_seed.py",
+    "tests/ingest/__init__.py",
+    "tests/integration/test_airflow_api.py",
+    "tests/integration/test_mcp_live.py",
+    "tests/integration/__init__.py",
+    "tests/mcp/conftest.py",
+    "tests/mcp/test_server.py",
+    "tests/mcp/__init__.py",
+    "tests/model/test_model.py",
+    "tests/model/__init__.py",
+    "tests/observability/emit_metrics.py",
+    "tests/observability/test_metrics.py",
+    "tests/observability/__init__.py",
+    "tests/quality/conftest.py",
+    "tests/quality/test_runner.py",
+    "tests/quality/__init__.py",
+    "tests/spark/test_spark.py",
+    "tests/spark/__init__.py",
+    "tests/__init__.py",
+    "uv.lock"
+  ],
+  "fileCount": 139,
+  "manifests": {
+    "pyproject.toml": "[project]\nname = \"cloud-data-pipeline\"\nversion = \"0.1.0\"\nrequires-python = \"==3.11.*\"\ndependencies = [\n    \"boto3>=1.35\",\n    \"confluent-kafka>=2.6\",\n    \"deltalake>=0.22\",\n    \"jsonschema>=4.23\",\n    \"mcp>=1.9\",\n    \"opentelemetry-exporter-otlp-proto-http>=1.29\",\n    \"opentelemetry-sdk>=1.29\",\n    \"psycopg2-binary>=2.9.10\",\n    \"pyarrow>=18\",\n    \"redis>=5.2\",\n]\n\n[dependency-groups]\ndev = [\n    \"bandit>=1.8\",\n    \"mypy>=1.13\",\n    \"pip-audit>=2.7\",\n    \"playwright>=1.49\",\n    \"pytest>=8.3\",\n    \"pytest-cov>=6.0\",\n    \"requests>=2.32\",\n    \"ruff>=0.8\",\n    \"types-psycopg2\",\n    \"types-requests\",\n]\n\n[tool.uv]\npackage = false\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]\npythonpath = [\".\", \"mcp\", \"dags\"]\nmarkers = [\n    \"integration: needs the compose stack running\",\n    \"e2e: browser checks against Grafana\",\n]\naddopts = \"-m 'not integration and not e2e'\"\n\n[tool.coverage.run]\nbranch = true\n# dags and spark are measured inside their own containers (make test-dags, make test-spark)\nsource = [\"ingest\", \"quality\", \"finops\", \"mcp\", \"governance\"]\n\n[tool.ruff]\nline-length = 110\ntarget-version = \"py311\"\n\n[tool.ruff.lint]\nselect = [\"E\", \"F\", \"I\", \"B\", \"UP\", \"S\", \"SIM\"]\nignore = [\"S101\"]\n\n[tool.ruff.lint.per-file-ignores]\n\"tests/**\" = [\"S\", \"B\"]\n\n[tool.mypy]\npython_version = \"3.11\"\nignore_missing_imports = true\n"
+  },
+  "tests": [
+    "tests/conftest.py",
+    "tests/dags/conftest.py",
+    "tests/dags/test_dags.py",
+    "tests/dags/__init__.py",
+    "tests/e2e/test_grafana.py",
+    "tests/e2e/__init__.py",
+    "tests/finops/fakes.py",
+    "tests/finops/test_finops_integration.py",
+    "tests/finops/test_finops_unit.py",
+    "tests/finops/__init__.py",
+    "tests/governance/test_catalog.py",
+    "tests/governance/test_lineage.py",
+    "tests/governance/test_retention.py",
+    "tests/governance/__init__.py",
+    "tests/ingest/fakes.py",
+    "tests/ingest/test_generator.py",
+    "tests/ingest/test_ingest_integration.py",
+    "tests/ingest/test_ingest_unit.py",
+    "tests/ingest/test_seed.py",
+    "tests/ingest/__init__.py",
+    "tests/integration/test_airflow_api.py",
+    "tests/integration/test_mcp_live.py",
+    "tests/integration/__init__.py",
+    "tests/mcp/conftest.py",
+    "tests/mcp/test_server.py",
+    "tests/mcp/__init__.py",
+    "tests/model/test_model.py",
+    "tests/model/__init__.py",
+    "tests/observability/emit_metrics.py",
+    "tests/observability/test_metrics.py",
+    "tests/observability/__init__.py",
+    "tests/quality/conftest.py",
+    "tests/quality/test_runner.py",
+    "tests/quality/__init__.py",
+    "tests/spark/test_spark.py",
+    "tests/spark/__init__.py",
+    "tests/__init__.py"
+  ],
+  "workflows": [
+    ".github/workflows/ci.yml"
+  ],
+  "docker": [
+    "dags/Dockerfile",
+    "docker-compose.yml",
+    "ingest/Dockerfile",
+    "ingest/Dockerfile.dockerignore",
+    "mcp/Dockerfile",
+    "mcp/Dockerfile.dockerignore",
+    "spark/Dockerfile"
+  ],
+  "iac": [
+    "infra/terraform/main.tf"
+  ],
+  "docs": [
+    "docs/contracts/delta_tables.md",
+    "docs/contracts/env.md",
+    "docs/contracts/finops_mock.json",
+    "docs/contracts/kafka.md",
+    "docs/contracts/mcp_tools.md",
+    "docs/contracts/metrics.md",
+    "docs/contracts/order_event.schema.json",
+    "docs/contracts/tables.md",
+    "docs/data_dictionary.csv",
+    "docs/data_dictionary.md",
+    "docs/demo.gif",
+    "docs/diagrams/architecture.html",
+    "docs/diagrams/architecture.mmd",
+    "docs/diagrams/architecture.png",
+    "docs/diagrams/dag_flow.html",
+    "docs/diagrams/dag_flow.mmd",
+    "docs/diagrams/dag_flow.png",
+    "docs/diagrams/data_flow.html",
+    "docs/diagrams/data_flow.mmd",
+    "docs/diagrams/data_flow.png",
+    "docs/diagrams/erd.html",
+    "docs/diagrams/erd.mmd",
+    "docs/diagrams/erd.png",
+    "docs/diagrams/lineage.html",
+    "docs/diagrams/lineage.mmd",
+    "docs/diagrams/lineage.png",
+    "docs/erd.md",
+    "docs/map.md",
+    "docs/plan.md",
+    "docs/recovery.md",
+    "docs/screenshots/pipeline-health.png",
+    "docs/screenshots/quality.png",
+    "docs/screenshots/sales.png",
+    "docs/security/mcp-review.md",
+    "docs/source_to_target.md",
+    "docs/walkthrough.md"
+  ],
+  "diagrams": [
+    "docs/diagrams/architecture.mmd",
+    "docs/diagrams/architecture.png",
+    "docs/diagrams/dag_flow.mmd",
+    "docs/diagrams/data_flow.mmd",
+    "docs/diagrams/erd.mmd",
+    "docs/diagrams/lineage.mmd",
+    "governance/lineage.mmd"
+  ],
+  "screenshots": [
+    "docs/demo.gif",
+    "docs/diagrams/architecture.png",
+    "docs/diagrams/dag_flow.png",
+    "docs/diagrams/data_flow.png",
+    "docs/diagrams/erd.png",
+    "docs/diagrams/lineage.png",
+    "docs/screenshots/pipeline-health.png",
+    "docs/screenshots/quality.png",
+    "docs/screenshots/sales.png"
+  ],
+  "mermaid": [],
+  "license": false,
+  "securityMd": null,
+  "todo": [],
+  "roadmapSection": "",
+  "commits": {
+    "count": 118,
+    "first": "2026-11-24T22:45:30+01:00",
+    "last": "2026-11-25T16:11:49+01:00",
+    "perWeek": 118,
+    "activeWeeks": 1,
+    "recent": [
+      {
+        "sha": "bb0a471",
+        "date": "2026-11-25T16:11:49+01:00",
+        "message": "Update README.md"
+      },
+      {
+        "sha": "77b0f30",
+        "date": "2026-11-25T09:14:23+01:00",
+        "message": "fix(mcp): health check calls tools/list instead of /health"
+      },
+      {
+        "sha": "08bd374",
+        "date": "2026-11-25T09:09:22+01:00",
+        "message": "test(mcp): call the running server over http in the integration suite"
+      },
+      {
+        "sha": "2abc402",
+        "date": "2026-11-25T08:42:58+01:00",
+        "message": "docs: add ci badge to readme"
+      },
+      {
+        "sha": "b0eb8b5",
+        "date": "2026-11-25T08:08:13+01:00",
+        "message": "style(tests): shorten ingest integration docstring"
+      },
+      {
+        "sha": "be726d5",
+        "date": "2026-11-25T08:08:12+01:00",
+        "message": "test(mcp): run database-backed tests with the integration suite"
+      },
+      {
+        "sha": "bfb511b",
+        "date": "2026-11-25T08:08:10+01:00",
+        "message": "ci: gate bandit on medium findings and fix audit scans in ci"
+      },
+      {
+        "sha": "bdfdbaf",
+        "date": "2026-11-25T07:27:09+01:00",
+        "message": "build(infra): commit terraform lock file"
+      },
+      {
+        "sha": "4aceb5a",
+        "date": "2026-11-25T04:09:03+01:00",
+        "message": "docs: record final run results"
+      },
+      {
+        "sha": "9ec7813",
+        "date": "2026-11-25T03:39:11+01:00",
+        "message": "docs: add demo gif"
+      },
+      {
+        "sha": "559bdde",
+        "date": "2026-11-25T03:38:41+01:00",
+        "message": "docs(screenshots): add dashboard captures from the e2e run"
+      },
+      {
+        "sha": "d4552ef",
+        "date": "2026-11-25T03:38:40+01:00",
+        "message": "fix(dashboards): split category pie and recolour sales stats"
+      },
+      {
+        "sha": "26abcf3",
+        "date": "2026-11-25T03:38:38+01:00",
+        "message": "fix(e2e): wait until every panel shows data"
+      },
+      {
+        "sha": "a7e2117",
+        "date": "2026-11-25T03:29:09+01:00",
+        "message": "fix(tests): stop double -q hiding the pytest summary"
+      },
+      {
+        "sha": "e9f8e37",
+        "date": "2026-11-25T03:29:08+01:00",
+        "message": "fix(dags): share one fernet key across airflow containers"
+      },
+      {
+        "sha": "930d741",
+        "date": "2026-11-25T03:21:37+01:00",
+        "message": "fix(tests): use 127.0.0.1 in browser and prometheus tests"
+      },
+      {
+        "sha": "38ce0d1",
+        "date": "2026-11-25T03:21:36+01:00",
+        "message": "fix(build): start the scheduler after spark is healthy"
+      },
+      {
+        "sha": "a17ca56",
+        "date": "2026-11-25T03:21:35+01:00",
+        "message": "perf(spark): cut delta snapshot partitions from 50 to 4"
+      },
+      {
+        "sha": "c2ec574",
+        "date": "2026-11-25T03:21:31+01:00",
+        "message": "fix(dags): remove empty force fail env var masking the variable"
+      },
+      {
+        "sha": "3195dab",
+        "date": "2026-11-25T03:05:13+01:00",
+        "message": "fix(security): encrypt terraform resources and block public s3"
+      },
+      {
+        "sha": "30c81c4",
+        "date": "2026-11-25T02:53:59+01:00",
+        "message": "fix(security): run airflow image as non-root"
+      },
+      {
+        "sha": "e8e045d",
+        "date": "2026-11-25T02:53:57+01:00",
+        "message": "fix(security): run collector image as non-root"
+      },
+      {
+        "sha": "c80c66f",
+        "date": "2026-11-25T02:53:19+01:00",
+        "message": "fix(ingest): include the seed in order ids"
+      },
+      {
+        "sha": "9febe41",
+        "date": "2026-11-25T02:38:42+01:00",
+        "message": "docs: tighten recovery doc"
+      },
+      {
+        "sha": "fb85de2",
+        "date": "2026-11-25T02:38:41+01:00",
+        "message": "docs: add walkthrough of each component"
+      },
+      {
+        "sha": "53d5438",
+        "date": "2026-11-25T02:38:40+01:00",
+        "message": "docs: write readme"
+      },
+      {
+        "sha": "ad77650",
+        "date": "2026-11-25T02:25:45+01:00",
+        "message": "fix(infra): use a fresh seed per demo run"
+      },
+      {
+        "sha": "cddcf91",
+        "date": "2026-11-25T02:25:30+01:00",
+        "message": "fix(dashboards): show no failures instead of no data"
+      },
+      {
+        "sha": "15fa3ca",
+        "date": "2026-11-25T02:25:28+01:00",
+        "message": "fix(tests): add close to the seed test fake"
+      },
+      {
+        "sha": "7a745da",
+        "date": "2026-11-25T02:25:27+01:00",
+        "message": "fix(ingest): end generated events at the current time"
+      }
+    ]
+  },
+  "apiAvailable": true,
+  "ci": {
+    "workflow": "ci",
+    "status": "completed",
+    "conclusion": "failure",
+    "at": "2026-11-25T15:13:30Z",
+    "url": "https://github.com/siiick-brain/Cloud-data-pipeline/actions/runs/45642411925"
+  },
+  "releases": [],
+  "tags": [],
+  "issues": [],
+  "pulls": 0,
+  "milestones": [],
+  "contributors": [
+    "siiick-brain"
+  ],
+  "secretHits": 0,
+  "localOnly": false
+}

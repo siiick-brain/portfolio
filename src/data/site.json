@@ -1,0 +1,64 @@
+{
+  "name": "Davis Asoka",
+  "callName": "L",
+  "headline": "Cloud Engineer | DevSecOps | SOC Analyst | Cloud Security | Data Engineering & AI Security",
+  "openToInternships": true,
+  "location": "Gliwice, Poland",
+  "email": "devasoka38@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/davis-asoka-62a29a278",
+  "github": "https://github.com/siiick-brain",
+  "githubUser": "siiick-brain",
+  "cv": "",
+  "university": "Silesian University of Technology",
+  "faculty": "Faculty of Automatic Control, Electronics and Computer Science",
+  "skillChips": [
+    "AWS",
+    "Azure",
+    "GCP",
+    "Linux",
+    "Kubernetes",
+    "Terraform",
+    "Python",
+    "SIEM",
+    "Incident Response",
+    "Threat Hunting",
+    "CI/CD",
+    "IAM"
+  ],
+  "roles": [
+    "Cloud Engineer",
+    "DevSecOps",
+    "SOC Analyst",
+    "Data Engineer",
+    "AI Security"
+  ],
+  "timeline": [
+    {
+      "label": "Informatics studies, Silesian University of Technology",
+      "detail": "Faculty of Automatic Control, Electronics and Computer Science",
+      "when": ""
+    },
+    {
+      "label": "Customer service, Volkswagen",
+      "detail": "",
+      "when": "Since Feb 2025"
+    },
+    {
+      "label": "DHL",
+      "detail": "",
+      "when": ""
+    },
+    {
+      "label": "Jumia",
+      "detail": "",
+      "when": ""
+    },
+    {
+      "label": "Google IT Support Professional Certificate",
+      "detail": "",
+      "when": ""
+    }
+  ],
+  "showCv": false,
+  "showExperience": false
+}

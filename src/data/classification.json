@@ -1,0 +1,71 @@
+{
+  "kiln-infra-factory": {
+    "primary": "cloud",
+    "tags": [],
+    "confidence": 1
+  },
+  "Vigil-SOC-Lab": {
+    "primary": "security",
+    "tags": [],
+    "confidence": 1
+  },
+  "Bastion-Pipeline": {
+    "primary": "devsecops",
+    "tags": [],
+    "confidence": 1
+  },
+  "Cloud-data-pipeline": {
+    "primary": "data",
+    "tags": [
+      "devsecops",
+      "cloud"
+    ],
+    "confidence": 0.8
+  },
+  "Cloudops-Sentinel": {
+    "primary": "devsecops",
+    "tags": [],
+    "confidence": 0.65
+  },
+  "Assay-Cloud-Posture-Scanner": {
+    "primary": "cloud",
+    "tags": [
+      "security"
+    ],
+    "confidence": 1
+  },
+  "Self-healing-Container-platforma": {
+    "primary": "devsecops",
+    "tags": [],
+    "confidence": 0.88
+  },
+  "AegisGuard": {
+    "primary": "security",
+    "tags": [],
+    "confidence": 0.5
+  },
+  "failed-login-counter": {
+    "primary": "security",
+    "tags": [],
+    "confidence": 0.15
+  },
+  "retail-sales-data-warehouse": {
+    "primary": "data",
+    "tags": [
+      "cloud"
+    ],
+    "confidence": 0.48
+  },
+  "sales-kpi-reporting-automation": {
+    "primary": "data",
+    "tags": [
+      "tools"
+    ],
+    "confidence": 0.4
+  },
+  "it-ops-automation-toolkit": {
+    "primary": "tools",
+    "tags": [],
+    "confidence": 0.68
+  }
+}

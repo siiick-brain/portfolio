@@ -1,0 +1,191 @@
+{
+  "name": "Vigil-SOC-Lab",
+  "pushed_at": "2026-11-29T19:19:49Z",
+  "source": "readme-template",
+  "tldr": "A one-PC security operations lab on Wazuh with ATT&CK-mapped detections, safe simulations, hunts, incident response and tested Slack and Jira routing.",
+  "purpose": "Detection skills are hard to practise without logs, attacks and a response process that fit together. This lab puts endpoints, a firewall, a web app and a JSON application on an isolated Docker network, sends their logs to Wazuh and tests custom rules against simulated attacks with synthetic data. It is a learning lab: not a production SOC, with no real users and no compliance claim.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "HTML",
+      "why": "needs input"
+    },
+    {
+      "name": "PowerShell",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "Published ports bind to 127.0.0.1 only: manager 1514, 1515, 514 and 55000, indexer 9200, dashboard 8443, Mailpit 8025 and nginx 8080."
+  ],
+  "mermaid": "flowchart LR\n    subgraph lab[\"vigil-soc-lab 172.30.0.0/24 (internal)\"]\n        Web[web01 Ubuntu + agent]\n        DB[db01 Rocky + agent]\n        FW[firewall iptables]\n        App[JSON app]\n        Mail[Mailpit]\n        Sim[simulator]\n        Nginx[nginx]\n    end\n    subgraph web[\"vigil-soc-web 172.30.1.0/24 (internal)\"]\n        Juice[Juice Shop]\n    end\n    Manager[Wazuh manager]\n    Indexer[Wazuh indexer]\n    Dash[Wazuh dashboard]\n    Router[router.py]\n    Sim -->|SSH, scans| Web\n    Sim -->|scan| FW\n    Web -->|agent| Manager\n    DB -->|agent| Manager\n    FW -->|syslog| Manager\n    App -->|JSON volume| Manager\n    Nginx -->|access log volume| Manager\n    Nginx --> Juice\n    Manager -->|alerts| Indexer\n    Dash --> Indexer\n    Indexer -.->|read by scripts/e2e.ps1, not wired into the manager| Router\n    Router -->|Slack, Jira or mocks| Out[(notifications)]",
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "powershell -ExecutionPolicy Bypass -File scripts/init-env.ps1        # credentials into the ignored .env\npowershell -ExecutionPolicy Bypass -File scripts/generate-certs.ps1  # lab certificates\ndocker compose --env-file .env --file lab/compose.yml up --build --detach"
+    ],
+    "demo": null
+  },
+  "results": [
+    "End-to-end: simulation, indexed alert, Slack and Jira mocks: 8 of 8 scenarios passed: 2026-11-17: docs/e2e-results.md",
+    "Full test suite with the lab up: 539 passed, 0 failed: 2026-11-17: python -m pytest -q",
+    "Suite as CI sees it (fresh clone, no lab, no .env): 474 passed, 65 skipped, 0 failed; coverage 86 percent of library code (floor 85; the five browser and Docker capture drivers are excluded, see pyproject.toml): 2026-11-17: coverage run -m pytest, coverage report",
+    "Rule tests against the manager container alone: 61 passed: 2026-11-17: sh scripts/ci-rule-tests.sh",
+    "Lint and types: ruff clean; mypy strict clean on tools/: 2026-11-17: pyproject.toml",
+    "Hunts over the end-to-end window: 5 of 6 hunts found activity; root SSH login found none (sshd refuses root): 2026-11-17: artifacts/hunts/"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "Controls:",
+    "Published ports bind to 127.0.0.1; endpoints and Juice Shop sit on internal Docker networks with no route out (ADR 0004, zero trust).",
+    "Every simulation and the phishing sender refuse a target outside the lab subnet; tests prove it.",
+    "Secrets live only in the ignored .env; the simulator mounts only its own code; CI scans the full history with gitleaks; the pre-commit hook scans staged changes once core.hooksPath is set.",
+    "Container images and GitHub Actions are pinned by digest and commit SHA.",
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "46 test files in the repository, for example tests/rule_samples.json and tests/test_alert_volume_report.py.",
+    "CI workflows: ci.yml.",
+    "Last CI run (ci): success."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [
+    "See docs/roadmap.md."
+  ],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "From the README: Published ports bind to 127.0.0.1 only: manager 1514, 1515, 514 and 55000, indexer 9200, dashboard 8443, Mailpit 8025 and nginx 8080."
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "Controls: Published ports bind to 127.0.0.1; endpoints and Juice Shop sit on internal Docker networks with no route out (ADR 0004, zero trust)."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "46 test files in the repository, for example tests/rule_samples.json and tests/test_alert_volume_report.py. CI workflows: ci.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/Vigil-SOC-Lab/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/Vigil-SOC-Lab/blob/main/tests/rule_samples.json",
+      "https://github.com/siiick-brain/Vigil-SOC-Lab/blob/main/tests/test_alert_volume_report.py",
+      "https://github.com/siiick-brain/Vigil-SOC-Lab/blob/main/tests/test_auth_log_analyzer.py"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/Vigil-SOC-Lab/blob/main/.github/workflows/ci.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/Vigil-SOC-Lab/actions/runs/46300275216",
+    "security": "https://github.com/siiick-brain/Vigil-SOC-Lab/blob/main/SECURITY.md"
+  },
+  "checks": {
+    "score": 94,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": true,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}

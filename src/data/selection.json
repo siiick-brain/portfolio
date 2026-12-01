@@ -1,0 +1,114 @@
+{
+  "Bastion-Pipeline": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 1,
+    "decidedAt": "2026-11-27"
+  },
+  "kiln-infra-factory": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 4,
+    "decidedAt": "2026-11-27"
+  },
+  "Cloud-data-pipeline": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 5,
+    "decidedAt": "2026-11-27"
+  },
+  "Cloudops-Sentinel": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 6,
+    "decidedAt": "2026-11-27"
+  },
+  "Assay-Cloud-Posture-Scanner": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 3,
+    "decidedAt": "2026-11-27"
+  },
+  "Self-healing-Container-platforma": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 7,
+    "decidedAt": "2026-11-27"
+  },
+  "Vigil-SOC-Lab": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 2,
+    "decidedAt": "2026-11-27"
+  },
+  "AegisGuard": {
+    "included": true,
+    "status": "in-progress",
+    "source": "personal",
+    "featured": true,
+    "order": 8,
+    "decidedAt": "2026-11-27"
+  },
+  "retail-sales-data-warehouse": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": false,
+    "order": 9,
+    "decidedAt": "2026-11-27"
+  },
+  "sales-kpi-reporting-automation": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": false,
+    "order": 10,
+    "decidedAt": "2026-11-27"
+  },
+  "it-ops-automation-toolkit": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": false,
+    "order": 11,
+    "decidedAt": "2026-11-27"
+  },
+  "failed-login-counter": {
+    "included": true,
+    "status": "learning",
+    "source": "personal",
+    "featured": false,
+    "order": 12,
+    "decidedAt": "2026-11-27"
+  },
+  "Kiln-Infrastructure-Factory": {
+    "included": false,
+    "decidedAt": "2026-11-27"
+  },
+  "Calculator": {
+    "included": false,
+    "decidedAt": "2026-11-27"
+  },
+  "TasksCPP4": {
+    "included": false,
+    "decidedAt": "2026-11-27"
+  },
+  "portfolio": {
+    "included": false,
+    "decidedAt": "2026-11-30"
+  }
+}

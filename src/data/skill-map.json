@@ -1,0 +1,806 @@
+{
+  "signals": {
+    "python": {
+      "skill": "Python",
+      "area": "programming"
+    },
+    "c++": {
+      "skill": "C++",
+      "area": "programming"
+    },
+    "cpp": {
+      "skill": "C++",
+      "area": "programming"
+    },
+    "c": {
+      "skill": "C",
+      "area": "programming"
+    },
+    "rust": {
+      "skill": "Rust",
+      "area": "programming"
+    },
+    "go": {
+      "skill": "Go",
+      "area": "programming"
+    },
+    "typescript": {
+      "skill": "TypeScript",
+      "area": "programming"
+    },
+    "javascript": {
+      "skill": "JavaScript",
+      "area": "programming"
+    },
+    "dart": {
+      "skill": "Dart",
+      "area": "programming"
+    },
+    "flutter": {
+      "skill": "Flutter",
+      "area": "programming"
+    },
+    "bash": {
+      "skill": "Bash",
+      "area": "tools"
+    },
+    "shell": {
+      "skill": "Bash",
+      "area": "tools"
+    },
+    "powershell": {
+      "skill": "PowerShell",
+      "area": "tools"
+    },
+    "hcl": {
+      "skill": "Terraform",
+      "area": "cloud"
+    },
+    "terraform": {
+      "skill": "Terraform",
+      "area": "cloud"
+    },
+    "terragrunt": {
+      "skill": "Terragrunt",
+      "area": "cloud"
+    },
+    "aws": {
+      "skill": "AWS",
+      "area": "cloud"
+    },
+    "boto3": {
+      "skill": "AWS",
+      "area": "cloud"
+    },
+    "moto": {
+      "skill": "AWS",
+      "area": "cloud"
+    },
+    "azure": {
+      "skill": "Azure",
+      "area": "cloud"
+    },
+    "azurerm": {
+      "skill": "Azure",
+      "area": "cloud"
+    },
+    "google": {
+      "skill": "GCP",
+      "area": "cloud"
+    },
+    "gcp": {
+      "skill": "GCP",
+      "area": "cloud"
+    },
+    "kubernetes": {
+      "skill": "Kubernetes",
+      "area": "cloud"
+    },
+    "helm": {
+      "skill": "Helm",
+      "area": "cloud"
+    },
+    "dockerfile": {
+      "skill": "Docker",
+      "area": "devops"
+    },
+    "docker-compose": {
+      "skill": "Docker Compose",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "Docker",
+          "area": "devops"
+        }
+      ]
+    },
+    "github-actions": {
+      "skill": "GitHub Actions",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "CI/CD",
+          "area": "devops"
+        }
+      ]
+    },
+    "ansible": {
+      "skill": "Ansible",
+      "area": "devops"
+    },
+    "opa": {
+      "skill": "Policy as code (OPA)",
+      "area": "devops"
+    },
+    "cosign": {
+      "skill": "Sigstore cosign",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Supply chain security",
+          "area": "security"
+        }
+      ]
+    },
+    "sbom": {
+      "skill": "Supply chain security",
+      "area": "security"
+    },
+    "syft": {
+      "skill": "Syft (SBOM)",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Supply chain security",
+          "area": "security"
+        }
+      ]
+    },
+    "trivy": {
+      "skill": "Trivy",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Vulnerability scanning",
+          "area": "security"
+        }
+      ]
+    },
+    "bandit": {
+      "skill": "SAST",
+      "area": "security"
+    },
+    "semgrep": {
+      "skill": "Semgrep",
+      "area": "security",
+      "also": [
+        {
+          "skill": "SAST",
+          "area": "security"
+        }
+      ]
+    },
+    "siem": {
+      "skill": "SIEM",
+      "area": "security"
+    },
+    "wazuh": {
+      "skill": "Wazuh",
+      "area": "security",
+      "also": [
+        {
+          "skill": "SIEM",
+          "area": "security"
+        }
+      ]
+    },
+    "sigma": {
+      "skill": "Detection engineering",
+      "area": "security"
+    },
+    "iam": {
+      "skill": "IAM",
+      "area": "security"
+    },
+    "incident response": {
+      "skill": "Incident Response",
+      "area": "security"
+    },
+    "threat hunting": {
+      "skill": "Threat Hunting",
+      "area": "security"
+    },
+    "postgresql": {
+      "skill": "PostgreSQL",
+      "area": "data"
+    },
+    "psycopg": {
+      "skill": "PostgreSQL",
+      "area": "data"
+    },
+    "sqlalchemy": {
+      "skill": "SQL",
+      "area": "data"
+    },
+    "sql": {
+      "skill": "SQL",
+      "area": "data"
+    },
+    "pyspark": {
+      "skill": "Spark",
+      "area": "data"
+    },
+    "spark": {
+      "skill": "Spark",
+      "area": "data"
+    },
+    "airflow": {
+      "skill": "Airflow",
+      "area": "data"
+    },
+    "dbt": {
+      "skill": "dbt",
+      "area": "data"
+    },
+    "pandas": {
+      "skill": "pandas",
+      "area": "data"
+    },
+    "great_expectations": {
+      "skill": "Data quality",
+      "area": "data"
+    },
+    "fastapi": {
+      "skill": "FastAPI",
+      "area": "programming"
+    },
+    "pytest": {
+      "skill": "pytest",
+      "area": "tools",
+      "also": [
+        {
+          "skill": "Automated testing",
+          "area": "tools"
+        }
+      ]
+    },
+    "mcp": {
+      "skill": "Model Context Protocol",
+      "area": "ai"
+    },
+    "anthropic": {
+      "skill": "LLM APIs",
+      "area": "ai"
+    },
+    "openai": {
+      "skill": "LLM APIs",
+      "area": "ai"
+    },
+    "rag": {
+      "skill": "RAG",
+      "area": "ai"
+    },
+    "pgvector": {
+      "skill": "Vector search",
+      "area": "ai"
+    },
+    "esp32": {
+      "skill": "ESP32",
+      "area": "hardware"
+    },
+    "arduino": {
+      "skill": "Arduino",
+      "area": "hardware"
+    },
+    "raspberry pi": {
+      "skill": "Raspberry Pi",
+      "area": "hardware"
+    },
+    "gpio": {
+      "skill": "GPIO",
+      "area": "hardware"
+    },
+    "i2c": {
+      "skill": "I2C",
+      "area": "hardware"
+    },
+    "spi": {
+      "skill": "SPI",
+      "area": "hardware"
+    },
+    "1-wire": {
+      "skill": "1-Wire",
+      "area": "hardware"
+    },
+    "ds18b20": {
+      "skill": "1-Wire sensors",
+      "area": "hardware"
+    },
+    "ds2482": {
+      "skill": "1-Wire sensors",
+      "area": "hardware"
+    },
+    "mqtt": {
+      "skill": "MQTT",
+      "area": "hardware"
+    },
+    "firmware": {
+      "skill": "Firmware",
+      "area": "hardware"
+    },
+    "rtos": {
+      "skill": "RTOS",
+      "area": "hardware"
+    },
+    "fpga": {
+      "skill": "FPGA",
+      "area": "hardware"
+    },
+    "verilog": {
+      "skill": "Verilog",
+      "area": "hardware"
+    },
+    "kicad": {
+      "skill": "KiCad",
+      "area": "hardware"
+    },
+    "assembly": {
+      "skill": "Assembly",
+      "area": "hardware"
+    },
+    "masm": {
+      "skill": "Assembly",
+      "area": "hardware"
+    },
+    "simd": {
+      "skill": "SIMD",
+      "area": "hardware"
+    },
+    "uwp": {
+      "skill": "UWP",
+      "area": "programming"
+    },
+    "cmake": {
+      "skill": "CMake",
+      "area": "tools"
+    },
+    "linux": {
+      "skill": "Linux",
+      "area": "cloud"
+    },
+    "prometheus": {
+      "skill": "Prometheus",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "Observability",
+          "area": "devops"
+        }
+      ]
+    },
+    "grafana": {
+      "skill": "Grafana",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "Observability",
+          "area": "devops"
+        }
+      ]
+    },
+    "opentelemetry": {
+      "skill": "OpenTelemetry",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "Observability",
+          "area": "devops"
+        }
+      ]
+    },
+    "chaos mesh": {
+      "skill": "Chaos engineering",
+      "area": "devops"
+    },
+    "k3d": {
+      "skill": "k3d",
+      "area": "cloud",
+      "also": [
+        {
+          "skill": "Kubernetes",
+          "area": "cloud"
+        }
+      ]
+    },
+    "argocd": {
+      "skill": "Argo CD",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "GitOps",
+          "area": "devops"
+        }
+      ]
+    },
+    "gitops": {
+      "skill": "GitOps",
+      "area": "devops"
+    },
+    "jenkins": {
+      "skill": "Jenkins",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "CI/CD",
+          "area": "devops"
+        }
+      ]
+    },
+    "gitlab-ci": {
+      "skill": "CI/CD",
+      "area": "devops"
+    },
+    "falco": {
+      "skill": "Falco",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Runtime security",
+          "area": "security"
+        }
+      ]
+    },
+    "zeek": {
+      "skill": "Zeek",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Network monitoring",
+          "area": "security"
+        }
+      ]
+    },
+    "checkov": {
+      "skill": "Checkov",
+      "area": "security",
+      "also": [
+        {
+          "skill": "IaC scanning",
+          "area": "security"
+        }
+      ]
+    },
+    "sops": {
+      "skill": "SOPS",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Secrets management",
+          "area": "security"
+        }
+      ]
+    },
+    "vault": {
+      "skill": "HashiCorp Vault",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Secrets management",
+          "area": "security"
+        }
+      ]
+    },
+    "tpm2": {
+      "skill": "PKI and TPM",
+      "area": "security"
+    },
+    "pki": {
+      "skill": "PKI and TPM",
+      "area": "security"
+    },
+    "slsa": {
+      "skill": "Supply chain security",
+      "area": "security"
+    },
+    "sigstore": {
+      "skill": "Sigstore cosign",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Supply chain security",
+          "area": "security"
+        }
+      ]
+    },
+    "oidc": {
+      "skill": "IAM",
+      "area": "security"
+    },
+    "mitre-attack": {
+      "skill": "Threat Hunting",
+      "area": "security"
+    },
+    "threat-hunting": {
+      "skill": "Threat Hunting",
+      "area": "security"
+    },
+    "incident-response": {
+      "skill": "Incident Response",
+      "area": "security"
+    },
+    "detection-engineering": {
+      "skill": "Detection engineering",
+      "area": "security"
+    },
+    "delta": {
+      "skill": "Delta Lake",
+      "area": "data"
+    },
+    "kafka": {
+      "skill": "Kafka",
+      "area": "data"
+    },
+    "redpanda": {
+      "skill": "Kafka",
+      "area": "data"
+    },
+    "localstack": {
+      "skill": "AWS",
+      "area": "cloud"
+    },
+    "openpyxl": {
+      "skill": "Excel automation",
+      "area": "data"
+    },
+    "argo cd": {
+      "skill": "Argo CD",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "GitOps",
+          "area": "devops"
+        }
+      ]
+    },
+    "alertmanager": {
+      "skill": "Alertmanager",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "Observability",
+          "area": "devops"
+        }
+      ]
+    },
+    "tempo": {
+      "skill": "Grafana Tempo",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "Observability",
+          "area": "devops"
+        }
+      ]
+    },
+    "argo rollouts": {
+      "skill": "Argo Rollouts",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "GitOps",
+          "area": "devops"
+        }
+      ]
+    },
+    "kyverno": {
+      "skill": "Kyverno",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Policy as code (OPA)",
+          "area": "devops"
+        }
+      ]
+    },
+    "gitleaks": {
+      "skill": "Gitleaks",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Secrets management",
+          "area": "security"
+        }
+      ]
+    },
+    "zap": {
+      "skill": "OWASP ZAP",
+      "area": "security",
+      "also": [
+        {
+          "skill": "DAST",
+          "area": "security"
+        }
+      ]
+    },
+    "att&ck": {
+      "skill": "MITRE ATT&CK",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Detection engineering",
+          "area": "security"
+        }
+      ]
+    },
+    "delta lake": {
+      "skill": "Delta Lake",
+      "area": "data"
+    },
+    "ruff": {
+      "skill": "Ruff",
+      "area": "tools"
+    },
+    "mypy": {
+      "skill": "mypy",
+      "area": "tools"
+    },
+    "openssl": {
+      "skill": "OpenSSL",
+      "area": "security"
+    },
+    "wireguard": {
+      "skill": "WireGuard",
+      "area": "security"
+    },
+    "tshark": {
+      "skill": "Wireshark / tshark",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Network monitoring",
+          "area": "security"
+        }
+      ]
+    },
+    "iptables": {
+      "skill": "iptables",
+      "area": "security"
+    },
+    "jira": {
+      "skill": "Jira",
+      "area": "tools"
+    },
+    "slack": {
+      "skill": "Slack integrations",
+      "area": "tools"
+    },
+    "sonarcloud": {
+      "skill": "SonarCloud",
+      "area": "security",
+      "also": [
+        {
+          "skill": "SAST",
+          "area": "security"
+        }
+      ]
+    },
+    "github actions": {
+      "skill": "GitHub Actions",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "CI/CD",
+          "area": "devops"
+        }
+      ]
+    },
+    "gitlab": {
+      "skill": "GitLab CI",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "CI/CD",
+          "area": "devops"
+        }
+      ]
+    },
+    "docker compose": {
+      "skill": "Docker Compose",
+      "area": "devops",
+      "also": [
+        {
+          "skill": "Docker",
+          "area": "devops"
+        }
+      ]
+    },
+    "osv-scanner": {
+      "skill": "OSV-Scanner",
+      "area": "security",
+      "also": [
+        {
+          "skill": "Vulnerability scanning",
+          "area": "security"
+        }
+      ]
+    },
+    "pre-commit": {
+      "skill": "pre-commit hooks",
+      "area": "tools"
+    },
+    "redis": {
+      "skill": "Redis",
+      "area": "data"
+    },
+    "minio": {
+      "skill": "MinIO",
+      "area": "cloud"
+    },
+    "postgres": {
+      "skill": "PostgreSQL",
+      "area": "data"
+    },
+    "power bi": {
+      "skill": "Power BI",
+      "area": "data"
+    },
+    "chaos": {
+      "skill": "Chaos testing",
+      "area": "devops"
+    },
+    "slo": {
+      "skill": "SLOs and error budgets",
+      "area": "devops"
+    },
+    "phishing": {
+      "skill": "Phishing analysis",
+      "area": "security"
+    },
+    "pkcs#11": {
+      "skill": "PKCS#11 / HSM",
+      "area": "security",
+      "also": [
+        {
+          "skill": "PKI and TPM",
+          "area": "security"
+        }
+      ]
+    },
+    "softhsm": {
+      "skill": "PKCS#11 / HSM",
+      "area": "security",
+      "also": [
+        {
+          "skill": "PKI and TPM",
+          "area": "security"
+        }
+      ]
+    },
+    "googletest": {
+      "skill": "GoogleTest",
+      "area": "tools",
+      "also": [
+        {
+          "skill": "Automated testing",
+          "area": "tools"
+        }
+      ]
+    },
+    "fuzzing": {
+      "skill": "Fuzzing",
+      "area": "security"
+    },
+    "sanitizer": {
+      "skill": "Sanitizers (ASan/UBSan)",
+      "area": "tools"
+    },
+    "delta lakehouse": {
+      "skill": "Delta Lake",
+      "area": "data"
+    },
+    "star schema": {
+      "skill": "Dimensional modelling",
+      "area": "data"
+    }
+  }
+}

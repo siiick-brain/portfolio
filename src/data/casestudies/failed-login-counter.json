@@ -1,0 +1,166 @@
+{
+  "name": "failed-login-counter",
+  "pushed_at": "2026-10-15T16:38:29Z",
+  "source": "readme-template",
+  "tldr": "A small Python command-line tool that counts failed OpenSSH password logins by source IPv4 address.",
+  "purpose": "A small Python command-line tool that counts failed OpenSSH password logins by source IPv4 address. It reads a log file and reports the results; it does not monitor a computer in real time or block login attempts.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "needs input"
+  ],
+  "mermaid": null,
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "python .\\count_failed_logins.py .\\sample-auth.log",
+      "python3 count_failed_logins.py /var/log/auth.log"
+    ],
+    "demo": null
+  },
+  "results": [
+    "not measured yet"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "needs input"
+  ],
+  "testing": [
+    "1 test files in the repository, for example test_count_failed_logins.py."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "needs input"
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "needs input"
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "1 test files in the repository, for example test_count_failed_logins.py."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/failed-login-counter/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/failed-login-counter/blob/main/test_count_failed_logins.py"
+    ],
+    "workflows": [],
+    "ci": null,
+    "security": null
+  },
+  "checks": {
+    "score": 32,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": false,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": false,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": false,
+        "weight": 8
+      }
+    ]
+  }
+}

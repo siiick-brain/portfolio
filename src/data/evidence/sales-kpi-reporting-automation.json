@@ -1,0 +1,70 @@
+{
+  "version": 2,
+  "name": "sales-kpi-reporting-automation",
+  "pushed_at": "2026-07-31T09:07:27Z",
+  "topics": [],
+  "stars": 0,
+  "homepage": null,
+  "languages": {
+    "Python": 100
+  },
+  "readme": "# Sales KPI Reporting Automation\n\nThis builds on the Retail Sales Data Warehouse project. Once the data\nwas sitting in a warehouse, the obvious next question was: how does\nsomeone who isn't technical actually get value out of it? This script\nanswers that by turning raw SQL results into a formatted Excel report\nthat a stakeholder can open and understand in a few seconds, no\nexplanation needed.\n\n## What it does\n- **Pulls straight from the warehouse.** Connects to `dw.db` and runs\n  the analytical queries directly, no manual copy-pasting numbers.\n- **Formats the output properly.** Headers, colors, and column widths\n  are set in code, so the report looks intentional rather than like a\n  raw data dump.\n- **Includes real KPIs.** Total revenue, order count, average order\n  value, and active customers, calculated live from the data.\n- **Charts the trends.** Monthly revenue and top products get bar\n  charts, built with `openpyxl`, the same idea as a Power BI visual\n  but generated straight from the workbook.\n\n## How to run it\n```bash\npython report_generator.py\n```\nThis produces `Sales_KPI_Report.xlsx` with four sheets:\n1. **Executive Summary**, the top-line numbers\n2. **Revenue by Month**, a trend table with a chart\n3. **Top Products**, ranked by revenue, with a chart\n4. **Customer Segments**, performance broken down by segment\n\n## What I'd add next\n- Period-over-period comparisons instead of static numbers, like this\n  month vs. last month or year-over-year growth\n- Rebuilding this as a live Power BI or MicroStrategy dashboard instead\n  of a static export\n- Scheduling it to regenerate and email itself daily",
+  "readmeFile": "README.md",
+  "headings": [
+    "Sales KPI Reporting Automation",
+    "What it does",
+    "How to run it",
+    "What I'd add next"
+  ],
+  "files": [
+    "dw.db",
+    "README.md",
+    "report_generator.py",
+    "Sales_KPI_Report.xlsx"
+  ],
+  "fileCount": 4,
+  "manifests": {},
+  "tests": [],
+  "workflows": [],
+  "docker": [],
+  "iac": [],
+  "docs": [],
+  "diagrams": [],
+  "screenshots": [],
+  "mermaid": [],
+  "license": false,
+  "securityMd": null,
+  "todo": [],
+  "roadmapSection": "",
+  "commits": {
+    "count": 2,
+    "first": "2026-07-31T10:12:41+02:00",
+    "last": "2026-07-31T10:24:17+02:00",
+    "perWeek": 2,
+    "activeWeeks": 1,
+    "recent": [
+      {
+        "sha": "9852a09",
+        "date": "2026-07-31T10:24:17+02:00",
+        "message": "Update README"
+      },
+      {
+        "sha": "7ede027",
+        "date": "2026-07-31T10:12:41+02:00",
+        "message": "Initial commit: automated Sales KPI reporting tool"
+      }
+    ]
+  },
+  "apiAvailable": true,
+  "ci": null,
+  "releases": [],
+  "tags": [],
+  "issues": [],
+  "pulls": 0,
+  "milestones": [],
+  "contributors": [
+    "siiick-brain"
+  ],
+  "secretHits": 0,
+  "localOnly": false
+}

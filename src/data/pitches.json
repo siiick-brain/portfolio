@@ -1,0 +1,554 @@
+{
+  "Bastion-Pipeline": {
+    "source": "README: At a glance, What it demonstrates, What it does not demonstrate, Results from real runs",
+    "hook": "A release pipeline that checks who signed a build and where it came from before deploying it.",
+    "problem": "Software supply chain attacks work by slipping a modified build into a trusted release. A pipeline should prove where every artifact came from before it reaches production.",
+    "built": [
+      "Hash-locked builds, a hardened container, scanning gates, SBOMs and keyless signing with Sigstore",
+      "A release gate that checks digest, certificate identity, issuer, workflow, ref, commit and runner before anything deploys",
+      "GitOps deployment with Argo CD on kind, including a rollback by git revert",
+      "The same pipeline contract on GitHub Actions, GitLab CI and Jenkins"
+    ],
+    "proves": [
+      "Design CI/CD with security gates that block bad changes",
+      "Sign and verify releases and generate SBOMs and provenance",
+      "Write tests for failure cases, not just the happy path",
+      "Run GitOps deployments and roll them back"
+    ],
+    "results": [
+      {
+        "value": "264",
+        "label": "tests, 94% coverage"
+      },
+      {
+        "value": "2",
+        "label": "signed releases, verified outside CI"
+      },
+      {
+        "value": "9",
+        "label": "required checks on every pull request"
+      }
+    ],
+    "limits": "No cloud account, no production cluster and no real HSM. SoftHSM and the firmware simulator are software stand-ins and are labelled as such.",
+    "roles": [
+      "DevSecOps",
+      "Cloud Engineering"
+    ],
+    "ask": [
+      {
+        "q": "Why check the workflow, ref and runner instead of just the signature?",
+        "a": "A valid signature only proves someone signed it. The release gate also checks the certificate identity, issuer, workflow, ref, commit and runner, so a correctly signed build from the wrong pipeline is still rejected."
+      },
+      {
+        "q": "How do you know each security gate actually blocks something?",
+        "a": "Five open gate-demo pull requests each add one bad change: a secret, a vulnerable dependency, a failing test, an unpinned action or a root container. Each one turns its check red."
+      },
+      {
+        "q": "What happens to an unsigned image?",
+        "a": "It is refused before deployment. The kind demo shows it, and ten tampered provenance cases are rejected by the tests."
+      }
+    ],
+    "stack": [
+      "Sigstore cosign",
+      "Syft (SBOM)",
+      "Semgrep",
+      "Trivy",
+      "Argo CD",
+      "GitHub Actions"
+    ],
+    "opening": "The release gate checks the signature and the build identity. It can reject a valid signature if it came from the wrong workflow or branch."
+  },
+  "Vigil-SOC-Lab": {
+    "source": "README: Problem, Results from real runs, Verified and not verified",
+    "hook": "A Wazuh lab for testing detection rules and following alerts from the event to the response.",
+    "problem": "Detection skills are hard to practise without logs, attacks and a response process that fit together.",
+    "built": [
+      "Endpoints, a firewall, a web app and a JSON application on an isolated Docker network, all sending logs to Wazuh",
+      "23 custom detection rules tested against safe, synthetic attack simulations",
+      "Threat hunts over the captured window and alert routing to Slack and Jira mocks",
+      "A per-rule ATT&CK coverage matrix that says which rules fired, which were only replayed and which are unverified"
+    ],
+    "proves": [
+      "Write and test SIEM detection rules",
+      "Map detections to MITRE ATT&CK",
+      "Run threat hunts and an incident response process",
+      "Report coverage, including what was not verified"
+    ],
+    "results": [
+      {
+        "value": "8/8",
+        "label": "end-to-end attack scenarios detected and routed"
+      },
+      {
+        "value": "16/23",
+        "label": "custom rules raised alerts in the live lab"
+      },
+      {
+        "value": "539",
+        "label": "tests passed with the lab running"
+      }
+    ],
+    "limits": "A learning lab with synthetic data: not a production SOC, no real users and no compliance claim. 4 of the 23 rules are not verified yet.",
+    "roles": [
+      "SOC Analysis",
+      "Security"
+    ],
+    "ask": [
+      {
+        "q": "How do you know a detection rule really works?",
+        "a": "Each of the 23 custom rules has a status in an ATT&CK coverage matrix: 16 raised alerts in the live lab, 3 were checked by log replay only and 4 are marked not verified, with the reason for each."
+      },
+      {
+        "q": "How do you run attack simulations safely?",
+        "a": "Endpoints sit on internal Docker networks with no route out, published ports bind to 127.0.0.1, and every simulation refuses a target outside the lab subnet. Tests prove that refusal."
+      },
+      {
+        "q": "What can this lab not tell you?",
+        "a": "It is one Docker host with two endpoints and synthetic traffic, so detection rates here say nothing about a real network. Access log rules see only request lines, not request bodies."
+      }
+    ],
+    "stack": [
+      "Wazuh",
+      "Zeek",
+      "Falco",
+      "MITRE ATT&CK",
+      "WireGuard",
+      "Docker Compose"
+    ],
+    "opening": "In the live lab, 16 of the 23 custom rules raised alerts and all 8 end-to-end attack scenarios were detected and routed. The attacks are safe, synthetic simulations on one PC."
+  },
+  "Assay-Cloud-Posture-Scanner": {
+    "source": "README: Summary, Features, Evaluation results, Limits",
+    "hook": "A read-only scanner that flags cloud configuration issues in the AWS and Azure services it covers.",
+    "problem": "Misconfigured cloud resources are a common cause of breaches. Teams need to find them quickly without giving a scanner the power to change anything.",
+    "built": [
+      "33 rules across S3, EC2, RDS, IAM, CloudTrail, KMS, Secrets Manager, ACM and four Azure services",
+      "A guard that blocks any AWS call outside a read-only allowlist before the request is signed",
+      "Reports in JSON, SARIF, Markdown and an offline HTML file, with control references from seven security frameworks",
+      "A finding lifecycle that closes an issue only when a rescan stops seeing it"
+    ],
+    "proves": [
+      "Understand AWS and Azure security controls in depth",
+      "Build a security tool that is safe by design (read-only)",
+      "Measure a tool's accuracy against known ground truth",
+      "Map findings to CIS, NIST and ISO 27001"
+    ],
+    "results": [
+      {
+        "value": "20/20",
+        "label": "seeded issues found, 0 false alarms on the secure setup"
+      },
+      {
+        "value": "485",
+        "label": "tests, 98.4% coverage"
+      },
+      {
+        "value": "16 s",
+        "label": "full testbed scan, cold start"
+      }
+    ],
+    "limits": "Tested on Moto mocks and fixtures only. Live Azure collection is written but not verified.",
+    "roles": [
+      "Cloud Security",
+      "Cloud Engineering"
+    ],
+    "ask": [
+      {
+        "q": "How do you stop a security scanner from changing anything?",
+        "a": "Every AWS call passes a botocore hook that blocks anything outside a read-only allowlist before the request is signed. A CI check reads the source and fails on any unlisted call."
+      },
+      {
+        "q": "How do you know the scanner is accurate?",
+        "a": "It runs against a seeded testbed with known issues and finds 20 of 20, and against a secure stack where it reports nothing."
+      },
+      {
+        "q": "When is a finding closed?",
+        "a": "Only when a rescan stops seeing it. Findings move through a tracked lifecycle with owners and due dates."
+      }
+    ],
+    "stack": [
+      "Python",
+      "AWS",
+      "Azure",
+      "IAM",
+      "Checkov",
+      "Terraform"
+    ],
+    "opening": "Assay looks for issues like public storage and open network rules. On AWS, a guard blocks API calls outside its read-only allowlist before the request is signed."
+  },
+  "kiln-infra-factory": {
+    "source": "README: Results from real runs, Verified versus not verified, Controls and limits, Roadmap",
+    "hook": "Terraform modules for AWS, Azure and Google Cloud, with checks for policy violations and manual changes.",
+    "problem": "Infrastructure has to be repeatable across clouds and environments, and drift or a policy violation has to be caught before it reaches production.",
+    "built": [
+      "17 Terraform modules across three clouds, promoted between dev, stage and prod with Terragrunt",
+      "Drift detection that catches manual changes, plus OPA and Checkov policy gates",
+      "Ansible hardening for Rocky Linux and a two-tier PKI with OCSP and certificate rotation",
+      "No long-lived cloud keys: identity federation in all three clouds, secrets encrypted with SOPS"
+    ],
+    "proves": [
+      "Write Infrastructure as Code for more than one cloud",
+      "Enforce policy as code with OPA and Checkov",
+      "Detect and fix configuration drift",
+      "Manage certificates and secrets safely"
+    ],
+    "results": [
+      {
+        "value": "17",
+        "label": "modules; 28 terraform test runs passed"
+      },
+      {
+        "value": "687",
+        "label": "Checkov checks passed, 0 failed"
+      },
+      {
+        "value": "3",
+        "label": "clouds: AWS, Azure and GCP"
+      }
+    ],
+    "limits": "Verified on emulators and with static and mock tests. The modules have not been deployed to real cloud accounts yet; that is the next step on the roadmap.",
+    "roles": [
+      "Cloud Engineering",
+      "DevSecOps"
+    ],
+    "ask": [
+      {
+        "q": "Does a clean Checkov or OPA scan mean the setup is secure?",
+        "a": "No. A clean scan shows only that the configured checks found nothing. That is why the README separates verified, mock-only and not verified for every area."
+      },
+      {
+        "q": "How do you catch drift?",
+        "a": "A demo changes a queue setting outside Terraform. The drift check exits 2 and the plan shows the exact change. A classifier separates two known emulator artifacts from real drift, and the scheduled drift workflow passes on main."
+      },
+      {
+        "q": "How do you avoid long-lived cloud keys?",
+        "a": "There are none. Identity federation is used in all three clouds, and secrets are SOPS files encrypted with age, with the private key kept outside the repository."
+      }
+    ],
+    "stack": [
+      "Terraform",
+      "Terragrunt",
+      "AWS",
+      "Azure",
+      "GCP",
+      "SOPS"
+    ],
+    "opening": "17 Terraform modules across AWS, Azure and Google Cloud, promoted between dev, stage and prod. 28 terraform test runs and 687 Checkov checks passed, with 0 Checkov failures."
+  },
+  "Cloud-data-pipeline": {
+    "source": "README: The problem, What I built and why, Results, Tradeoffs",
+    "hook": "A pipeline that turns online shop events into sales tables and keeps track of duplicate and malformed records.",
+    "problem": "A business wants daily sales figures it can trust. That means no lost events, no double counting, bad records quarantined instead of dropped, loads that are safe to rerun and every number traceable to its source, all on 4 CPUs and 8 GB of RAM.",
+    "built": [
+      "Streaming ingest with Kafka, schema validation, a dead-letter queue and Redis deduplication",
+      "A Kimball star schema in PostgreSQL and a bronze, silver and gold Delta lakehouse with Spark",
+      "Airflow orchestration with two idempotent load styles, each proven by running it twice",
+      "Data quality checks, lineage, a catalog with PII tags and dashboards defined as code"
+    ],
+    "proves": [
+      "Build a streaming and batch data pipeline end to end",
+      "Model data for analytics (star schema, SCD2)",
+      "Make loads idempotent and data quality testable",
+      "Explain tradeoffs, not just pick tools"
+    ],
+    "results": [
+      {
+        "value": "100,000",
+        "label": "events in, each one landed, deduplicated or sent to the DLQ"
+      },
+      {
+        "value": "0",
+        "label": "orphan keys and 0 failed quality checks"
+      },
+      {
+        "value": "559 s",
+        "label": "full 100k demo, inside a 15 minute budget"
+      }
+    ],
+    "limits": "Spark runs in local mode in one container to fit the memory budget; the README maps each part to Databricks. AWS pieces run against an emulator.",
+    "roles": [
+      "Data Engineering",
+      "Cloud Engineering"
+    ],
+    "ask": [
+      {
+        "q": "How do you prevent double counting?",
+        "a": "Kafka offsets are committed only after the database commit, Redis is a fast first dedupe filter and the raw primary key is the final guard. In the 100k run, 2,052 duplicates were rejected."
+      },
+      {
+        "q": "Why Airflow 2.11 and not Airflow 3?",
+        "a": "Airflow 3 dropped task SLAs, which this project needs. A slim image also cut startup from over 4 minutes to under 2."
+      },
+      {
+        "q": "Why is load_date the date data arrived, not the date of the sale?",
+        "a": "So late events land in the next partition instead of rewriting history. Every load stays safe to rerun."
+      }
+    ],
+    "stack": [
+      "Kafka",
+      "Spark",
+      "Delta Lake",
+      "Airflow",
+      "PostgreSQL",
+      "Terraform"
+    ],
+    "opening": "In a run with 100,000 input events, 96,966 landed, 2,052 duplicates were rejected and 982 malformed events went to a separate queue."
+  },
+  "Cloudops-Sentinel": {
+    "source": "README: Problem, Results, Design decisions",
+    "hook": "A monitoring setup that injects faults into a test service and checks which alerts fire.",
+    "problem": "Teams need to connect service health signals to an operational response, and know their alerts actually fire when something breaks.",
+    "built": [
+      "Prometheus, Grafana, Alertmanager and Tempo with dashboards and alerts kept as code",
+      "SLO burn-rate alerting instead of simple thresholds",
+      "A chaos runner that injects latency, errors, outages, network delay, CPU and memory pressure",
+      "Alert routing to Slack and Jira (local mocks by default)"
+    ],
+    "proves": [
+      "Set up observability: metrics, logs and traces",
+      "Write SLOs and burn-rate alerts",
+      "Test alerting with fault injection",
+      "Document design decisions as ADRs"
+    ],
+    "results": [
+      {
+        "value": "6/6",
+        "label": "injected faults caught by the expected alert"
+      },
+      {
+        "value": "6",
+        "label": "fault types: latency, errors, outage, network delay, CPU, memory"
+      },
+      {
+        "value": "4",
+        "label": "architecture decision records"
+      }
+    ],
+    "limits": "Runs locally. Slack and Jira are mocked by default.",
+    "roles": [
+      "Cloud Engineering",
+      "DevSecOps"
+    ],
+    "ask": [
+      {
+        "q": "Why burn-rate alerts instead of simple thresholds?",
+        "a": "They alert on how fast the error budget is being used. A fast burn over 5 minutes and 1 hour pages; a slower burn over 30 minutes and 6 hours opens a ticket. promtool tests check each alert fires at its rate and stays quiet below it."
+      },
+      {
+        "q": "How do you know the alerts fire when something breaks?",
+        "a": "A chaos runner injects latency, errors, a stopped service and CPU, memory, disk and network faults, checks the expected alert fired and fails if a required check does not pass."
+      },
+      {
+        "q": "What happens after an alert fires?",
+        "a": "Alertmanager groups it and calls a router that opens one Jira issue per group, deduplicates repeats, closes the issue on resolve and posts to Slack."
+      }
+    ],
+    "stack": [
+      "Prometheus",
+      "Alertmanager",
+      "OpenTelemetry",
+      "Grafana Tempo",
+      "Grafana",
+      "Docker Compose"
+    ],
+    "opening": "A chaos runner injects six kinds of fault into a test service: latency, errors, outage, network delay, CPU and memory. In each of the 6 runs the expected alert fired."
+  },
+  "Self-healing-Container-platforma": {
+    "source": "README intro, Results, What I would do differently in production",
+    "hook": "A Kubernetes lab that measures failed requests and recovery time during outages and rollbacks.",
+    "problem": "A workload can recover from a failure and still burn through its error budget on the way. Recovery has to be measured from the client's side.",
+    "built": [
+      "A k3d cluster with chaos experiments: pod crash, slow response and memory exhaustion",
+      "Argo CD GitOps with rollback by git revert and Argo Rollouts canary releases",
+      "Grafana RED and SLO dashboards, with crash diagnostics archived to MinIO",
+      "A tuned resilience profile compared against the default"
+    ],
+    "proves": [
+      "Run and test Kubernetes workloads under failure",
+      "Use canary releases and automated rollback",
+      "Measure reliability with SLOs and error budgets",
+      "Reason about what would change in production"
+    ],
+    "results": [
+      {
+        "value": "30.8% → 11.6%",
+        "label": "failed requests in the slow-response test after tuning"
+      },
+      {
+        "value": "7 s",
+        "label": "from revert push to healthy again"
+      },
+      {
+        "value": "121 s",
+        "label": "for a bad canary to be aborted automatically"
+      }
+    ],
+    "limits": "One control-plane node. In production I would use a highly available control plane, private ingress and managed alert routing, and rerun the failure suite on that topology.",
+    "roles": [
+      "Cloud Engineering",
+      "DevSecOps"
+    ],
+    "ask": [
+      {
+        "q": "Why measure failed requests and not just recovery time?",
+        "a": "A workload can recover and still burn its error budget on the way. Recovery time alone hides what users experienced."
+      },
+      {
+        "q": "How fair was the comparison between profiles?",
+        "a": "The image, GitOps revision and load settings were held constant across profiles, and all 180 trials were validated. Each result is a median and p95 with the request failure rate."
+      },
+      {
+        "q": "What would change in production?",
+        "a": "A highly available control plane instead of one node, private ingress for operational endpoints, managed alert routing, and rerunning the failure suite on that topology."
+      }
+    ],
+    "stack": [
+      "Kubernetes",
+      "Argo Rollouts",
+      "Helm",
+      "Kyverno",
+      "k3d",
+      "Go"
+    ],
+    "opening": "In the slow-response test on a local k3d cluster, tuning cut failed requests from 30.8% to 11.6%. Rolling back a bad release with git revert took 7 seconds to get healthy again."
+  },
+  "AegisGuard": {
+    "source": "README: intro, What it detects, Security controls and limits, Roadmap",
+    "hook": "A C++ game server that validates movement and combat on the server.",
+    "problem": "Online games trust the server, not the client. The server has to validate every input and reject impossible movement or replayed traffic.",
+    "built": [
+      "An authoritative server simulation for movement, health and hit results",
+      "Checks for out-of-range movement, replayed input, excessive speed, teleports and aim snaps",
+      "TLS 1.3, bounded protocol frames, expiring session credentials and rate limits",
+      "Deterministic tests and a spatial query benchmark"
+    ],
+    "proves": [
+      "Write modern C++ with security in mind",
+      "Design and validate a network protocol",
+      "Think about abuse cases and rate limiting"
+    ],
+    "results": [
+      {
+        "value": "125/125",
+        "label": "C++ tests passed in the latest full run"
+      },
+      {
+        "value": "91.5%",
+        "label": "line coverage (target 90%)"
+      }
+    ],
+    "limits": "In progress. The detector only observes, it has not been calibrated on real gameplay, and the service is not meant for public traffic yet.",
+    "roles": [
+      "Security"
+    ],
+    "ask": [
+      {
+        "q": "Does a detection signal mean a player is cheating?",
+        "a": "No. The detector records protocol violations, not intent. It only observes and does not ban anyone, and no real-player false positive rate has been measured."
+      },
+      {
+        "q": "Who decides where a player is?",
+        "a": "The server owns movement, health and hit results. The position a client reports is used only for anomaly checks."
+      }
+    ],
+    "stack": [
+      "C++",
+      "CMake",
+      "GoogleTest",
+      "Sanitizers (ASan/UBSan)",
+      "Fuzzing",
+      "OpenSSL"
+    ],
+    "opening": "The server checks for out-of-range movement, replayed input, excessive speed, teleports and aim snaps. The latest full run passed 125 of 125 C++ tests at 91.5% line coverage."
+  },
+  "retail-sales-data-warehouse": {
+    "source": "README: intro, What it covers, What I'd add next",
+    "hook": "A star schema for answering questions about retail sales with SQL.",
+    "problem": "Raw transactional data is hard to analyse. A warehouse reshapes it so questions like revenue by month or top products take one query.",
+    "built": [
+      "An ETL pipeline: extract from CSV, transform in Python, load into SQL",
+      "One fact table and four dimension tables (date, product, customer, store)",
+      "Analytical SQL for revenue by month, top products, store performance and customer segments"
+    ],
+    "proves": [
+      "Design a star schema",
+      "Write ETL in Python",
+      "Write analytical SQL"
+    ],
+    "results": [],
+    "limits": "Runs locally on SQLite. The schema is plain ANSI SQL so it would load into Snowflake unchanged.",
+    "roles": [
+      "Data Engineering"
+    ],
+    "ask": [
+      {
+        "q": "Would this work in a cloud warehouse?",
+        "a": "The schema is plain ANSI SQL, so it loads into Snowflake unchanged, and the ETL script documents how the local load would be swapped for COPY INTO or an Azure Data Factory pipeline."
+      }
+    ]
+  },
+  "sales-kpi-reporting-automation": {
+    "source": "README: intro, What it does, What I'd add next",
+    "hook": "Turns warehouse data into a formatted Excel report with charts.",
+    "problem": "Data in a warehouse only helps if someone who isn't technical can use it.",
+    "built": [
+      "Queries the warehouse directly, no manual copy and paste",
+      "Calculates revenue, order count, average order value and active customers",
+      "Builds a formatted workbook with bar charts for monthly revenue and top products"
+    ],
+    "proves": [
+      "Automate reporting with Python",
+      "Present data for business users"
+    ],
+    "results": [],
+    "limits": "A static export for now. Next would be period-over-period comparisons and a scheduled daily run.",
+    "roles": [
+      "Data Engineering"
+    ]
+  },
+  "it-ops-automation-toolkit": {
+    "source": "README: Scripts, Why I built these three, What I'd add next",
+    "hook": "Three Python scripts for checking reachability, service health and logs.",
+    "problem": "Support work repeats the same checks every day. Scripts make them faster and consistent.",
+    "built": [
+      "network_monitor.py: checks whether hosts are reachable",
+      "api_health_check.py: checks service health",
+      "log_parser.py: groups errors from log files"
+    ],
+    "proves": [
+      "Automate operational checks with Python",
+      "Turn real support experience into tooling"
+    ],
+    "results": [],
+    "limits": "Scripts run on demand. Next would be scheduling them with alerts and combining them into one CLI.",
+    "roles": [
+      "Cloud Engineering",
+      "SOC Analysis"
+    ]
+  },
+  "failed-login-counter": {
+    "source": "README: intro, What it counts, Privacy",
+    "hook": "A command-line tool that counts failed SSH logins by source IP address.",
+    "problem": "Brute-force login attempts show up in auth logs as many failed passwords from the same address.",
+    "built": [
+      "Counts lines containing 'Failed password' by source IPv4 address",
+      "Sorts results by count and handles lines without a valid address",
+      "Includes a sample log so real logs never need to be shared"
+    ],
+    "proves": [
+      "Parse and analyse security logs",
+      "Write small, tested Python tools"
+    ],
+    "results": [],
+    "limits": "A learning project. It reads a log file; it does not monitor in real time or block anything.",
+    "roles": [
+      "SOC Analysis"
+    ],
+    "ask": [
+      {
+        "q": "What about privacy with real logs?",
+        "a": "Real authentication logs contain usernames and IP addresses, so the project ships a sample log and the README says to keep real logs private."
+      }
+    ]
+  }
+}

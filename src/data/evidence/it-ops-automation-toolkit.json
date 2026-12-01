@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "name": "it-ops-automation-toolkit",
+  "pushed_at": "2026-07-31T09:07:16Z",
+  "topics": [],
+  "stars": 0,
+  "homepage": null,
+  "languages": {
+    "Python": 100
+  },
+  "readme": "# IT Ops Automation Toolkit\n\nThree small Python scripts, each one taking something I used to check\nmanually in support work and turning it into a script that does the\nsame job in under a second.\n\n## Scripts\n\n### 1. `network_monitor.py`\nChecks TCP connectivity for a list of host:port targets instead of\ntesting each one by hand. Logs UP or DOWN status with latency to\n`network_status_log.csv` and flags anything that's failing.\n```bash\npython network_monitor.py\n```\n\n### 2. `api_health_check.py`\nCalls an API endpoint, times the response, and retries with\nexponential backoff before it actually gives up and flags the service\nas down. This is the same retry pattern real monitoring tools use, not\njust a single ping and a shrug.\n```bash\npython api_health_check.py\n```\n\n### 3. `log_parser.py`\nReads an application log, sorts each line by severity, and groups\nerrors into categories: connection, authentication, database, disk. It\nturns scrolling through a log file looking for problems into something\nthat finishes before you've finished reading this sentence.\n```bash\npython generate_sample_log.py   # builds a realistic sample log to test against\npython log_parser.py sample_app.log\n```\n\n## Why I built these three\nEach one maps to something I actually did by hand in customer support\nroles: checking whether a system was reachable, chasing down access or\nservice issues, and digging through records to find what went wrong. I\nwanted to see what that same judgment looks like once it's written as\ncode instead of repeated by a person every time.\n\n## What I'd add next\n- Hook `network_monitor.py` and `api_health_check.py` into a scheduler,\n  cron or Task Scheduler, and have them send a Slack or email alert on\n  failure\n- Feed `log_parser.py`'s categorized errors to an LLM and have it draft\n  a first-pass incident summary\n- Combine all three into a single CLI tool with subcommands",
+  "readmeFile": "README.md",
+  "headings": [
+    "IT Ops Automation Toolkit",
+    "Scripts",
+    "1. `network_monitor.py`",
+    "2. `api_health_check.py`",
+    "3. `log_parser.py`",
+    "Why I built these three",
+    "What I'd add next"
+  ],
+  "files": [
+    "api_health_check.py",
+    "generate_sample_log.py",
+    "log_parser.py",
+    "network_monitor.py",
+    "README.md"
+  ],
+  "fileCount": 5,
+  "manifests": {},
+  "tests": [],
+  "workflows": [],
+  "docker": [],
+  "iac": [],
+  "docs": [],
+  "diagrams": [],
+  "screenshots": [],
+  "mermaid": [],
+  "license": false,
+  "securityMd": null,
+  "todo": [],
+  "roadmapSection": "",
+  "commits": {
+    "count": 2,
+    "first": "2026-07-31T10:09:22+02:00",
+    "last": "2026-07-31T10:25:32+02:00",
+    "perWeek": 2,
+    "activeWeeks": 1,
+    "recent": [
+      {
+        "sha": "946dda7",
+        "date": "2026-07-31T10:25:32+02:00",
+        "message": "Update README"
+      },
+      {
+        "sha": "326cbf5",
+        "date": "2026-07-31T10:09:22+02:00",
+        "message": "Initial commit: IT ops automation scripts (monitoring, API health checks, log parsing)"
+      }
+    ]
+  },
+  "apiAvailable": true,
+  "ci": null,
+  "releases": [],
+  "tags": [],
+  "issues": [],
+  "pulls": 0,
+  "milestones": [],
+  "contributors": [
+    "siiick-brain"
+  ],
+  "secretHits": 0,
+  "localOnly": false
+}

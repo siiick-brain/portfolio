@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "name": "retail-sales-data-warehouse",
+  "pushed_at": "2026-07-31T09:58:23Z",
+  "topics": [],
+  "stars": 0,
+  "homepage": null,
+  "languages": {
+    "Python": 100
+  },
+  "readme": "# Retail Sales Data Warehouse (Star Schema + ETL)\n\nThis is a small data warehousing project I built to understand the full\npath data takes from a raw transactional source to something you can\nactually query for business questions. Synthetic retail sales data gets\nextracted, reshaped into a star schema, and loaded into a warehouse. It's\nscaled down to run locally, but the structure follows the same pattern\nused in production Snowflake or Azure data warehouse setups.\n\n## What it covers\n- **Dimensional modeling.** One fact table (`fact_sales`) and four\n  dimension tables: `dim_date`, `dim_product`, `dim_customer`, `dim_store`.\n- **A real ETL pipeline.** Extract from CSV, transform in Python, load\n  into SQL. Nothing simulated, it actually runs.\n- **Analytical SQL.** Joins, aggregations, and grouping to answer the\n  kind of questions a warehouse exists for: revenue by month, top\n  products, store performance, customer segmentation.\n- **A path to the cloud.** `schema.sql` is plain ANSI SQL, so it loads\n  into Snowflake without changes. `etl.py` also documents how the local\n  SQLite load step would be swapped for Snowflake's `COPY INTO` or an\n  Azure Data Factory pipeline.\n\n## How to run it\n```bash\npip install --break-system-packages -r requirements.txt   # stdlib only, nothing to install\npython generate_data.py   # builds raw_data/*.csv, a stand-in for a source system\npython etl.py              # builds dw.db from schema.sql\n```\nFrom there you can run `analysis_queries.sql` against `dw.db` with any\nSQLite client, or copy `schema.sql` and `analysis_queries.sql` into a\nSnowflake worksheet once the same CSVs are staged there.\n\n## Files\n| File | Purpose |\n|---|---|\n| `schema.sql` | Star schema DDL (dim/fact tables) |\n| `generate_data.py` | Generates synthetic source CSVs |\n| `etl.py` | Extract, transform, and load pipeline into the warehouse |\n| `analysis_queries.sql` | Example analytical queries |\n\n## What I'd add next\n- Slowly changing dimensions (SCD Type 2) for `dim_customer`\n- A real Snowflake trial account in place of the local SQLite load\n- Orchestration with Azure Data Factory or just a cron job for now\n- A BI layer on top, probably Power BI or Metabase, connected live to the warehouse",
+  "readmeFile": "README.md",
+  "headings": [
+    "Retail Sales Data Warehouse (Star Schema + ETL)",
+    "What it covers",
+    "How to run it",
+    "Files",
+    "What I'd add next"
+  ],
+  "files": [
+    ".gitignore",
+    ".vscode/settings.json",
+    "analysis_queries.sql",
+    "etl.py",
+    "generate_data.py",
+    "README.md",
+    "requirements.txt",
+    "schema.sql"
+  ],
+  "fileCount": 8,
+  "manifests": {
+    "requirements.txt": "# No external dependencies — this project uses only the Python standard\r\n# library (csv, sqlite3, datetime) so it runs anywhere without pip installs.\r\n"
+  },
+  "tests": [],
+  "workflows": [],
+  "docker": [],
+  "iac": [],
+  "docs": [],
+  "diagrams": [],
+  "screenshots": [],
+  "mermaid": [],
+  "license": false,
+  "securityMd": null,
+  "todo": [],
+  "roadmapSection": "",
+  "commits": {
+    "count": 4,
+    "first": "2026-07-31T09:46:01+02:00",
+    "last": "2026-07-31T11:58:23+02:00",
+    "perWeek": 4,
+    "activeWeeks": 1,
+    "recent": [
+      {
+        "sha": "6db55ec",
+        "date": "2026-07-31T11:58:23+02:00",
+        "message": "Update README.md"
+      },
+      {
+        "sha": "e58be90",
+        "date": "2026-07-31T10:19:43+02:00",
+        "message": "Update README"
+      },
+      {
+        "sha": "a22238f",
+        "date": "2026-07-31T09:47:23+02:00",
+        "message": "Stop tracking generated database and raw data files"
+      },
+      {
+        "sha": "b8a1698",
+        "date": "2026-07-31T09:46:01+02:00",
+        "message": "Initial commit: retail sales data warehouse with ETL pipeline"
+      }
+    ]
+  },
+  "apiAvailable": true,
+  "ci": null,
+  "releases": [],
+  "tags": [],
+  "issues": [],
+  "pulls": 0,
+  "milestones": [],
+  "contributors": [
+    "siiick-brain"
+  ],
+  "secretHits": 0,
+  "localOnly": false
+}

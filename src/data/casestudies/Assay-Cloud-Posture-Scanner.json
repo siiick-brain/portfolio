@@ -1,0 +1,186 @@
+{
+  "name": "Assay-Cloud-Posture-Scanner",
+  "pushed_at": "2026-11-24T07:59:36Z",
+  "source": "readme-template",
+  "tldr": "Read-only cloud security posture scanner for AWS and Azure, tested on Moto",
+  "purpose": "Cloud security posture scanner for AWS and Azure. It reads resource configuration through read-only API calls, flags public storage, open network rules, missing encryption, risky IAM and weak key handling, scores each finding from 0 to 10 and writes evidence reports with control references from seven security frameworks.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "PowerShell",
+      "why": "needs input"
+    },
+    {
+      "name": "HCL",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "Collectors return normalized resources and the engine runs the rules for each resource type."
+  ],
+  "mermaid": "flowchart LR\n  subgraph sources[\"Sources (local only)\"]\n    moto[\"Moto 5.2.6 emulator<br/>Terraform testbed, 25 resources\"]\n    azfx[\"Azure fixtures<br/>synthetic JSON\"]\n    plan[\"Terraform plan JSON\"]\n    tools[\"Trivy, Prowler, Checkov<br/>and OpenSCAP results\"]\n  end\n  subgraph scanner[\"assay-cspm\"]\n    hook[\"allowlist hook<br/>Describe, List and Get only\"]\n    col[\"collectors<br/>14 AWS types, 5 Azure types\"]\n    eng[\"rule engine<br/>33 rules\"]\n    score[\"scoring<br/>0 to 10 and a band\"]\n    map[\"mapping<br/>7 framework families\"]\n    ing[\"ingest<br/>dedupe by resource and issue\"]\n    store[(\"SQLite store<br/>lifecycle, SLA, history\")]\n    rep[\"reports<br/>JSON, SARIF, Markdown, HTML\"]\n  end\n  subgraph checks[\"Standalone checks\"]\n    iam[\"iam-review<br/>least-privilege proposal and diff\"]\n    tls[\"tls-check<br/>certs, keys, loopback endpoints\"]\n  end\n  ci[\"CI static check<br/>no unlisted boto3 call\"]\n  moto -->|read-only API calls| hook --> col\n  azfx --> col\n  plan --> col\n  col -->|normalized resources| eng --> score --> map --> store\n  tools --> ing --> store\n  store -->|rescan closes or reopens| store\n  store --> rep -->|SHA-256 manifest| out[\"report set\"]\n  ci -. guards .-> hook",
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "uv sync\ndocker run -d --name moto -p 5000:5000 motoserver/moto:5.2.6\ncd testbed/insecure && terraform init && terraform apply -auto-approve && cd ../..\nuv run cspm scan --provider aws --mode emulator --endpoint http://localhost:5000 --now +120d --out out/aws\nuv run cspm report --input out/aws/findings.json --out out/report"
+    ],
+    "demo": null
+  },
+  "results": [
+    "Recall on seeded ground truth: 20 of 20",
+    "Findings on secure testbed: 0",
+    "Full testbed scan: 16.1 s cold, about 8 s warm",
+    "Tests: 485, all pass",
+    "Coverage: 98.4 percent"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "Read-only by design: see docs/threat-model.md, docs/adr/0004-read-only-enforcement.md and SECURITY.md for reporting.",
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "44 test files in the repository, for example tests/contracts/test_contracts.py and tests/contracts/__init__.py.",
+    "CI workflows: ci.yml, regression.yml, security.yml.",
+    "Last CI run (security): success."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "From the README: Collectors return normalized resources and the engine runs the rules for each resource type."
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "Read-only by design: see docs/threat-model.md, docs/adr/0004-read-only-enforcement.md and SECURITY.md for reporting. The repository has a SECURITY.md with a reporting policy."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "44 test files in the repository, for example tests/contracts/test_contracts.py and tests/contracts/__init__.py. CI workflows: ci.yml, regression.yml, security.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/tests/contracts/test_contracts.py",
+      "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/tests/contracts/__init__.py",
+      "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/tests/integration/test_collectors_emulator.py"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/.github/workflows/ci.yml",
+      "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/.github/workflows/regression.yml",
+      "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/.github/workflows/security.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/actions/runs/46450654369",
+    "security": "https://github.com/siiick-brain/Assay-Cloud-Posture-Scanner/blob/main/SECURITY.md"
+  },
+  "checks": {
+    "score": 94,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": true,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}

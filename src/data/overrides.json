@@ -1,0 +1,54 @@
+{
+  "Bastion-Pipeline": {
+    "title": "Bastion Pipeline",
+    "highlights": [
+      "264 tests, 94% coverage",
+      "2 signed releases"
+    ]
+  },
+  "kiln-infra-factory": {
+    "title": "Kiln Infrastructure Factory",
+    "highlights": [
+      "AWS, Azure and GCP"
+    ]
+  },
+  "Cloud-data-pipeline": {
+    "title": "Cloud Data Pipeline",
+    "summary": "An end-to-end e-commerce data pipeline on one laptop: streaming ingest, a Kimball star schema and a Delta lakehouse. No lost events, no double counting, bad records quarantined and every load safe to rerun."
+  },
+  "Cloudops-Sentinel": {
+    "title": "CloudOps Sentinel"
+  },
+  "Assay-Cloud-Posture-Scanner": {
+    "title": "Assay Cloud Posture Scanner"
+  },
+  "Self-healing-Container-platforma": {
+    "title": "Self-Healing Container Platforma",
+    "summary": "A k3d platform that measures what clients actually feel during a pod failure or a bad release, using recovery time and failed requests rather than just \"it came back\".",
+    "highlights": [
+      "Failed requests 30.8% to 11.6%",
+      "Bad canary aborted in ~121 s"
+    ]
+  },
+  "Vigil-SOC-Lab": {
+    "title": "Vigil SOC Lab"
+  },
+  "AegisGuard": {
+    "title": "AegisGuard"
+  },
+  "sales-kpi-reporting-automation": {
+    "title": "Sales KPI Reporting Automation",
+    "summary": "Turns SQL results from the Retail Sales Data Warehouse into a formatted Excel report that a non-technical stakeholder can understand in a few seconds."
+  },
+  "it-ops-automation-toolkit": {
+    "title": "IT Ops Automation Toolkit",
+    "summary": "Three Python scripts that automate checks I used to do by hand in customer support: is a system reachable, why is access or a service failing, and what do the records say went wrong."
+  },
+  "retail-sales-data-warehouse": {
+    "title": "Retail Sales Data Warehouse",
+    "summary": "Synthetic retail sales data extracted, reshaped into a star schema and loaded into a local warehouse that can answer business questions. Built to learn the full path from raw source to query."
+  },
+  "failed-login-counter": {
+    "title": "Failed Login Counter"
+  }
+}

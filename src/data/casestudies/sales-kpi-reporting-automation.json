@@ -1,0 +1,166 @@
+{
+  "name": "sales-kpi-reporting-automation",
+  "pushed_at": "2026-07-31T09:07:27Z",
+  "source": "readme-template",
+  "tldr": "This builds on the Retail Sales Data Warehouse project.",
+  "purpose": "This builds on the Retail Sales Data Warehouse project. Once the data was sitting in a warehouse, the obvious next question was: how does someone who isn't technical actually get value out of it? This script answers that by turning raw SQL results into a formatted Excel report that a stakeholder can open and understand in a few seconds, no explanation needed.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "needs input"
+  ],
+  "mermaid": null,
+  "features": [
+    "Pulls straight from the warehouse. Connects to dw.db and runs the analytical queries directly, no manual copy-pasting numbers.",
+    "Formats the output properly. Headers, colors, and column widths are set in code, so the report looks intentional rather than like a raw data dump.",
+    "Includes real KPIs. Total revenue, order count, average order value, and active customers, calculated live from the data.",
+    "Charts the trends. Monthly revenue and top products get bar charts, built with openpyxl, the same idea as a Power BI visual but generated straight from the workbook."
+  ],
+  "howToRun": {
+    "code": [
+      "python report_generator.py"
+    ],
+    "demo": null
+  },
+  "results": [
+    "not measured yet"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "needs input"
+  ],
+  "testing": [
+    "needs input"
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "needs input"
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "needs input"
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "needs input"
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/sales-kpi-reporting-automation/blob/main/README.md",
+    "tests": [],
+    "workflows": [],
+    "ci": null,
+    "security": null
+  },
+  "checks": {
+    "score": 22,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": false,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": false,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": false,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": false,
+        "weight": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "Bastion-Pipeline": [
+    {
+      "src": "docs/images/release-assets.png",
+      "caption": "Signed release v0.2.0: the image pinned by digest, two SBOMs, checksums with their Sigstore signature and the gate summary"
+    },
+    {
+      "src": "docs/images/release-job-graph.png",
+      "caption": "Release workflow job graph"
+    },
+    {
+      "src": "docs/images/actions-overview.png",
+      "caption": "GitHub Actions runs for the pipeline's workflows"
+    }
+  ],
+  "Assay-Cloud-Posture-Scanner": [
+    {
+      "src": "docs/images/scan-terminal.png",
+      "caption": "A scan run in the terminal against the Moto testbed"
+    },
+    {
+      "src": "docs/images/findings-by-severity.png",
+      "caption": "Findings by severity on the insecure Moto testbed"
+    },
+    {
+      "src": "docs/images/report-html.png",
+      "caption": "The HTML findings report"
+    },
+    {
+      "src": "docs/images/tool-comparison.png",
+      "caption": "Comparison with other scanners"
+    }
+  ],
+  "kiln-infra-factory": [
+    {
+      "src": "docs/diagrams/architecture.png",
+      "caption": "Architecture: modules, promotion and policy gates"
+    },
+    {
+      "src": "docs/images/drift-detected.png",
+      "caption": "Drift detection catching a manual change"
+    },
+    {
+      "src": "docs/images/conftest-deny.png",
+      "caption": "OPA policy (conftest) denying bad fixtures"
+    },
+    {
+      "src": "docs/images/pki-chain-verify.png",
+      "caption": "Verifying the PKI certificate chain"
+    }
+  ],
+  "Cloud-data-pipeline": [
+    {
+      "src": "docs/screenshots/pipeline-health.png",
+      "caption": "Pipeline health: rows processed, Kafka consumer lag, data quality and Airflow run times"
+    },
+    {
+      "src": "docs/diagrams/architecture.png",
+      "caption": "Pipeline architecture"
+    },
+    {
+      "src": "docs/screenshots/quality.png",
+      "caption": "Data quality dashboard"
+    },
+    {
+      "src": "docs/screenshots/sales.png",
+      "caption": "Sales dashboard on the star schema"
+    }
+  ],
+  "Cloudops-Sentinel": [
+    {
+      "src": "docs/images/grafana-golden-signals.png",
+      "caption": "Grafana golden signals dashboard"
+    },
+    {
+      "src": "docs/images/grafana-slo-error-budget.png",
+      "caption": "SLO and error budget"
+    },
+    {
+      "src": "docs/images/tempo-trace.png",
+      "caption": "A distributed trace in Tempo"
+    },
+    {
+      "src": "docs/images/slack-alert-resolved.png",
+      "caption": "Alert routed to Slack and resolved"
+    }
+  ],
+  "Self-healing-Container-platforma": [
+    {
+      "src": "results/observability/grafana-red.png",
+      "caption": "RED metrics during a failure test"
+    },
+    {
+      "src": "results/observability/grafana-slo.png",
+      "caption": "SLO dashboard"
+    }
+  ],
+  "Vigil-SOC-Lab": [
+    {
+      "src": "docs/images/wazuh-mitre.png",
+      "caption": "Wazuh alerts mapped to MITRE ATT&CK"
+    },
+    {
+      "src": "docs/images/wazuh-overview.png",
+      "caption": "Wazuh overview"
+    },
+    {
+      "src": "docs/images/wazuh-web-attacks.png",
+      "caption": "Web attack detections"
+    },
+    {
+      "src": "docs/images/wazuh-alerts-by-tactic.png",
+      "caption": "Alerts by ATT&CK tactic"
+    }
+  ],
+  "AegisGuard": [
+    {
+      "src": "benchmarks/results/spatial-query-percentiles.svg",
+      "caption": "Spatial query latency percentiles from the benchmarks"
+    }
+  ]
+}

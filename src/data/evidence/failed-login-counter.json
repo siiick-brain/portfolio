@@ -1,0 +1,71 @@
+{
+  "version": 2,
+  "name": "failed-login-counter",
+  "pushed_at": "2026-10-15T16:38:29Z",
+  "topics": [],
+  "stars": 0,
+  "homepage": null,
+  "languages": {
+    "Python": 100
+  },
+  "readme": "# Failed Login Counter\n\nA small Python command-line tool that counts failed OpenSSH password logins by\nsource IPv4 address. It reads a log file and reports the results; it does not\nmonitor a computer in real time or block login attempts.\n\n## Requirements\n\n- Python 3.10 or later\n- An OpenSSH authentication log, or a text file with lines in the same format\n\nNo third-party packages are needed.\n\n## Run it\n\nPass the path to the log file as an argument:\n\n```powershell\npython .\\count_failed_logins.py .\\sample-auth.log\n```\n\nOn Linux, for example:\n\n```bash\npython3 count_failed_logins.py /var/log/auth.log\n```\n\nDepending on the Linux distribution, the SSH log may instead be at\n`/var/log/secure`. You may need permission to read the log.\n\nTo mark addresses with two or more failed attempts:\n\n```powershell\npython .\\count_failed_logins.py --threshold 2 .\\sample-auth.log\n```\n\nThe threshold is inclusive: an address is marked `SUSPICIOUS` when its count\nis equal to or greater than the threshold.\n\n## What it counts\n\nThe tool counts lines containing the case-sensitive text `Failed password`.\nValid source IPv4 addresses are counted separately. If a matching line has no\nvalid IPv4 address, it is counted under `unknown`. Other lines, including\nsuccessful logins, are ignored.\n\nResults are printed from highest count to lowest. Addresses with equal counts\nare sorted numerically, and `unknown` appears after valid addresses with the\nsame count. If there are no failed logins, the tool prints\n`No failed logins found.` An unreadable file produces an error on stderr and a\nfailure exit code.\n\n## Example\n\nThe included `sample-auth.log` contains fictional example entries. Run:\n\n```powershell\npython .\\count_failed_logins.py .\\sample-auth.log\n```\n\nExpected output:\n\n```text\n203.0.113.5: 2\n192.0.2.10: 1\n```\n\nThe IP addresses in the sample are reserved for documentation and are not real\nlogin sources.\n\n## Run the tests\n\n```powershell\npython -m unittest -v\n```\n\n## Privacy\n\nReal authentication logs can contain usernames, IP addresses, and other\npotentially sensitive details. Keep them private and use the included sample\nwhen you only want to try the program.\n",
+  "readmeFile": "README.md",
+  "headings": [
+    "Failed Login Counter",
+    "Requirements",
+    "Run it",
+    "What it counts",
+    "Example",
+    "Run the tests",
+    "Privacy"
+  ],
+  "files": [
+    ".gitignore",
+    "count_failed_logins.py",
+    "README.md",
+    "sample-auth.log",
+    "test_count_failed_logins.py"
+  ],
+  "fileCount": 5,
+  "manifests": {},
+  "tests": [
+    "test_count_failed_logins.py"
+  ],
+  "workflows": [],
+  "docker": [],
+  "iac": [],
+  "docs": [],
+  "diagrams": [],
+  "screenshots": [],
+  "mermaid": [],
+  "license": false,
+  "securityMd": null,
+  "todo": [],
+  "roadmapSection": "",
+  "commits": {
+    "count": 1,
+    "first": "2026-10-15T16:21:19+02:00",
+    "last": "2026-10-15T16:21:19+02:00",
+    "perWeek": 1,
+    "activeWeeks": 1,
+    "recent": [
+      {
+        "sha": "5712ea4",
+        "date": "2026-10-15T16:21:19+02:00",
+        "message": "Document failed login counter"
+      }
+    ]
+  },
+  "apiAvailable": true,
+  "ci": null,
+  "releases": [],
+  "tags": [],
+  "issues": [],
+  "pulls": 0,
+  "milestones": [],
+  "contributors": [
+    "siiick-brain"
+  ],
+  "secretHits": 0,
+  "localOnly": false
+}

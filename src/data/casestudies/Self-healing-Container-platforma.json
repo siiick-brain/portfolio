@@ -1,0 +1,186 @@
+{
+  "name": "Self-healing-Container-platforma",
+  "pushed_at": "2026-11-23T12:24:18Z",
+  "source": "readme-template",
+  "tldr": "I built this k3d platform to measure what clients experience during a pod failure or a bad release.",
+  "purpose": "I built this k3d platform to measure what clients experience during a pod failure or a bad release. I used recovery time and failed requests to evaluate the design because a workload can recover and still consume its error budget along the way. In the slow-response test, the tuned profile cut request failures from 30.80% to 11.57%. In a separate release test, Argo Rollouts aborted the bad canary after about 121 seconds. Matrix results · Canary results",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "Shell",
+      "why": "needs input"
+    },
+    {
+      "name": "Go",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "I kept the core profile small enough to bring up for routine changes."
+  ],
+  "mermaid": "flowchart LR\n  Git[Git repository]\n  Load[k6]\n\n  subgraph Lab[Local k3d cluster]\n    Argo[Argo CD]\n    Ingress[NGINX ingress]\n    App[App workload]\n    Prom[Prometheus]\n    Grafana[Grafana]\n    Archive[Diagnostics receiver and MinIO]\n  end\n\n  Git -->|desired state| Argo -->|reconciles| App\n  Load -->|requests| Ingress -->|/work| App\n  Prom -->|scrapes /metrics| App\n  Grafana -->|queries| Prom\n  Prom -.->|OOM alert via Alertmanager| Archive",
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "bash scripts/check-environment.sh\nmake up-core\ncurl -fsS http://127.0.0.1:8080/work"
+    ],
+    "demo": null
+  },
+  "results": [
+    "GitOps rollback: HTTP 200 and three ready replicas returned 7 seconds after the observed revert push. Rollback results",
+    "Canary abort: The controller aborted in 120.667 seconds. The bad revision served 31.98% of requests before the abort. Canary results"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "17 test files in the repository, for example app/main_test.go and chaos/test_matrix_evidence.py.",
+    "CI workflows: app.yml, bootstrap.yml, canary-evidence.yml, chaos-matrix.yml, gitops-rollback.yml, k3s-upgrade.yml, live-smoke.yml.",
+    "Last CI run (Bootstrap): success."
+  ],
+  "lessons": [
+    "The lab has one control-plane node. In production, I'd use a highly available control plane, expose operational endpoints through private ingress, and use managed alert routing. I'd rerun the failure suite against the production topology before committing to recovery objectives. Architecture · Threat model"
+  ],
+  "nextSteps": [],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "From the README: I kept the core profile small enough to bring up for routine changes."
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "The lab has one control-plane node. In production, I'd use a highly available control plane, expose operational endpoints through private ingress, and use managed alert routing. I'd rerun the failure suite against the production topology before committing to recovery objectives. Architecture · Threat model"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "The repository has a SECURITY.md with a reporting policy."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "17 test files in the repository, for example app/main_test.go and chaos/test_matrix_evidence.py. CI workflows: app.yml, bootstrap.yml, canary-evidence.yml, chaos-matrix.yml, gitops-rollback.yml, k3s-upgrade.yml, live-smoke.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "The lab has one control-plane node. In production, I'd use a highly available control plane, expose operational endpoints through private ingress, and use managed alert routing. I'd rerun the failure suite against the production topology before committing to recovery objectives. Architecture · Threat model"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/app/main_test.go",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/chaos/test_matrix_evidence.py",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/chaos/test_measure.py"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/.github/workflows/app.yml",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/.github/workflows/bootstrap.yml",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/.github/workflows/canary-evidence.yml",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/.github/workflows/chaos-matrix.yml",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/.github/workflows/gitops-rollback.yml",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/.github/workflows/k3s-upgrade.yml",
+      "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/.github/workflows/live-smoke.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/Self-healing-Container-platforma/actions/runs/45173979720",
+    "security": "https://github.com/siiick-brain/Self-healing-Container-platforma/blob/main/SECURITY.md"
+  },
+  "checks": {
+    "score": 94,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": true,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}

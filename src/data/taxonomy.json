@@ -1,0 +1,189 @@
+{
+  "threshold": 3,
+  "categories": {
+    "cloud": {
+      "label": "Cloud",
+      "keywords": {
+        "aws": 3,
+        "azure": 3,
+        "gcp": 3,
+        "cloud": 2,
+        "kubernetes": 2,
+        "k8s": 2,
+        "terraform": 2,
+        "hcl": 2,
+        "terragrunt": 2,
+        "boto3": 2,
+        "serverless": 2,
+        "finops": 2,
+        "k3d": 2,
+        "kind": 1,
+        "eks": 3,
+        "aks": 3
+      }
+    },
+    "security": {
+      "label": "Security",
+      "keywords": {
+        "security": 2,
+        "siem": 3,
+        "soc": 3,
+        "threat": 2,
+        "incident": 2,
+        "detection": 2,
+        "posture": 3,
+        "cspm": 3,
+        "vulnerability": 3,
+        "malware": 3,
+        "antivirus": 3,
+        "iam": 2,
+        "wazuh": 3,
+        "sigma": 3,
+        "failed login": 2,
+        "anti-cheat": 3,
+        "anti cheat": 3,
+        "cheat": 2,
+        "exploit": 2,
+        "authoritative": 2,
+        "validator": 1,
+        "blue team": 3
+      }
+    },
+    "devsecops": {
+      "label": "DevSecOps",
+      "keywords": {
+        "sbom": 3,
+        "cosign": 3,
+        "sigstore": 3,
+        "pipeline": 1,
+        "ci/cd": 2,
+        "github actions": 2,
+        "trivy": 3,
+        "opa": 2,
+        "slsa": 3,
+        "self-healing": 2,
+        "docker": 1,
+        "container": 1,
+        "slo": 3,
+        "prometheus": 2,
+        "grafana": 2,
+        "observability": 3,
+        "opentelemetry": 2,
+        "chaos": 2,
+        "chaos engineering": 3,
+        "sre": 3,
+        "argocd": 2,
+        "gitops": 2
+      }
+    },
+    "data": {
+      "label": "Data",
+      "keywords": {
+        "etl": 3,
+        "elt": 3,
+        "spark": 3,
+        "pyspark": 3,
+        "airflow": 3,
+        "dbt": 3,
+        "warehouse": 3,
+        "postgresql": 2,
+        "sql": 2,
+        "kpi": 2,
+        "pandas": 2,
+        "dag": 2
+      }
+    },
+    "ai": {
+      "label": "AI",
+      "keywords": {
+        "rag": 3,
+        "llm": 3,
+        "vector": 2,
+        "embedding": 2,
+        "mcp": 2,
+        "prompt injection": 3,
+        "anthropic": 2,
+        "openai": 2
+      }
+    },
+    "hardware": {
+      "label": "Hardware",
+      "keywords": {
+        "esp32": 3,
+        "arduino": 3,
+        "raspberry pi": 3,
+        "gpio": 2,
+        "i2c": 2,
+        "spi": 2,
+        "1-wire": 3,
+        "ds18b20": 3,
+        "ds2482": 3,
+        "kicad": 3,
+        "fpga": 3,
+        "verilog": 3,
+        "iot": 2
+      }
+    },
+    "embedded": {
+      "label": "Embedded",
+      "keywords": {
+        "firmware": 3,
+        "rtos": 3,
+        "platformio": 3,
+        "assembly": 3,
+        "masm": 3,
+        "simd": 2,
+        "bare metal": 3
+      }
+    },
+    "mobile": {
+      "label": "Mobile",
+      "keywords": {
+        "flutter": 3,
+        "dart": 3,
+        "android": 3,
+        "kotlin": 2,
+        "swift": 2,
+        "ios": 2,
+        "react native": 3
+      }
+    },
+    "game-dev": {
+      "label": "Games",
+      "keywords": {
+        "unity": 3,
+        "unreal": 3,
+        "godot": 3,
+        "game": 2
+      }
+    },
+    "web": {
+      "label": "Web",
+      "keywords": {
+        "astro": 2,
+        "react": 2,
+        "vue": 2,
+        "frontend": 2,
+        "html": 1,
+        "css": 1,
+        "fastapi": 1
+      }
+    },
+    "tools": {
+      "label": "Tools",
+      "keywords": {
+        "cli": 3,
+        "automation": 2,
+        "toolkit": 3,
+        "parser": 2,
+        "script": 1,
+        "rust": 1,
+        "calculator": 2
+      }
+    }
+  },
+  "fallback": {
+    "id": "more",
+    "label": "More"
+  }
+}

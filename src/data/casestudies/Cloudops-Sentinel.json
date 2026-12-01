@@ -1,0 +1,187 @@
+{
+  "name": "Cloudops-Sentinel",
+  "pushed_at": "2026-11-24T21:15:20Z",
+  "source": "readme-template",
+  "tldr": "CloudOps Sentinel is a local operations demonstration of metrics, SLO alerting, tracing and incident response.",
+  "purpose": "Teams need to connect service health signals to operational response. This project shows how service metrics, traces and SLO alerts can help identify faults. The local chaos runner exercises those signals. Slack and Jira use local mocks by default.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "PowerShell",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "In the production-style Compose configuration Caddy is the only service that publishes host ports."
+  ],
+  "mermaid": "flowchart LR\n  Browser[Browser]\n  subgraph Host[\"Local host trust boundary\"]\n    Caddy[\"Caddy\"]\n    subgraph Compose[\"Docker Compose network\"]\n      Loadgen[\"Load generator\"]\n      API[\"Orders API\"]\n      Backend[\"Inventory API\"]\n      Proxy[\"Toxiproxy\"]\n      Prometheus[\"Prometheus\"]\n      Alertmanager[\"Alertmanager\"]\n      Grafana[\"Grafana\"]\n      Node[\"Node exporter\"]\n      CAdvisor[\"cAdvisor\"]\n      Collector[\"OpenTelemetry Collector\"]\n      Tempo[\"Tempo\"]\n      Router[\"Alert router\"]\n      Slack[\"Mock Slack or configured Slack webhook\"]\n      Jira[\"Mock Jira or configured Jira site\"]\n      Chaos[\"Chaos tools\"]\n      Logs[\"Container stdout and stderr\"]\n    end\n  end\n\n  Browser -->|HTTPS in production Compose| Caddy\n  Caddy -->|Grafana only| Grafana\n  Browser -->|Development ports| Grafana\n  Browser -->|Development ports| Prometheus\n  Browser -->|Development ports| Alertmanager\n  Loadgen --> API\n  API --> Proxy --> Backend\n  API -->|OTLP spans| Collector\n  Backend -->|OTLP spans| Collector\n  Collector -->|Traces| Tempo\n  Prometheus -->|Scraped metrics| API\n  Prometheus -->|Scraped metrics| Backend\n  Prometheus -->|Scraped metrics| Router\n  Prometheus -->|Scraped metrics| Slack\n  Prometheus -->|Scraped metrics| Jira\n  Prometheus -->|Scraped metrics| Grafana\n  Prometheus -->|Scraped metrics| Alertmanager\n  Prometheus -->|Scraped metrics| Collector\n  Prometheus -->|Scraped metrics| Tempo\n  Prometheus -->|Scraped metrics| Node\n  Prometheus -->|Scraped metrics| CAdvisor\n  Prometheus -->|Self scrape| Prometheus\n  Grafana --> Prometheus\n  Grafana --> Tempo\n  Prometheus -->|Firing and resolved alerts| Alertmanager\n  Alertmanager -->|Authenticated webhook| Router\n  Router --> Slack\n  Router --> Jira\n  Chaos -->|Latency and error injection| API\n  Chaos -->|Bounded resource workloads| CAdvisor\n  Chaos -->|Disk-fill metrics via textfile| Node\n  API -.-> Logs\n  Backend -.-> Logs\n  Router -.-> Logs",
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "Copy-Item .env.example .env\npy -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install -r requirements-dev.txt\npowershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\demo.ps1"
+    ],
+    "demo": null
+  },
+  "results": [
+    "Latency, 600 ms injected: ApiHighLatency: 55.2 s: 73.8 s: Passed",
+    "Errors, 100 percent injected: ApiHighErrorRate: 55.2 s: 77.8 s: Passed",
+    "Inventory service stopped: TargetDown: 85.3 s: 104.2 s: Passed",
+    "Network delay, 700 ms via Toxiproxy: ApiHighLatency: 80.3 s: 102.1 s: Passed",
+    "CPU stress, stress-ng: ChaosContainerCpuHigh: 145.6 s: 161.3 s: Passed",
+    "Memory pressure, stress-ng 128 MiB: ChaosContainerMemoryHigh: 305.8 s: 324.5 s: Passed"
+  ],
+  "decisions": [
+    "Metrics and alerting stack",
+    "Dashboards as code",
+    "Burn-rate SLO alerting",
+    "Mocks in CI and manual live verification"
+  ],
+  "security": [
+    "The deployment is local and has no public endpoint. CI uses mock Slack and Jira integrations. The live run against real Slack and Jira was verified manually on the date in the live verification record. In Docker Desktop, node-exporter measures the Linux VM rather than the Windows host. The production-style Compose configuration binds Caddy to localhost, disables anonymous Grafana access, requires a Grafana password and leaves internal service ports unpublished. This demonstration has not had an independent security review.",
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "7 test files in the repository, for example tests/test_alert_router.py and tests/test_alert_rules.py.",
+    "CI workflows: ci.yml.",
+    "Last CI run (ci): success.",
+    "The checks job runs pytest with coverage, Ruff, mypy, yamllint, style checks, dashboard and SLO rule drift checks, promtool rule checks and unit tests, amtool config and routing tests, Gitleaks on the tree and full history and Trivy on the service images. The authorship-and-style job checks public text. The end-to-end job runs the demo against the mocks. The deployment job starts the production-style stack behind Caddy and verifies it."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [
+    "Ideas beyond the current scope are in docs/roadmap.md."
+  ],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "Metrics and alerting stack Dashboards as code"
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "The deployment is local and has no public endpoint. CI uses mock Slack and Jira integrations. The live run against real Slack and Jira was verified manually on the date in the live verification record. In Docker Desktop, node-exporter measures the Linux VM rather than the Windows host. The production-style Compose configuration binds Caddy to localhost, disables anonymous Grafana access, requires a Grafana password and leaves internal service ports unpublished. This demonstration has not had an independent security review. The repository has a SECURITY.md with a reporting policy."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "7 test files in the repository, for example tests/test_alert_router.py and tests/test_alert_rules.py. CI workflows: ci.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/Cloudops-Sentinel/blob/master/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/Cloudops-Sentinel/blob/master/tests/test_alert_router.py",
+      "https://github.com/siiick-brain/Cloudops-Sentinel/blob/master/tests/test_alert_rules.py",
+      "https://github.com/siiick-brain/Cloudops-Sentinel/blob/master/tests/test_capture_tools.py"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/Cloudops-Sentinel/blob/master/.github/workflows/ci.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/Cloudops-Sentinel/actions/runs/45489222487",
+    "security": "https://github.com/siiick-brain/Cloudops-Sentinel/blob/master/SECURITY.md"
+  },
+  "checks": {
+    "score": 94,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": true,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": false,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}

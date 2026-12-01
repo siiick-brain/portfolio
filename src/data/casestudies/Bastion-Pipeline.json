@@ -1,0 +1,194 @@
+{
+  "name": "Bastion-Pipeline",
+  "pushed_at": "2026-11-26T06:46:30Z",
+  "source": "readme-template",
+  "tldr": "Secure software delivery pipeline: hash-locked builds, hardened container, SBOMs, keyless signing, provenance verification, release gate, GitOps on kind and signed updates with PKCS#11.",
+  "purpose": "A secure software delivery pipeline you can clone, run and break on purpose. The payload is small (a FastAPI notes service and a Windows package). The pipeline is the product: hash-locked builds, a hardened container, scanning gates, SBOMs, keyless signing, provenance verification, a release gate, GitOps deployment and signed updates.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "PowerShell",
+      "why": "needs input"
+    },
+    {
+      "name": "Shell",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "Details: architecture, threat model, pipeline contract, control matrix."
+  ],
+  "mermaid": "flowchart LR\n  pr[Pull request] --> policy[Policy: author, title, style, workflow lint]\n  pr --> test[Lint, types, tests, coverage 85]\n  pr --> sec[Semgrep, Gitleaks, OSV, Trivy config, ZAP]\n  test --> img[Image build, runtime tests, Trivy image gate]\n  tag[Tag on main] --> rel[Build and push by digest]\n  rel --> sign[Keyless sign, SBOMs, provenance]\n  sign --> verify[Verify identity, provenance, SBOMs, tamper]\n  verify --> gate[Release gate, production approval]\n  gate --> pub[GitHub release]\n  pub --> promote[promote.ps1 verifies, commits digest]\n  promote --> argo[ArgoCD on kind]",
+  "features": [
+    "Two signed releases, v0.2.0 and v0.2.1, each verified again outside CI with the verify guide.",
+    "Every change reaches main through a pull request that must pass 9 required checks. Five open gate demo pull requests show each gate blocking a bad change.",
+    "ArgoCD deployed v0.2.1 and a git revert pull request rolled it back to v0.2.0 (GitOps).",
+    "Every requirement maps to a test and evidence in the control matrix."
+  ],
+  "howToRun": {
+    "code": [
+      "git clone https://github.com/siiick-brain/Bastion-Pipeline.git\ncd Bastion-Pipeline\ngit config core.hooksPath scripts/hooks\npython -m venv .venv\n.venv/Scripts/python -m pip install --require-hashes --no-deps --only-binary :all: -r app/requirements-dev.txt\npwsh -File scripts/validate-pipeline.ps1"
+    ],
+    "demo": null
+  },
+  "results": [
+    "Pull request gates (ci, security, windows): GitHub, every pull request: PASS: 14 checks, 9 of them required",
+    "Python tests and coverage: pytest --cov in the release: PASS: 264 tests, 94.22 percent",
+    "SonarCloud quality gate: GitHub security workflow: PASS: security, reliability and maintainability A, 0 vulnerabilities",
+    "Release v0.2.1: GitHub release run 44092986387: PASS: signed by digest, SBOMs, provenance, gate ALLOWED after the production approval",
+    "Real OIDC token policy: GitHub oidc-demo runs 43815627785 and 44045166737: PASS: accepted on main, rejected for the wrong audience and for another branch",
+    "Deployment, drift and rollback: kind with ArgoCD: PASS: 8 checks, drift healed, rollback by revert (report)"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "21 test files in the repository, for example app/test_main.py and firmware-sim/tests/test_boot_sim.py.",
+    "CI workflows: ci.yml, dast-demo.yml, oidc-demo.yml, release.yml, scheduled-scans.yml, security.yml, windows.yml, _build-test.yml.",
+    "Last CI run (scheduled-scans): failure."
+  ],
+  "lessons": [
+    "No cloud account, no production cluster, no real HSM and no real secure boot. SoftHSM and the firmware simulator are labelled as software. See known limitations."
+  ],
+  "nextSteps": [],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "From the README: Details: architecture, threat model, pipeline contract, control matrix."
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "The repository has a SECURITY.md with a reporting policy."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "21 test files in the repository, for example app/test_main.py and firmware-sim/tests/test_boot_sim.py. CI workflows: ci.yml, dast-demo.yml, oidc-demo.yml, release.yml, scheduled-scans.yml, security.yml, windows.yml, _build-test.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "No cloud account, no production cluster, no real HSM and no real secure boot. SoftHSM and the firmware simulator are labelled as software. See known limitations."
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/app/test_main.py",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/firmware-sim/tests/test_boot_sim.py",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/scripts/oidc/test_verifier.py"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/ci.yml",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/dast-demo.yml",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/oidc-demo.yml",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/release.yml",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/scheduled-scans.yml",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/security.yml",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/windows.yml",
+      "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/_build-test.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/Bastion-Pipeline/actions/runs/46429793669",
+    "security": "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/SECURITY.md"
+  },
+  "checks": {
+    "score": 90,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": false,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": true,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": true,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "name": "AegisGuard",
+  "pushed_at": "2026-10-27T00:42:29Z",
+  "source": "readme-template",
+  "tldr": "AegisGuard is a C++20 server-side game simulation and protocol validator for authoritative movement and combat.",
+  "purpose": "AegisGuard is a C++20 server-side game simulation and protocol validator for authoritative movement and combat.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "C++",
+      "why": "needs input"
+    },
+    {
+      "name": "Python",
+      "why": "needs input"
+    },
+    {
+      "name": "PowerShell",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "The service is a development prototype."
+  ],
+  "mermaid": "flowchart LR\n    subgraph client_boundary[\"Untrusted client boundary\"]\n        Client[\"Game client<br/>movement and FIRE intents\"]\n    end\n    subgraph service_boundary[\"AegisGuard service boundary\"]\n        TLS[\"TLS 1.3 TCP listener<br/>bounded protocol and session checks\"]\n        Sim[\"Authoritative fixed-tick simulation<br/>movement, health and hit validation\"]\n        Detect[\"Protocol and movement signals<br/>observe-only findings\"]\n        Store[\"Bounded session store\"]\n        TLS --> Sim\n        TLS --> Store\n        TLS --> Detect\n    end\n    subgraph operator_boundary[\"Local operator boundary\"]\n        Status[\"HTTPS status and metrics<br/>mTLS protected\"]\n    end\n    Client -->|\"authenticated intents\"| TLS\n    Sim -. \"No game-state replication\" .-> Client\n    Operator[\"Trusted operator\"] --> Status",
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "pacman -S --needed mingw-w64-ucrt-x86_64-asio mingw-w64-ucrt-x86_64-openssl",
+      "python -m pip install -r requirements-dev.txt\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug\ncmake --build build --parallel 2"
+    ],
+    "demo": null
+  },
+  "results": [
+    "not measured yet"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "The service has no production credential issuance, certificate rotation, player provisioning or state replication. The detector is observe-only and has not been calibrated on real gameplay. Do not expose the current service to public traffic.",
+    "The game listener uses TLS 1.3 and bounded protocol frames.",
+    "Sessions use server-issued 256-bit credentials with expiry and revocation.",
+    "Sequence checks and per-connection plus shared per-IP rate limits reject replayed or excessive input.",
+    "The server owns movement, health and hit results. Client-reported position is used only for anomaly checks.",
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "43 test files in the repository, for example tests/CMakeLists.txt and tests/fuzz/config_fuzz.cpp.",
+    "CI workflows: ci.yml, codeql.yml, scorecard.yml.",
+    "Last CI run (OpenSSF Scorecard): success.",
+    "The latest recorded complete local CTest run passed 125 of 125 tests. Python discovery passed 28 tests and two subtests. A fresh coverage build passed the same 125 CTest tests and measured 91.5% line coverage, 81.0% branch coverage and 97.5% function coverage for the defined core-source scope. The required line and branch thresholds are 90% and 80%."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [
+    "Integrate with a specific game's server loop, player lifecycle and replication path.",
+    "Match movement, combat, collision, respawn and match rules to the target game.",
+    "Add outbound state replication and client-facing acknowledgments through the selected game's existing network protocol.",
+    "Define production credential issuance and certificate provisioning plus rotation before any public deployment.",
+    "Evaluate detection thresholds against representative, consented gameplay data.",
+    "Verify load, soak, recovery, sanitizer, fuzzing and container security checks on supported release environments.",
+    "Define telemetry retention and deletion controls before collecting persistent player data."
+  ],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "From the README: The service is a development prototype."
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "The service has no production credential issuance, certificate rotation, player provisioning or state replication. The detector is observe-only and has not been calibrated on real gameplay. Do not expose the current service to public traffic. The game listener uses TLS 1.3 and bounded protocol frames."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "43 test files in the repository, for example tests/CMakeLists.txt and tests/fuzz/config_fuzz.cpp. CI workflows: ci.yml, codeql.yml, scorecard.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why C++ and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/AegisGuard/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/AegisGuard/blob/main/tests/CMakeLists.txt",
+      "https://github.com/siiick-brain/AegisGuard/blob/main/tests/fuzz/config_fuzz.cpp",
+      "https://github.com/siiick-brain/AegisGuard/blob/main/tests/fuzz/corpus/config/invalid-config"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/ci.yml",
+      "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/codeql.yml",
+      "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/scorecard.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/AegisGuard/actions/runs/46459130374",
+    "security": "https://github.com/siiick-brain/AegisGuard/blob/main/SECURITY.md"
+  },
+  "checks": {
+    "score": 100,
+    "label": "work in progress",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": true,
+        "weight": 4
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": true,
+        "weight": 8
+      }
+    ]
+  }
+}
