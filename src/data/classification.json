@@ -43,10 +43,5 @@
     "primary": "security",
     "tags": [],
     "confidence": 0.5
-  },
-  "it-ops-automation-toolkit": {
-    "primary": "tools",
-    "tags": [],
-    "confidence": 0.68
   }
 }

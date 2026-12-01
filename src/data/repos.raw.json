@@ -200,19 +200,6 @@
       "pushed_at": "2026-10-18T23:47:32Z",
       "stargazers_count": 0,
       "license": "MIT"
-    },
-    {
-      "name": "it-ops-automation-toolkit",
-      "description": "",
-      "language": "Python",
-      "topics": [],
-      "html_url": "https://github.com/siiick-brain/it-ops-automation-toolkit",
-      "homepage": null,
-      "default_branch": "main",
-      "created_at": "2026-07-31T08:08:14Z",
-      "pushed_at": "2026-07-31T09:07:16Z",
-      "stargazers_count": 0,
-      "license": null
     }
   ]
 }

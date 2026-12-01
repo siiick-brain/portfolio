@@ -35,9 +35,5 @@
   },
   "AegisGuard": {
     "title": "AegisGuard"
-  },
-  "it-ops-automation-toolkit": {
-    "title": "IT Ops Automation Toolkit",
-    "summary": "Three Python scripts that automate checks I used to do by hand in customer support: is a system reachable, why is access or a service failing, and what do the records say went wrong."
   }
 }

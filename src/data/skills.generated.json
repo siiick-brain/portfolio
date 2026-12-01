@@ -1,44 +1,6 @@
 {
-  "generatedAt": "2026-12-01T12:04:48.782Z",
+  "generatedAt": "2026-12-01T17:14:29.935Z",
   "skills": [
-    {
-      "name": "Python",
-      "area": "programming",
-      "repos": {
-        "kiln-infra-factory": [
-          "languages: Python 4.1%"
-        ],
-        "Vigil-SOC-Lab": [
-          "languages: Python 73.7%"
-        ],
-        "Bastion-Pipeline": [
-          "languages: Python 61.9%"
-        ],
-        "Cloud-data-pipeline": [
-          "languages: Python 89.5%"
-        ],
-        "Cloudops-Sentinel": [
-          "languages: Python 85.3%"
-        ],
-        "Assay-Cloud-Posture-Scanner": [
-          "languages: Python 90.7%",
-          "topic: python"
-        ],
-        "Self-healing-Container-platforma": [
-          "languages: Python 46.6%"
-        ],
-        "AegisGuard": [
-          "languages: Python 15.6%"
-        ],
-        "it-ops-automation-toolkit": [
-          "languages: Python 100%"
-        ]
-      },
-      "firstUse": "2026-07-31T08:08:14Z",
-      "lastUse": "2026-11-30T09:46:36Z",
-      "projectCount": 9,
-      "strength": 1
-    },
     {
       "name": "Automated testing",
       "area": "tools",
@@ -103,7 +65,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 8,
-      "strength": 0.8888888888888888
+      "strength": 1
     },
     {
       "name": "CI/CD",
@@ -154,7 +116,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 8,
-      "strength": 0.8888888888888888
+      "strength": 1
     },
     {
       "name": "Docker",
@@ -210,7 +172,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 8,
-      "strength": 0.8888888888888888
+      "strength": 1
     },
     {
       "name": "GitHub Actions",
@@ -261,7 +223,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 8,
-      "strength": 0.8888888888888888
+      "strength": 1
     },
     {
       "name": "pytest",
@@ -327,7 +289,42 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 8,
-      "strength": 0.8888888888888888
+      "strength": 1
+    },
+    {
+      "name": "Python",
+      "area": "programming",
+      "repos": {
+        "kiln-infra-factory": [
+          "languages: Python 4.1%"
+        ],
+        "Vigil-SOC-Lab": [
+          "languages: Python 73.7%"
+        ],
+        "Bastion-Pipeline": [
+          "languages: Python 61.9%"
+        ],
+        "Cloud-data-pipeline": [
+          "languages: Python 89.5%"
+        ],
+        "Cloudops-Sentinel": [
+          "languages: Python 85.3%"
+        ],
+        "Assay-Cloud-Posture-Scanner": [
+          "languages: Python 90.7%",
+          "topic: python"
+        ],
+        "Self-healing-Container-platforma": [
+          "languages: Python 46.6%"
+        ],
+        "AegisGuard": [
+          "languages: Python 15.6%"
+        ]
+      },
+      "firstUse": "2026-10-27T00:37:14Z",
+      "lastUse": "2026-11-30T09:46:36Z",
+      "projectCount": 8,
+      "strength": 1
     },
     {
       "name": "Docker Compose",
@@ -362,7 +359,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 7,
-      "strength": 0.7777777777777778
+      "strength": 0.875
     },
     {
       "name": "mypy",
@@ -390,7 +387,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 6,
-      "strength": 0.6666666666666666
+      "strength": 0.75
     },
     {
       "name": "PowerShell",
@@ -423,7 +420,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 6,
-      "strength": 0.6666666666666666
+      "strength": 0.75
     },
     {
       "name": "Ruff",
@@ -451,7 +448,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 6,
-      "strength": 0.6666666666666666
+      "strength": 0.75
     },
     {
       "name": "Secrets management",
@@ -477,7 +474,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 5,
-      "strength": 0.5555555555555556
+      "strength": 0.625
     },
     {
       "name": "Bash",
@@ -499,7 +496,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 4,
-      "strength": 0.4444444444444444
+      "strength": 0.5
     },
     {
       "name": "Gitleaks",
@@ -521,7 +518,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 4,
-      "strength": 0.4444444444444444
+      "strength": 0.5
     },
     {
       "name": "Terraform",
@@ -551,7 +548,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 4,
-      "strength": 0.4444444444444444
+      "strength": 0.5
     },
     {
       "name": "Trivy",
@@ -573,7 +570,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 4,
-      "strength": 0.4444444444444444
+      "strength": 0.5
     },
     {
       "name": "Vulnerability scanning",
@@ -595,7 +592,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 4,
-      "strength": 0.4444444444444444
+      "strength": 0.5
     },
     {
       "name": "AWS",
@@ -616,7 +613,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3333333333333333
+      "strength": 0.375
     },
     {
       "name": "Grafana",
@@ -635,7 +632,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 3,
-      "strength": 0.3333333333333333
+      "strength": 0.375
     },
     {
       "name": "IAM",
@@ -655,7 +652,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3333333333333333
+      "strength": 0.375
     },
     {
       "name": "Kubernetes",
@@ -683,7 +680,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3333333333333333
+      "strength": 0.375
     },
     {
       "name": "Observability",
@@ -702,7 +699,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 3,
-      "strength": 0.3333333333333333
+      "strength": 0.375
     },
     {
       "name": "OpenSSL",
@@ -722,7 +719,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3333333333333333
+      "strength": 0.375
     },
     {
       "name": "Prometheus",
@@ -741,26 +738,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 3,
-      "strength": 0.3333333333333333
-    },
-    {
-      "name": "Slack integrations",
-      "area": "tools",
-      "repos": {
-        "Vigil-SOC-Lab": [
-          "README.md"
-        ],
-        "Cloudops-Sentinel": [
-          "README.md"
-        ],
-        "it-ops-automation-toolkit": [
-          "README.md"
-        ]
-      },
-      "firstUse": "2026-07-31T08:08:14Z",
-      "lastUse": "2026-11-29T19:19:49Z",
-      "projectCount": 3,
-      "strength": 0.3333333333333333
+      "strength": 0.375
     },
     {
       "name": "Alertmanager",
@@ -776,7 +754,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Argo CD",
@@ -793,7 +771,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Azure",
@@ -810,7 +788,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Chaos testing",
@@ -826,7 +804,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Checkov",
@@ -843,7 +821,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "GitOps",
@@ -861,7 +839,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "IaC scanning",
@@ -878,7 +856,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Incident Response",
@@ -895,7 +873,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "iptables",
@@ -911,7 +889,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Jira",
@@ -927,7 +905,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Linux",
@@ -943,7 +921,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "OpenTelemetry",
@@ -959,7 +937,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "PKI and TPM",
@@ -978,7 +956,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Policy as code (OPA)",
@@ -998,7 +976,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "SAST",
@@ -1014,7 +992,23 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
+    },
+    {
+      "name": "Slack integrations",
+      "area": "tools",
+      "repos": {
+        "Vigil-SOC-Lab": [
+          "README.md"
+        ],
+        "Cloudops-Sentinel": [
+          "README.md"
+        ]
+      },
+      "firstUse": "2026-10-29T18:04:29Z",
+      "lastUse": "2026-11-29T19:19:49Z",
+      "projectCount": 2,
+      "strength": 0.25
     },
     {
       "name": "SLOs and error budgets",
@@ -1030,7 +1024,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 2,
-      "strength": 0.2222222222222222
+      "strength": 0.25
     },
     {
       "name": "Airflow",
@@ -1043,7 +1037,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Ansible",
@@ -1060,7 +1054,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Argo Rollouts",
@@ -1073,7 +1067,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "C++",
@@ -1086,7 +1080,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "CMake",
@@ -1103,7 +1097,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "DAST",
@@ -1116,7 +1110,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Delta Lake",
@@ -1129,7 +1123,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Detection engineering",
@@ -1143,7 +1137,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Dimensional modelling",
@@ -1156,7 +1150,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Falco",
@@ -1170,7 +1164,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "FastAPI",
@@ -1183,7 +1177,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Fuzzing",
@@ -1196,7 +1190,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "GCP",
@@ -1209,7 +1203,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "GitLab CI",
@@ -1222,7 +1216,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Go",
@@ -1235,7 +1229,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "GoogleTest",
@@ -1248,7 +1242,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Grafana Tempo",
@@ -1261,7 +1255,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Helm",
@@ -1275,7 +1269,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Jenkins",
@@ -1289,7 +1283,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "k3d",
@@ -1302,7 +1296,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Kafka",
@@ -1315,7 +1309,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Kyverno",
@@ -1328,7 +1322,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "MinIO",
@@ -1341,7 +1335,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "MITRE ATT&CK",
@@ -1354,7 +1348,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Model Context Protocol",
@@ -1367,7 +1361,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Network monitoring",
@@ -1381,7 +1375,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "OSV-Scanner",
@@ -1394,7 +1388,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "OWASP ZAP",
@@ -1407,7 +1401,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Phishing analysis",
@@ -1420,7 +1414,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "PKCS#11 / HSM",
@@ -1434,7 +1428,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "PostgreSQL",
@@ -1447,7 +1441,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "pre-commit hooks",
@@ -1460,7 +1454,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Redis",
@@ -1473,7 +1467,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Runtime security",
@@ -1487,7 +1481,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Sanitizers (ASan/UBSan)",
@@ -1500,7 +1494,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Semgrep",
@@ -1513,7 +1507,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "SIEM",
@@ -1528,7 +1522,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Sigstore cosign",
@@ -1543,7 +1537,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "SonarCloud",
@@ -1556,7 +1550,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "SOPS",
@@ -1570,7 +1564,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Spark",
@@ -1583,7 +1577,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "SQL",
@@ -1600,7 +1594,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Supply chain security",
@@ -1617,7 +1611,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Syft (SBOM)",
@@ -1630,7 +1624,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Terragrunt",
@@ -1644,7 +1638,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Threat Hunting",
@@ -1658,7 +1652,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Wazuh",
@@ -1672,7 +1666,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "WireGuard",
@@ -1685,7 +1679,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Wireshark / tshark",
@@ -1698,7 +1692,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     },
     {
       "name": "Zeek",
@@ -1712,7 +1706,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1111111111111111
+      "strength": 0.125
     }
   ],
   "learning": [],
