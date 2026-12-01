@@ -44,13 +44,6 @@
     "tags": [],
     "confidence": 0.5
   },
-  "sales-kpi-reporting-automation": {
-    "primary": "data",
-    "tags": [
-      "tools"
-    ],
-    "confidence": 0.4
-  },
   "it-ops-automation-toolkit": {
     "primary": "tools",
     "tags": [],

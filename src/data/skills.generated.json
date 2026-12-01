@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T19:35:53.011Z",
+  "generatedAt": "2026-12-01T12:04:48.782Z",
   "skills": [
     {
       "name": "Python",
@@ -30,17 +30,14 @@
         "AegisGuard": [
           "languages: Python 15.6%"
         ],
-        "sales-kpi-reporting-automation": [
-          "languages: Python 100%"
-        ],
         "it-ops-automation-toolkit": [
           "languages: Python 100%"
         ]
       },
-      "firstUse": "2026-07-31T07:58:46Z",
+      "firstUse": "2026-07-31T08:08:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
-      "projectCount": 10,
-      "strength": 1.0
+      "projectCount": 9,
+      "strength": 1
     },
     {
       "name": "Automated testing",
@@ -106,7 +103,165 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 8,
-      "strength": 0.8
+      "strength": 0.8888888888888888
+    },
+    {
+      "name": "CI/CD",
+      "area": "devops",
+      "repos": {
+        "kiln-infra-factory": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/drift.yml",
+          ".github/workflows/secrets.yml",
+          "README.md"
+        ],
+        "Vigil-SOC-Lab": [
+          ".github/workflows/ci.yml",
+          "README.md"
+        ],
+        "Bastion-Pipeline": [
+          "topic: github-actions",
+          "topic: gitlab-ci",
+          "topic: jenkins",
+          ".github/workflows/ci.yml",
+          ".github/workflows/dast-demo.yml"
+        ],
+        "Cloud-data-pipeline": [
+          ".github/workflows/ci.yml"
+        ],
+        "Cloudops-Sentinel": [
+          ".github/workflows/ci.yml"
+        ],
+        "Assay-Cloud-Posture-Scanner": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/regression.yml",
+          ".github/workflows/security.yml",
+          "README.md"
+        ],
+        "Self-healing-Container-platforma": [
+          ".github/workflows/app.yml",
+          ".github/workflows/bootstrap.yml",
+          ".github/workflows/canary-evidence.yml",
+          ".github/workflows/chaos-matrix.yml",
+          ".github/workflows/gitops-rollback.yml"
+        ],
+        "AegisGuard": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/codeql.yml",
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      "firstUse": "2026-10-27T00:37:14Z",
+      "lastUse": "2026-11-30T09:46:36Z",
+      "projectCount": 8,
+      "strength": 0.8888888888888888
+    },
+    {
+      "name": "Docker",
+      "area": "devops",
+      "repos": {
+        "kiln-infra-factory": [
+          "compose.yml",
+          "docker/emulator/Dockerfile",
+          "docker/kind-runner/Dockerfile",
+          "docker/rocky-target/Dockerfile",
+          "docker/swtpm/Dockerfile"
+        ],
+        "Vigil-SOC-Lab": [
+          "lab/app/Dockerfile",
+          "lab/compose.yml",
+          "lab/firewall/Dockerfile",
+          "lab/simulator/Dockerfile",
+          "network-lab/wireguard/Dockerfile"
+        ],
+        "Bastion-Pipeline": [
+          "compose.yaml",
+          "Dockerfile",
+          "infra/jenkins/compose.yaml",
+          "update-signing/Dockerfile"
+        ],
+        "Cloud-data-pipeline": [
+          "dags/Dockerfile",
+          "docker-compose.yml",
+          "ingest/Dockerfile",
+          "mcp/Dockerfile",
+          "spark/Dockerfile"
+        ],
+        "Cloudops-Sentinel": [
+          "chaos/Dockerfile",
+          "docker-compose.yml",
+          "Dockerfile",
+          "README.md"
+        ],
+        "Assay-Cloud-Posture-Scanner": [
+          "docker/compose.yaml",
+          "docker/openscap/Dockerfile",
+          "docker/target/Dockerfile",
+          "Dockerfile"
+        ],
+        "Self-healing-Container-platforma": [
+          "app/Dockerfile",
+          "ops/receiver/Dockerfile"
+        ],
+        "AegisGuard": [
+          "docker-compose.yml"
+        ]
+      },
+      "firstUse": "2026-10-27T00:37:14Z",
+      "lastUse": "2026-11-30T09:46:36Z",
+      "projectCount": 8,
+      "strength": 0.8888888888888888
+    },
+    {
+      "name": "GitHub Actions",
+      "area": "devops",
+      "repos": {
+        "kiln-infra-factory": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/drift.yml",
+          ".github/workflows/secrets.yml",
+          "README.md"
+        ],
+        "Vigil-SOC-Lab": [
+          ".github/workflows/ci.yml",
+          "README.md"
+        ],
+        "Bastion-Pipeline": [
+          "topic: github-actions",
+          ".github/workflows/ci.yml",
+          ".github/workflows/dast-demo.yml",
+          ".github/workflows/oidc-demo.yml",
+          ".github/workflows/release.yml"
+        ],
+        "Cloud-data-pipeline": [
+          ".github/workflows/ci.yml"
+        ],
+        "Cloudops-Sentinel": [
+          ".github/workflows/ci.yml"
+        ],
+        "Assay-Cloud-Posture-Scanner": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/regression.yml",
+          ".github/workflows/security.yml",
+          "README.md"
+        ],
+        "Self-healing-Container-platforma": [
+          ".github/workflows/app.yml",
+          ".github/workflows/bootstrap.yml",
+          ".github/workflows/canary-evidence.yml",
+          ".github/workflows/chaos-matrix.yml",
+          ".github/workflows/gitops-rollback.yml"
+        ],
+        "AegisGuard": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/codeql.yml",
+          ".github/workflows/scorecard.yml"
+        ]
+      },
+      "firstUse": "2026-10-27T00:37:14Z",
+      "lastUse": "2026-11-30T09:46:36Z",
+      "projectCount": 8,
+      "strength": 0.8888888888888888
     },
     {
       "name": "pytest",
@@ -172,165 +327,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 8,
-      "strength": 0.8
-    },
-    {
-      "name": "CI/CD",
-      "area": "devops",
-      "repos": {
-        "kiln-infra-factory": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/drift.yml",
-          ".github/workflows/secrets.yml",
-          "README.md"
-        ],
-        "Vigil-SOC-Lab": [
-          ".github/workflows/ci.yml",
-          "README.md"
-        ],
-        "Bastion-Pipeline": [
-          "topic: github-actions",
-          "topic: gitlab-ci",
-          "topic: jenkins",
-          ".github/workflows/ci.yml",
-          ".github/workflows/dast-demo.yml"
-        ],
-        "Cloud-data-pipeline": [
-          ".github/workflows/ci.yml"
-        ],
-        "Cloudops-Sentinel": [
-          ".github/workflows/ci.yml"
-        ],
-        "Assay-Cloud-Posture-Scanner": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/regression.yml",
-          ".github/workflows/security.yml",
-          "README.md"
-        ],
-        "Self-healing-Container-platforma": [
-          ".github/workflows/app.yml",
-          ".github/workflows/bootstrap.yml",
-          ".github/workflows/canary-evidence.yml",
-          ".github/workflows/chaos-matrix.yml",
-          ".github/workflows/gitops-rollback.yml"
-        ],
-        "AegisGuard": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/codeql.yml",
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      "firstUse": "2026-10-27T00:37:14Z",
-      "lastUse": "2026-11-30T09:46:36Z",
-      "projectCount": 8,
-      "strength": 0.8
-    },
-    {
-      "name": "Docker",
-      "area": "devops",
-      "repos": {
-        "kiln-infra-factory": [
-          "compose.yml",
-          "docker/emulator/Dockerfile",
-          "docker/kind-runner/Dockerfile",
-          "docker/rocky-target/Dockerfile",
-          "docker/swtpm/Dockerfile"
-        ],
-        "Vigil-SOC-Lab": [
-          "lab/app/Dockerfile",
-          "lab/compose.yml",
-          "lab/firewall/Dockerfile",
-          "lab/simulator/Dockerfile",
-          "network-lab/wireguard/Dockerfile"
-        ],
-        "Bastion-Pipeline": [
-          "compose.yaml",
-          "Dockerfile",
-          "infra/jenkins/compose.yaml",
-          "update-signing/Dockerfile"
-        ],
-        "Cloud-data-pipeline": [
-          "dags/Dockerfile",
-          "docker-compose.yml",
-          "ingest/Dockerfile",
-          "mcp/Dockerfile",
-          "spark/Dockerfile"
-        ],
-        "Cloudops-Sentinel": [
-          "chaos/Dockerfile",
-          "docker-compose.yml",
-          "Dockerfile",
-          "README.md"
-        ],
-        "Assay-Cloud-Posture-Scanner": [
-          "docker/compose.yaml",
-          "docker/openscap/Dockerfile",
-          "docker/target/Dockerfile",
-          "Dockerfile"
-        ],
-        "Self-healing-Container-platforma": [
-          "app/Dockerfile",
-          "ops/receiver/Dockerfile"
-        ],
-        "AegisGuard": [
-          "docker-compose.yml"
-        ]
-      },
-      "firstUse": "2026-10-27T00:37:14Z",
-      "lastUse": "2026-11-30T09:46:36Z",
-      "projectCount": 8,
-      "strength": 0.8
-    },
-    {
-      "name": "GitHub Actions",
-      "area": "devops",
-      "repos": {
-        "kiln-infra-factory": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/drift.yml",
-          ".github/workflows/secrets.yml",
-          "README.md"
-        ],
-        "Vigil-SOC-Lab": [
-          ".github/workflows/ci.yml",
-          "README.md"
-        ],
-        "Bastion-Pipeline": [
-          "topic: github-actions",
-          ".github/workflows/ci.yml",
-          ".github/workflows/dast-demo.yml",
-          ".github/workflows/oidc-demo.yml",
-          ".github/workflows/release.yml"
-        ],
-        "Cloud-data-pipeline": [
-          ".github/workflows/ci.yml"
-        ],
-        "Cloudops-Sentinel": [
-          ".github/workflows/ci.yml"
-        ],
-        "Assay-Cloud-Posture-Scanner": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/regression.yml",
-          ".github/workflows/security.yml",
-          "README.md"
-        ],
-        "Self-healing-Container-platforma": [
-          ".github/workflows/app.yml",
-          ".github/workflows/bootstrap.yml",
-          ".github/workflows/canary-evidence.yml",
-          ".github/workflows/chaos-matrix.yml",
-          ".github/workflows/gitops-rollback.yml"
-        ],
-        "AegisGuard": [
-          ".github/workflows/ci.yml",
-          ".github/workflows/codeql.yml",
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      "firstUse": "2026-10-27T00:37:14Z",
-      "lastUse": "2026-11-30T09:46:36Z",
-      "projectCount": 8,
-      "strength": 0.8
+      "strength": 0.8888888888888888
     },
     {
       "name": "Docker Compose",
@@ -365,7 +362,35 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 7,
-      "strength": 0.7
+      "strength": 0.7777777777777778
+    },
+    {
+      "name": "mypy",
+      "area": "tools",
+      "repos": {
+        "Vigil-SOC-Lab": [
+          "README.md"
+        ],
+        "Bastion-Pipeline": [
+          "README.md"
+        ],
+        "Cloud-data-pipeline": [
+          "README.md"
+        ],
+        "Cloudops-Sentinel": [
+          "README.md"
+        ],
+        "Assay-Cloud-Posture-Scanner": [
+          "README.md"
+        ],
+        "AegisGuard": [
+          "README.md"
+        ]
+      },
+      "firstUse": "2026-10-27T00:37:14Z",
+      "lastUse": "2026-11-29T19:19:49Z",
+      "projectCount": 6,
+      "strength": 0.6666666666666666
     },
     {
       "name": "PowerShell",
@@ -398,35 +423,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 6,
-      "strength": 0.6
-    },
-    {
-      "name": "mypy",
-      "area": "tools",
-      "repos": {
-        "Vigil-SOC-Lab": [
-          "README.md"
-        ],
-        "Bastion-Pipeline": [
-          "README.md"
-        ],
-        "Cloud-data-pipeline": [
-          "README.md"
-        ],
-        "Cloudops-Sentinel": [
-          "README.md"
-        ],
-        "Assay-Cloud-Posture-Scanner": [
-          "README.md"
-        ],
-        "AegisGuard": [
-          "README.md"
-        ]
-      },
-      "firstUse": "2026-10-27T00:37:14Z",
-      "lastUse": "2026-11-29T19:19:49Z",
-      "projectCount": 6,
-      "strength": 0.6
+      "strength": 0.6666666666666666
     },
     {
       "name": "Ruff",
@@ -454,7 +451,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 6,
-      "strength": 0.6
+      "strength": 0.6666666666666666
     },
     {
       "name": "Secrets management",
@@ -480,7 +477,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 5,
-      "strength": 0.5
+      "strength": 0.5555555555555556
     },
     {
       "name": "Bash",
@@ -502,7 +499,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 4,
-      "strength": 0.4
+      "strength": 0.4444444444444444
     },
     {
       "name": "Gitleaks",
@@ -524,7 +521,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 4,
-      "strength": 0.4
+      "strength": 0.4444444444444444
     },
     {
       "name": "Terraform",
@@ -554,7 +551,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 4,
-      "strength": 0.4
+      "strength": 0.4444444444444444
     },
     {
       "name": "Trivy",
@@ -576,7 +573,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 4,
-      "strength": 0.4
+      "strength": 0.4444444444444444
     },
     {
       "name": "Vulnerability scanning",
@@ -598,7 +595,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 4,
-      "strength": 0.4
+      "strength": 0.4444444444444444
     },
     {
       "name": "AWS",
@@ -619,7 +616,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3
+      "strength": 0.3333333333333333
     },
     {
       "name": "Grafana",
@@ -638,7 +635,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 3,
-      "strength": 0.3
+      "strength": 0.3333333333333333
     },
     {
       "name": "IAM",
@@ -658,7 +655,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3
+      "strength": 0.3333333333333333
     },
     {
       "name": "Kubernetes",
@@ -686,7 +683,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3
+      "strength": 0.3333333333333333
     },
     {
       "name": "Observability",
@@ -705,7 +702,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 3,
-      "strength": 0.3
+      "strength": 0.3333333333333333
     },
     {
       "name": "OpenSSL",
@@ -725,7 +722,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 3,
-      "strength": 0.3
+      "strength": 0.3333333333333333
     },
     {
       "name": "Prometheus",
@@ -744,7 +741,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 3,
-      "strength": 0.3
+      "strength": 0.3333333333333333
     },
     {
       "name": "Slack integrations",
@@ -763,60 +760,7 @@
       "firstUse": "2026-07-31T08:08:14Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 3,
-      "strength": 0.3
-    },
-    {
-      "name": "Linux",
-      "area": "cloud",
-      "repos": {
-        "kiln-infra-factory": [
-          "README.md"
-        ],
-        "Cloudops-Sentinel": [
-          "README.md"
-        ]
-      },
-      "firstUse": "2026-10-29T18:04:29Z",
-      "lastUse": "2026-11-30T09:46:36Z",
-      "projectCount": 2,
-      "strength": 0.2
-    },
-    {
-      "name": "Azure",
-      "area": "cloud",
-      "repos": {
-        "kiln-infra-factory": [
-          "README.md"
-        ],
-        "Assay-Cloud-Posture-Scanner": [
-          "topic: azure",
-          "README.md"
-        ]
-      },
-      "firstUse": "2026-11-16T11:15:43Z",
-      "lastUse": "2026-11-30T09:46:36Z",
-      "projectCount": 2,
-      "strength": 0.2
-    },
-    {
-      "name": "SQL",
-      "area": "data",
-      "repos": {
-        "Cloud-data-pipeline": [
-          "sql/01_schema.sql",
-          "sql/02_dim_date.sql",
-          "sql/03_unknown_members.sql",
-          "sql/04_grants.sql",
-          "sql/load_dimensions.sql"
-        ],
-        "sales-kpi-reporting-automation": [
-          "README.md"
-        ]
-      },
-      "firstUse": "2026-07-31T07:58:46Z",
-      "lastUse": "2026-11-25T15:11:50Z",
-      "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.3333333333333333
     },
     {
       "name": "Alertmanager",
@@ -832,7 +776,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "Argo CD",
@@ -849,7 +793,24 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
+    },
+    {
+      "name": "Azure",
+      "area": "cloud",
+      "repos": {
+        "kiln-infra-factory": [
+          "README.md"
+        ],
+        "Assay-Cloud-Posture-Scanner": [
+          "topic: azure",
+          "README.md"
+        ]
+      },
+      "firstUse": "2026-11-16T11:15:43Z",
+      "lastUse": "2026-11-30T09:46:36Z",
+      "projectCount": 2,
+      "strength": 0.2222222222222222
     },
     {
       "name": "Chaos testing",
@@ -865,7 +826,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "Checkov",
@@ -882,7 +843,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "GitOps",
@@ -900,7 +861,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "IaC scanning",
@@ -917,7 +878,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "Incident Response",
@@ -934,7 +895,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "iptables",
@@ -950,7 +911,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "Jira",
@@ -966,7 +927,23 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
+    },
+    {
+      "name": "Linux",
+      "area": "cloud",
+      "repos": {
+        "kiln-infra-factory": [
+          "README.md"
+        ],
+        "Cloudops-Sentinel": [
+          "README.md"
+        ]
+      },
+      "firstUse": "2026-10-29T18:04:29Z",
+      "lastUse": "2026-11-30T09:46:36Z",
+      "projectCount": 2,
+      "strength": 0.2222222222222222
     },
     {
       "name": "OpenTelemetry",
@@ -982,7 +959,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "PKI and TPM",
@@ -1001,7 +978,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "Policy as code (OPA)",
@@ -1021,7 +998,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "SAST",
@@ -1037,7 +1014,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 2,
-      "strength": 0.2
+      "strength": 0.2222222222222222
     },
     {
       "name": "SLOs and error budgets",
@@ -1053,33 +1030,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 2,
-      "strength": 0.2
-    },
-    {
-      "name": "Dimensional modelling",
-      "area": "data",
-      "repos": {
-        "Cloud-data-pipeline": [
-          "README.md"
-        ]
-      },
-      "firstUse": "2026-11-25T05:35:48Z",
-      "lastUse": "2026-11-25T15:11:50Z",
-      "projectCount": 1,
-      "strength": 0.1
-    },
-    {
-      "name": "Power BI",
-      "area": "data",
-      "repos": {
-        "sales-kpi-reporting-automation": [
-          "README.md"
-        ]
-      },
-      "firstUse": "2026-07-31T07:58:46Z",
-      "lastUse": "2026-07-31T09:07:27Z",
-      "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.2222222222222222
     },
     {
       "name": "Airflow",
@@ -1092,7 +1043,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Ansible",
@@ -1109,7 +1060,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Argo Rollouts",
@@ -1122,7 +1073,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "C++",
@@ -1135,7 +1086,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "CMake",
@@ -1152,7 +1103,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "DAST",
@@ -1165,7 +1116,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Delta Lake",
@@ -1178,7 +1129,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Detection engineering",
@@ -1192,20 +1143,20 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
-      "name": "Excel automation",
+      "name": "Dimensional modelling",
       "area": "data",
       "repos": {
-        "sales-kpi-reporting-automation": [
+        "Cloud-data-pipeline": [
           "README.md"
         ]
       },
-      "firstUse": "2026-07-31T07:58:46Z",
-      "lastUse": "2026-07-31T09:07:27Z",
+      "firstUse": "2026-11-25T05:35:48Z",
+      "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Falco",
@@ -1219,7 +1170,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "FastAPI",
@@ -1232,7 +1183,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Fuzzing",
@@ -1245,7 +1196,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "GCP",
@@ -1258,7 +1209,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "GitLab CI",
@@ -1271,7 +1222,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Go",
@@ -1284,7 +1235,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "GoogleTest",
@@ -1297,7 +1248,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Grafana Tempo",
@@ -1310,7 +1261,7 @@
       "firstUse": "2026-10-29T18:04:29Z",
       "lastUse": "2026-11-24T21:15:20Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Helm",
@@ -1324,7 +1275,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Jenkins",
@@ -1338,7 +1289,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "k3d",
@@ -1351,7 +1302,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Kafka",
@@ -1364,7 +1315,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Kyverno",
@@ -1377,7 +1328,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "MinIO",
@@ -1390,7 +1341,7 @@
       "firstUse": "2026-11-21T15:13:47Z",
       "lastUse": "2026-11-23T12:24:18Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "MITRE ATT&CK",
@@ -1403,7 +1354,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Model Context Protocol",
@@ -1416,7 +1367,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Network monitoring",
@@ -1430,7 +1381,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "OSV-Scanner",
@@ -1443,7 +1394,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "OWASP ZAP",
@@ -1456,7 +1407,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Phishing analysis",
@@ -1469,7 +1420,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "PKCS#11 / HSM",
@@ -1483,7 +1434,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "PostgreSQL",
@@ -1496,7 +1447,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "pre-commit hooks",
@@ -1509,7 +1460,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Redis",
@@ -1522,7 +1473,7 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Runtime security",
@@ -1536,7 +1487,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Sanitizers (ASan/UBSan)",
@@ -1549,7 +1500,7 @@
       "firstUse": "2026-10-27T00:37:14Z",
       "lastUse": "2026-10-27T00:42:29Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Semgrep",
@@ -1562,7 +1513,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "SIEM",
@@ -1577,7 +1528,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Sigstore cosign",
@@ -1592,7 +1543,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "SonarCloud",
@@ -1605,7 +1556,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "SOPS",
@@ -1619,7 +1570,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Spark",
@@ -1632,7 +1583,24 @@
       "firstUse": "2026-11-25T05:35:48Z",
       "lastUse": "2026-11-25T15:11:50Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
+    },
+    {
+      "name": "SQL",
+      "area": "data",
+      "repos": {
+        "Cloud-data-pipeline": [
+          "sql/01_schema.sql",
+          "sql/02_dim_date.sql",
+          "sql/03_unknown_members.sql",
+          "sql/04_grants.sql",
+          "sql/load_dimensions.sql"
+        ]
+      },
+      "firstUse": "2026-11-25T05:35:48Z",
+      "lastUse": "2026-11-25T15:11:50Z",
+      "projectCount": 1,
+      "strength": 0.1111111111111111
     },
     {
       "name": "Supply chain security",
@@ -1649,7 +1617,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Syft (SBOM)",
@@ -1662,7 +1630,7 @@
       "firstUse": "2026-10-29T18:32:24Z",
       "lastUse": "2026-11-26T06:46:30Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Terragrunt",
@@ -1676,7 +1644,7 @@
       "firstUse": "2026-11-16T11:15:43Z",
       "lastUse": "2026-11-30T09:46:36Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Threat Hunting",
@@ -1690,7 +1658,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Wazuh",
@@ -1704,7 +1672,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "WireGuard",
@@ -1717,7 +1685,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Wireshark / tshark",
@@ -1730,7 +1698,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     },
     {
       "name": "Zeek",
@@ -1744,7 +1712,7 @@
       "firstUse": "2026-10-30T15:12:04Z",
       "lastUse": "2026-11-29T19:19:49Z",
       "projectCount": 1,
-      "strength": 0.1
+      "strength": 0.1111111111111111
     }
   ],
   "learning": [],
