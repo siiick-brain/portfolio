@@ -1,0 +1,70 @@
+---
+import { parseMermaid, wrap, NODE_W, NODE_H } from '../lib/mermaid';
+import type { Work } from '../lib/data';
+interface Props { work: Work }
+const { work } = Astro.props;
+const src: string | null = work.caseStudy?.mermaid ?? work.evidence?.mermaid?.[0] ?? null;
+const d = src ? parseMermaid(src) : null;
+const pos = d ? Object.fromEntries(d.nodes.map((n) => [n.id, n])) : {};
+const groupBoxes = d ? d.groups.map((g) => {
+  const ns = d.nodes.filter((n) => n.group === g.id);
+  if (!ns.length) return null;
+  const x0 = Math.min(...ns.map((n) => n.x)) - 12, y0 = Math.min(...ns.map((n) => n.y)) - 26;
+  const x1 = Math.max(...ns.map((n) => n.x + NODE_W)) + 12, y1 = Math.max(...ns.map((n) => n.y + NODE_H)) + 12;
+  return { ...g, x0, y0, x1, y1 };
+}).filter(Boolean) as { id: string; label: string; x0: number; y0: number; x1: number; y1: number }[] : [];
+const edgePath = (a: any, b: any) => {
+  if (d!.vertical) {
+    const x1 = a.x + NODE_W / 2, y1 = a.y + NODE_H, x2 = b.x + NODE_W / 2, y2 = b.y;
+    return `M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2 - 4}`;
+  }
+  const back = b.x <= a.x;
+  const x1 = a.x + NODE_W, y1 = a.y + NODE_H / 2, x2 = back ? b.x + NODE_W / 2 : b.x, y2 = back ? b.y + NODE_H : b.y + NODE_H / 2;
+  return back ? `M${x1},${y1} C${x1 + 40},${y1 + 60} ${x2 + 20},${y2 + 50} ${x2},${y2 + 4}` : `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2 - 4},${y2}`;
+};
+const description = d ? `Architecture of ${work.title}: ${d.edges.slice(0, 12).map((e) => `${pos[e.from].label} to ${pos[e.to].label}`).join('; ')}${d.edges.length > 12 ? '; and more' : ''}.` : '';
+---
+{d && (
+  <figure class="diagram card">
+    <div class="diagram__scroll" tabindex="0" aria-label="Architecture diagram, scrolls sideways on small screens">
+      <svg viewBox={`-8 -8 ${d.width + 16} ${d.height + 28}`} width={d.width + 16} height={d.height + 28} role="img" aria-label={description}>
+        <defs>
+          <marker id={`ah-${work.slug}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M1,1 L9,5 L1,9 Z" fill="currentColor" />
+          </marker>
+        </defs>
+        {groupBoxes.map((g) => (
+          <g class="grp">
+            <rect x={g.x0} y={g.y0} width={g.x1 - g.x0} height={g.y1 - g.y0} rx="10" />
+            <text x={g.x0 + 10} y={g.y0 + 16}>{g.label.slice(0, 48)}</text>
+          </g>
+        ))}
+        {d.edges.map((e) => <path class="edge" d={edgePath(pos[e.from], pos[e.to])} marker-end={`url(#ah-${work.slug})`} />)}
+        {d.nodes.map((n) => {
+          const lines = wrap(n.label);
+          return (
+            <g class="node">
+              <rect class="node__shadow" x={n.x + 3} y={n.y + 3} width={NODE_W} height={NODE_H} rx="8" />
+              <rect x={n.x} y={n.y} width={NODE_W} height={NODE_H} rx="8" />
+              {lines.map((l, i) => <text x={n.x + NODE_W / 2} y={n.y + NODE_H / 2 + (i - (lines.length - 1) / 2) * 15 + 4}>{l}</text>)}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  </figure>
+)}
+
+<style>
+  .diagram { margin: 0; padding: var(--s-5); }
+  .diagram__scroll { overflow-x: auto; padding-bottom: var(--s-2); }
+  svg { display: block; max-width: none; height: auto; color: var(--ink); }
+  @media (min-width: 1000px) { svg { max-width: 100%; width: 100%; } }
+  .node rect { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+  .node .node__shadow { fill: var(--ink); stroke: none; }
+  .node text { font: 600 12px/1 var(--mono); text-anchor: middle; fill: var(--ink); }
+  .edge { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+  .grp rect { fill: rgba(63, 212, 122, 0.12); stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 5 4; }
+  .grp text { font: 600 11px var(--mono); fill: var(--muted); }
+  figcaption { margin-top: var(--s-3); font-size: var(--step--1); color: var(--muted); }
+</style>

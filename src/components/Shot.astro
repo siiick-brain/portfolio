@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { Shot } from '../lib/data';
+interface Props { shot: Shot; alt: string; sizes?: string; eager?: boolean; caption?: boolean; label?: string }
+const { shot, alt, sizes = '(min-width: 1000px) 600px, 100vw', eager = false, caption = false, label } = Astro.props;
+const isSvg = shot.file.endsWith('.svg');
+---
+<figure class="shot">
+  <div class="shot__frame">
+    <div class="shot__bar" aria-hidden="true"><i></i><i></i><i></i>{label && <span>{label}</span>}</div>
+    {isSvg
+      ? <Image src={shot.image} alt={alt} class="shot__img shot__img--svg" loading={eager ? 'eager' : 'lazy'} />
+      : <Image src={shot.image} alt={alt} class="shot__img" widths={[480, 800, 1200]} sizes={sizes} format="webp" quality={82} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />}
+  </div>
+  {caption && <figcaption>{shot.caption}</figcaption>}
+</figure>
+
+<style>
+  .shot { margin: 0; }
+  .shot__frame { background: var(--surface); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+  .shot__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-bottom: var(--border); background: #e9eae3; }
+  .shot__bar i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--surface); }
+  .shot__bar i:first-child { background: var(--accent); }
+  .shot__bar span { margin-left: 8px; font: 500 0.6875rem/1 var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .shot__img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #0f1115; }
+  .shot__img--svg { object-fit: contain; background: #fff; padding: 8px; }
+  figcaption { margin-top: var(--s-3); font-size: var(--step--1); color: var(--muted); }
+</style>

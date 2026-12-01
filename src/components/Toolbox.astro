@@ -1,0 +1,117 @@
+---
+import * as icons from 'simple-icons';
+import { toolboxSkills as skills, type Skill } from '../lib/data';
+import skillMap from '../data/skill-map.json';
+
+const practiceNames = new Set(Object.values((skillMap as any).signals).flatMap((d: any) => (d.also ?? []).map((a: any) => a.skill)));
+['Automated testing', 'Threat Hunting', 'Incident Response', 'IAM', 'Chaos testing', 'SLOs and error budgets', 'Dimensional modelling', 'Phishing analysis', 'Fuzzing', 'Excel automation'].forEach((n) => practiceNames.add(n));
+['Docker', 'Kubernetes'].forEach((n) => practiceNames.delete(n)); // tools in their own right
+const tools = skills.filter((s) => !practiceNames.has(s.name)).sort((a, b) => b.projectCount - a.projectCount || a.name.localeCompare(b.name));
+const practices = skills.filter((s) => practiceNames.has(s.name)).sort((a, b) => b.projectCount - a.projectCount);
+
+// Simple Icons has no AWS or Azure logo, so those get a lettered tile.
+const SLUG: Record<string, string> = {
+  Terraform: 'terraform', Kubernetes: 'kubernetes', Linux: 'linux', GCP: 'googlecloud', Helm: 'helm', Docker: 'docker',
+  'GitHub Actions': 'githubactions', 'Docker Compose': 'docker', Grafana: 'grafana', Prometheus: 'prometheus', 'Argo CD': 'argo', 'Argo Rollouts': 'argo',
+  Ansible: 'ansible', 'GitLab CI': 'gitlab', Jenkins: 'jenkins', OpenTelemetry: 'opentelemetry', 'Grafana Tempo': 'grafana', Trivy: 'trivy',
+  'OWASP ZAP': 'owasp', WireGuard: 'wireguard', 'Wireshark / tshark': 'wireshark', OpenSSL: 'openssl', Python: 'python', 'C++': 'cplusplus',
+  FastAPI: 'fastapi', Go: 'go', Bash: 'gnubash', pytest: 'pytest', Jira: 'jira', CMake: 'cmake', PostgreSQL: 'postgresql', Redis: 'redis',
+  Kafka: 'apachekafka', Airflow: 'apacheairflow', Spark: 'apachespark', MinIO: 'minio', Ruff: 'ruff', 'pre-commit hooks': 'precommit',
+  Falco: 'falco', 'HashiCorp Vault': 'vault', 'Model Context Protocol': 'modelcontextprotocol', 'SonarCloud': 'sonarqubecloud', k3d: 'k3s',
+};
+const all = Object.values(icons as Record<string, any>).filter((i) => i && i.slug);
+const iconFor = (name: string) => { const slug = SLUG[name]; return slug ? all.find((i) => i.slug === slug) ?? null : null; };
+
+const TABS = [
+  { id: 'all', label: 'All' },
+  { id: 'cloud', label: 'Cloud' },
+  { id: 'devops', label: 'DevOps' },
+  { id: 'security', label: 'Security' },
+  { id: 'data', label: 'Data' },
+  { id: 'code', label: 'Languages & tools' },
+];
+const tabOf = (s: Skill) => (['programming', 'tools', 'ai', 'hardware'].includes(s.area) ? 'code' : s.area);
+const mainTools = tools.filter((t) => t.projectCount > 1);
+const restTools = tools.filter((t) => t.projectCount === 1);
+const count = (id: string) => (id === 'all' ? tools.length : tools.filter((t) => tabOf(t) === id).length);
+
+---
+<div class="tb" data-filter-scope>
+  <div class="tb__tabs" role="group" aria-label="Filter tools by area">
+    {TABS.map((t, i) => <button type="button" class="filter__btn" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={t.id}>{t.label} <span>{count(t.id)}</span></button>)}
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-filter-status></p>
+
+  <ul class="tb__grid">
+    {mainTools.map((s) => {
+      const icon = iconFor(s.name);
+      return (
+        <li class="tile" data-groups={tabOf(s)}>
+          <span class="tile__logo" aria-hidden="true">
+            {icon
+              ? <svg viewBox="0 0 24 24" width="26" height="26"><path d={icon.path} /></svg>
+              : <svg class="tile__generic" viewBox="0 0 24 24" width="22" height="22"><path d="M4 7l5 5-5 5M12 18h8" /></svg>}
+          </span>
+          <span class="tile__name">{s.name}</span>
+          <span class="tile__n mono">{s.projectCount} project{s.projectCount > 1 ? 's' : ''}</span>
+        </li>
+      );
+    })}
+  </ul>
+  {restTools.length > 0 && (
+    <details class="tb__rest">
+      <summary class="btn">Show {restTools.length} more, each used in one project</summary>
+      <ul class="tb__grid">
+    {restTools.map((s) => {
+      const icon = iconFor(s.name);
+      return (
+        <li class="tile" data-groups={tabOf(s)}>
+          <span class="tile__logo" aria-hidden="true">
+            {icon
+              ? <svg viewBox="0 0 24 24" width="26" height="26"><path d={icon.path} /></svg>
+              : <svg class="tile__generic" viewBox="0 0 24 24" width="22" height="22"><path d="M4 7l5 5-5 5M12 18h8" /></svg>}
+          </span>
+          <span class="tile__name">{s.name}</span>
+          <span class="tile__n mono">{s.projectCount} project{s.projectCount > 1 ? 's' : ''}</span>
+        </li>
+      );
+    })}
+      </ul>
+    </details>
+  )}
+
+  <div class="tb__more">
+    <div class="card tb__box">
+      <h3 class="tb__h mono">practices</h3>
+      <ul class="tb__chips">{practices.map((p) => <li class="chip">{p.name}<span class="tb__n">{p.projectCount}</span></li>)}</ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  .tb__tabs { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-6); }
+  .tb__grid { list-style: none; padding: 0; margin: 0 0 var(--s-7); display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); }
+  .tile {
+    display: grid; grid-template-columns: 40px 1fr; grid-template-rows: auto auto; column-gap: var(--s-3); align-items: center;
+    padding: 12px; background: var(--surface); border: var(--border); border-radius: 12px; box-shadow: var(--shadow-sm);
+    transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
+  }
+  .tile:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .tile:hover .tile__logo { background: var(--accent); }
+  .tile[hidden] { display: none; }
+  .tile__logo { grid-row: 1 / 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9px; border: 1.5px solid var(--ink); background: #eef0e8; transition: background 140ms var(--ease); }
+  .tile__logo svg { width: 22px; height: 22px; fill: var(--ink); }
+  .tile__logo .tile__generic { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .tile__name { font-weight: 700; font-size: 0.9375rem; line-height: 1.15; overflow-wrap: anywhere; }
+  .tile__n { font-size: 0.6875rem; color: var(--muted); }
+
+  .tb__more { display: grid; gap: var(--s-5); }
+  .tb__rest { margin: calc(-1 * var(--s-4)) 0 var(--s-7); }
+  .tb__rest summary { cursor: pointer; list-style: none; margin-bottom: var(--s-5); }
+  .tb__rest summary::-webkit-details-marker { display: none; }
+  .tb__rest[open] summary { margin-bottom: var(--s-5); }
+    .tb__box { padding: var(--s-5); }
+  .tb__h { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin: 0 0 var(--s-4); }
+  .tb__chips { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: 0; }
+  .tb__n { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; margin-left: 2px; border-radius: 4px; background: var(--accent); border: 1.5px solid var(--ink); font-size: 0.6875rem; font-weight: 700; }
+</style>

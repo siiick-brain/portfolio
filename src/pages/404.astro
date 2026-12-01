@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base title="Page not found | Davis Asoka">
+  <section class="section wrap nf">
+    <pre class="mono" aria-hidden="true">$ cd this-page
+bash: cd: this-page: No such file or directory</pre>
+    <h1>This page doesn't exist.</h1>
+    <p>The link may be old, or the project was renamed.</p>
+    <p><a class="btn btn--ink" href={`${base}/`}>Go to the home page</a> <a class="btn" href={`${base}/#work`}>See the work</a></p>
+  </section>
+</Base>
+<style>
+  .nf pre { color: var(--muted); font-size: 0.875rem; margin-bottom: var(--s-6); white-space: pre-wrap; }
+  .nf h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 850; font-stretch: 110%; letter-spacing: -0.04em; }
+  .nf p:last-child { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+</style>

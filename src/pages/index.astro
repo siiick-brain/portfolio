@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import MiniCard from '../components/MiniCard.astro';
+import Toolbox from '../components/Toolbox.astro';
+import Shot from '../components/Shot.astro';
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.jpg';
+import { site, works, nowBuilding, shotsFor, toolboxSkills } from '../lib/data';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const [first, last] = site.name.split(' ');
+const FEATURED = ['Bastion-Pipeline', 'Assay-Cloud-Posture-Scanner', 'Cloud-data-pipeline'];
+const featured = FEATURED.map((n) => works.find((w) => w.name === n)!).filter(Boolean);
+const more = works.filter((w) => !FEATURED.includes(w.name));
+// The hero uses this screenshot, so its project row takes the next one.
+const heroWork = featured.find((w) => w.name === 'Cloud-data-pipeline')!;
+const heroShot = shotsFor(heroWork.name)[0];
+const ogImage = heroShot && !heroShot.file.endsWith('.svg') ? heroShot.image.src : undefined;
+const statusLabel = (w: (typeof works)[number]) => (w.status === 'in-progress' ? 'in progress' : 'source code unpublished');
+---
+<Base image={ogImage}>
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="kicker">gliwice, poland</p>
+        <h1 id="hero-name" class="hero__name"><span>{first}</span> <span>{last}</span></h1>
+        <p class="hero__line">I learn by building. I take ideas from my coursework and things I study on my own and try them out in projects to see how they work.</p>
+        <div class="hero__cta">
+          <a class="btn btn--lg" href="#work">See my projects <span class="dot" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      {heroShot && (
+        <a class="hero__shot" href={`${base}/projects/${heroWork.slug}/`}>
+          <Shot shot={{ ...heroShot, caption: `${heroWork.title}: the health dashboard for rows processed, Kafka consumer lag, data quality and Airflow run times.` }} alt={`${heroWork.title} health dashboard`} eager caption label={`~/${heroWork.name}`} sizes="(min-width: 1000px) 640px, 100vw" />
+        </a>
+      )}
+    </div>
+  </section>
+
+  <section id="work" class="section section--band" aria-labelledby="work-title">
+    <div class="wrap">
+      <h2 id="work-title">Projects</h2>
+      <div class="rows">
+        {featured.map((w) => <ProjectRow work={w} coverIndex={w === heroWork ? 1 : 0} />)}
+      </div>
+      <h3 class="more-title">More projects</h3>
+      <div class="minis">
+        {more.map((w) => <MiniCard work={w} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="section section--band" aria-labelledby="about-title">
+    <div class="wrap about">
+      <div>
+        <p class="kicker">about</p>
+        <div class="about__intro">
+          <Image class="about__photo" src={profile} alt={`Portrait of ${site.name}`} widths={[160, 320]} sizes="160px" format="webp" quality={80} />
+          <h2 id="about-title">How I work</h2>
+        </div>
+        <div class="card now">
+          <p class="now__title mono">currently building</p>
+          <ul>
+            {nowBuilding.map((w) => <li><a href={`${base}/projects/${w.slug}/`}>{w.title}</a> <span>{statusLabel(w)}</span></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="about__copy">
+        <p class="about__lead">I study Informatics at {site.university} in Gliwice.</p>
+        <p>Right now I'm working on AegisGuard, a C++ game server that checks player movement and combat. I'm also interested in building more with AI and trying hardware projects.</p>
+        <p>I practise on Hack The Box, draw, play rugby and chess, and go hiking. I also enjoy music and games.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="toolbox" class="section" aria-labelledby="toolbox-title">
+    <div class="wrap">
+      <h2 id="toolbox-title">Tools</h2>
+      <details class="tools">
+        <summary class="btn">Show the {toolboxSkills.length} tools and practices I've used</summary>
+        <p class="section-lede">The number on each tile is how many of my projects use it.</p>
+        <Toolbox />
+      </details>
+    </div>
+  </section>
+
+  <section id="contact" class="section contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <p class="kicker">contact</p>
+      <h2 id="contact-title" class="contact__title">Say hi.</h2>
+      <p class="contact__lede">Email me if you have a question about a project or want to work on something together.</p>
+      {site.email && <p><a class="contact__email" href={`mailto:${site.email}`}>{site.email}</a></p>}
+      <p class="contact__links">
+        {site.email && <a class="btn" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(site.email)}`}>Open in Gmail <span aria-hidden="true">↗</span></a>}
+        <a class="btn" href={site.github} rel="me">GitHub <span aria-hidden="true">↗</span></a>
+        {site.linkedin && <a class="btn" href={site.linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a>}
+        {site.showCv && site.cv && <a class="btn btn--accent" href={site.cv}>CV (PDF) <span aria-hidden="true">↓</span></a>}
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script is:inline defer src={`${base}/filter.js`}></script>
+
+<style>
+  .hero { padding-block: clamp(40px, 8vw, 96px) var(--section-pad); }
+  .hero__grid { display: grid; gap: var(--s-7); align-items: start; }
+  .hero__name {
+    font-size: var(--hero); font-weight: 850; font-stretch: 112%; line-height: 0.86; letter-spacing: -0.045em;
+    text-transform: uppercase; margin: 0 0 var(--s-5);
+  }
+  .hero__line { font-size: clamp(1.375rem, 2.6vw, 2rem); line-height: 1.25; max-width: 28ch; margin-bottom: var(--s-6); letter-spacing: -0.01em; }
+  .hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+  .btn--lg { padding: 15px 24px; font-size: 1.0625rem; }
+
+  .hero__shot { display: block; text-decoration: none; color: inherit; }
+  .hero__shot :global(figcaption) { color: var(--muted); }
+  /* The dashboard screenshot has empty space at the bottom; show the panels only. */
+  .hero__shot :global(img) { aspect-ratio: 1600 / 680; object-fit: cover; object-position: top; }
+  @media (min-width: 1000px) { .hero__grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; } }
+
+  .about { display: grid; gap: var(--s-7); }
+  .about__intro { display: flex; align-items: center; gap: var(--s-5); margin-bottom: var(--s-6); }
+  .about__intro h2 { margin: 0; }
+  .about__photo { width: clamp(96px, 14vw, 140px); height: auto; aspect-ratio: 1; border-radius: 50%; border: var(--border); box-shadow: var(--shadow-sm); object-fit: cover; flex: none; }
+  .now { padding: var(--s-5); max-width: 420px; }
+  .now__title { font-size: 0.75rem; color: var(--muted); margin: 0 0 var(--s-2); }
+  .now ul { list-style: none; padding: 0; margin: 0; }
+  .now li { display: flex; justify-content: space-between; gap: var(--s-3); padding: 8px 0; border-bottom: 1.5px dashed rgba(17, 18, 16, 0.2); font-weight: 600; }
+  .now li span { font: 500 0.75rem/1.6 var(--mono); color: var(--muted); }
+  .about__copy { font-size: var(--step-0); max-width: 60ch; }
+  .about__lead { font-size: clamp(1.25rem, 2.2vw, 1.625rem); line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+  @media (min-width: 960px) { .about { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: start; } .about__copy { padding-top: 88px; } }
+
+  .more-title { margin-top: var(--s-8); font-size: var(--step-2); }
+  .minis { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+
+  .tools > summary { cursor: pointer; list-style: none; display: inline-flex; }
+  .tools > summary::-webkit-details-marker { display: none; }
+  .tools[open] > summary { margin-bottom: var(--s-6); }
+
+  .contact { background: var(--accent); border-top: var(--border); }
+  .contact .kicker { color: var(--ink); }
+  .contact__title { font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 850; font-stretch: 110%; line-height: 0.92; letter-spacing: -0.045em; margin-bottom: var(--s-6); }
+  .contact__lede { font-size: var(--step-1); max-width: 44ch; }
+  .contact__email { display: inline-block; font: 700 clamp(1.375rem, 3.5vw, 2.25rem)/1.2 var(--sans); text-decoration: none; border-bottom: 4px solid var(--ink); margin: var(--s-3) 0 var(--s-6); word-break: break-all; }
+  .contact__email:hover { background: var(--ink); color: var(--accent); }
+  .contact__links { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .contact :focus-visible { outline-color: var(--ink); }
+</style>

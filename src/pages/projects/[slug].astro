@@ -1,0 +1,189 @@
+---
+import Base from '../../layouts/Base.astro';
+import Shot from '../../components/Shot.astro';
+import Diagram from '../../components/Diagram.astro';
+import { works, skills, isGap, catLabel, shotsFor, pitchFor, type Work } from '../../lib/data';
+
+export function getStaticPaths() {
+  return works.map((w) => ({ params: { slug: w.slug }, props: { work: w } }));
+}
+const { work } = Astro.props as { work: Work };
+const cs = work.caseStudy ?? {};
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const list = (v: unknown): string[] => (Array.isArray(v) ? v : v ? [String(v)] : []).map(String).filter((s) => s.trim() && !isGap(s) && !/^controls:?$/i.test(s.trim()));
+const text = (v: unknown) => (typeof v === 'string' && v.trim() && !isGap(v) ? v : null);
+
+const shots = shotsFor(work.name);
+const [cover, ...gallery] = shots;
+const pitch = pitchFor(work.name);
+const purpose = text(cs.purpose);
+const features = list(cs.features);
+const results = list(cs.results);
+const lessons = list(cs.lessons).filter((l) => !/limitation/i.test(l)).map((l) => l.replace(/\.\s+[A-Z][\w ]*( · [\w ]+)+.*$/, '.'));
+const nextSteps = list(cs.nextSteps).filter((n) => !/docs\//.test(n));
+const rarity = (n: string) => skills.find((s) => s.name === n)?.projectCount ?? 99;
+const picked = (pitch?.stack ?? []).filter((t) => work.skills.includes(t));
+const stack = work.skills.length
+  ? [...picked, ...[...work.skills].filter((t) => !picked.includes(t)).sort((a, b) => rarity(a) - rarity(b))]
+  : work.languages;
+// README result rows look like "Name: where: RESULT: detail".
+const splitResult = (s: string) => { const i = s.indexOf(': '); return i > 0 && i < 70 ? [s.slice(0, i), s.slice(i + 2)] : [null, s]; };
+
+const idx = works.findIndex((w) => w.slug === work.slug);
+const next = works[(idx + 1) % works.length];
+const links = [
+  work.url && { href: work.url, label: 'Code on GitHub' },
+  cs.evidence?.readme && { href: cs.evidence.readme, label: 'README' },
+  work.homepage && { href: work.homepage, label: 'Live demo' },
+].filter(Boolean) as { href: string; label: string }[];
+const ogImage = cover && !cover.file.endsWith('.svg') ? cover.image.src : undefined;
+---
+<Base title={`${work.title} | Davis Asoka`} description={pitch?.hook ?? work.tldr} image={ogImage}>
+  <article class="proj" data-entry={work.name} data-status={work.status}>
+    <header class="proj__head wrap">
+      <p class="crumb mono"><a href={`${base}/#work`}>← all work</a> / {catLabel(work.category).toLowerCase()} / {work.year}</p>
+      <h1>{work.title}</h1>
+      <div class="proj__badges">
+        {work.status === 'in-progress' && <span class="badge badge--warn">In progress</span>}
+        {work.status === 'learning' && <span class="badge badge--plain">Learning project</span>}
+        {work.localOnly && <span class="badge badge--plain">Source code unpublished</span>}
+      </div>
+      <p class="proj__tldr">{pitch?.hook ?? work.tldr}</p>
+      {work.status === 'in-progress' && <p class="note">This project is still being built. What's here is the current state, not a finished result.</p>}
+      {work.localOnly && <p class="note">The code isn't on GitHub yet. This page was built from the committed files on my machine.</p>}
+      {pitch?.opening && <p class="pitch__opening">{pitch.opening}</p>}
+      {links.length > 0 && (
+        <p class="proj__links">
+          {links.map((l, i) => <a class={i === 0 ? 'btn btn--ink' : 'btn'} href={l.href}>{l.label} <span aria-hidden="true">↗</span></a>)}
+        </p>
+      )}
+    </header>
+
+    {cover && (
+      <div class="wrap proj__cover">
+        <Shot shot={cover} alt={cover.caption} eager caption sizes="(min-width: 1240px) 1200px, 100vw" label={`~/${work.name}`} />
+      </div>
+    )}
+
+    {pitch && (
+      <section class="wrap pitch" aria-labelledby="pitch-title">
+        <h2 id="pitch-title" class="visually-hidden">The short version</h2>
+        {pitch.results.length > 0 && !(pitch.opening && /\d/.test(pitch.opening)) && (
+          <dl class="pitch__nums">
+            {pitch.results.map((r) => <div class="card"><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+          </dl>
+        )}
+        <div class="pitch__grid">
+          <div class="pitch__col">
+            <h3>What I built</h3>
+            <ul class="ticks">{pitch.built.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <div class="wrap proj__body">
+      <aside class="proj__side">
+        <div class="card facts">
+          <h2 class="facts__h mono">stack</h2>
+          <ul class="facts__chips">{stack.slice(0, 6).map((s) => <li class="chip chip--soft">{s}</li>)}</ul>
+          <h2 class="facts__h mono">built</h2>
+          <p class="facts__year">{work.year}</p>
+        </div>
+      </aside>
+
+      <div class="proj__main">
+        {!pitch && purpose && (<section><h2>What it is</h2><p class="lead">{purpose}</p></section>)}
+
+        {!pitch && features.length > 0 && (<section><h2>What I built</h2><ul class="ticks">{features.map((f) => <li>{f}</li>)}</ul></section>)}
+
+        {work.caseStudy?.mermaid && (<section><h2>How it fits together</h2><Diagram work={work} /></section>)}
+
+        {results.length > 0 && (
+          <section>
+            <h2>What I tested</h2>
+            <ul class="results">
+              {results.map((r) => { const [k, v] = splitResult(r); return <li class="card">{k && <strong>{k}</strong>}<span>{v}</span></li>; })}
+            </ul>
+          </section>
+        )}
+
+        {gallery.length > 0 && (
+          <section>
+            <h2>Screenshots</h2>
+            <div class="gallery">{gallery.map((g) => <Shot shot={g} alt={g.caption} caption sizes="(min-width: 1000px) 420px, 100vw" />)}</div>
+          </section>
+        )}
+
+        {lessons.length > 0 && (<section><h2>What I learned</h2><ul class="ticks">{lessons.map((s) => <li>{s}</li>)}</ul></section>)}
+
+        {nextSteps.length > 0 && (<section><h2>What's next</h2><ul class="ticks">{nextSteps.map((s) => <li>{s}</li>)}</ul></section>)}
+      </div>
+    </div>
+
+    <nav class="wrap proj__next" aria-label="Next project">
+      <a class="card nextcard" href={`${base}/projects/${next.slug}/`}>
+        <span class="mono">next project</span>
+        <strong>{next.title} →</strong>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .proj__head { padding-block: clamp(32px, 6vw, 72px) var(--s-7); }
+  .crumb { font-size: 0.8125rem; color: var(--muted); margin-bottom: var(--s-5); }
+  .crumb a { color: var(--ink); }
+  h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); font-weight: 850; font-stretch: 110%; line-height: 0.95; letter-spacing: -0.045em; margin-bottom: var(--s-5); max-width: 16ch; }
+  .proj__badges { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-5); }
+  .proj__tldr { font-size: clamp(1.25rem, 2.4vw, 1.625rem); line-height: 1.35; max-width: 48ch; }
+  .note { border-left: 4px solid var(--warn); padding: var(--s-2) var(--s-4); background: var(--surface); max-width: 60ch; font-size: 0.9375rem; }
+  .proj__links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }
+  .proj__cover { margin-bottom: var(--s-8); }
+  .proj__cover > :global(*) { max-width: 980px; }
+  .pitch { margin-bottom: var(--s-8); }
+  .pitch__nums { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0 0 var(--s-7); }
+  .pitch__nums div { padding: var(--s-4) var(--s-5); display: flex; flex-direction: column-reverse; gap: 4px; }
+  .pitch__nums dd { margin: 0; text-align: left; font: 850 clamp(1.75rem, 3.6vw, 2.5rem)/1 var(--sans); font-stretch: 108%; letter-spacing: -0.03em; }
+  .pitch__nums dt { font-size: 0.875rem; color: var(--muted); }
+  .pitch__grid { display: grid; gap: var(--s-7); max-width: 72ch; }
+  .pitch h3 { font-size: var(--step-1); font-weight: 800; margin: var(--s-6) 0 var(--s-3); }
+  .pitch__col > h3:first-child { margin-top: 0; }
+  .pitch__opening { font-size: var(--step-0); line-height: 1.6; max-width: 62ch; margin: 0 0 var(--s-5); padding-left: var(--s-4); border-left: 4px solid var(--accent); }
+  .pitch p { max-width: 62ch; }
+  .pitch__roles { font-size: 0.8125rem; margin: var(--s-3) 0 0; }
+  .pitch .ask__title { font-size: var(--step-3); font-weight: 800; margin: 0 0 var(--s-2); }
+
+  .proj__body { display: grid; gap: var(--s-7); padding-bottom: var(--s-8); }
+  .proj__main { min-width: 0; }
+  .proj__main section { margin-bottom: var(--s-8); }
+  .proj__main h2 { font-size: var(--step-3); font-weight: 800; }
+  .lead { font-size: var(--step-1); line-height: 1.5; max-width: 62ch; }
+  .ticks { list-style: none; padding: 0; margin: 0; max-width: 68ch; }
+  .ticks li { position: relative; padding: 0 0 var(--s-3) 28px; }
+  .ticks li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--ink); border-radius: 3px; }
+  .results { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s-4); }
+  .results li { padding: var(--s-4) var(--s-5); box-shadow: var(--shadow-sm); display: grid; gap: 4px; }
+  .results strong { font-size: 1rem; }
+  .results span { color: var(--muted); font-size: 0.9375rem; }
+  .gallery { display: grid; gap: var(--s-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
+  .code { margin: 0; padding: var(--s-5); background: var(--term); color: var(--term-text); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; font-size: 0.8125rem; line-height: 1.7; }
+
+  .facts { padding: var(--s-5); }
+  .facts__h { font-size: 0.75rem; font-weight: 600; color: var(--muted); margin: 0 0 var(--s-3); }
+  .facts__year { margin: 0; font-weight: 700; }
+  .facts__chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 var(--s-5); }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--s-4); margin: 0; font-size: 0.9375rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 700; text-align: right; }
+  @media (min-width: 1000px) {
+    .proj__body { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
+    .proj__side { order: 2; position: sticky; top: 96px; }
+  }
+
+  .proj__next { padding-bottom: var(--section-pad); }
+  .nextcard { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-6); text-decoration: none; background: var(--accent); }
+  .nextcard span { font-size: 0.8125rem; }
+  .nextcard strong { font-size: var(--step-3); font-weight: 800; font-stretch: 108%; letter-spacing: -0.02em; }
+  .nextcard:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+</style>

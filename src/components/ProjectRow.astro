@@ -1,0 +1,77 @@
+---
+import Shot from './Shot.astro';
+import { shotsFor, groupsFor, pitchFor, skills, type Work } from '../lib/data';
+interface Props { work: Work; coverIndex?: number }
+const { work, coverIndex = 0 } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const cover = shotsFor(work.name)[coverIndex] ?? shotsFor(work.name)[0];
+const pitch = pitchFor(work.name);
+const used = new Set(work.skills);
+const rarity = (n: string) => skills.find((s) => s.name === n)?.projectCount ?? 99;
+const tags = (pitch?.stack?.filter((t) => used.has(t)) ?? [...work.skills].sort((a, b) => rarity(a) - rarity(b))).slice(0, 5);
+const numbers = pitch?.results.length ? pitch.results.slice(0, 1) : [];
+---
+<article class="row" data-groups={groupsFor(work).join(' ')} aria-labelledby={`t-${work.slug}`}>
+  <div class="row__text">
+    <h3 id={`t-${work.slug}`}><a href={`${base}/projects/${work.slug}/`}>{work.title}</a></h3>
+    <div class="row__badges">
+      {work.status === 'in-progress' && <span class="badge badge--warn">In progress</span>}
+      {work.localOnly && <span class="badge badge--plain">Source code unpublished</span>}
+    </div>
+    <p class="row__tldr">{pitch?.hook ?? work.tldr}</p>
+    {numbers.length > 0 && (
+      <dl class="row__nums">
+        {numbers.map((n) => <div><dt class="visually-hidden">{n.label}</dt><dd><strong>{n.value}</strong><span>{n.label}</span></dd></div>)}
+      </dl>
+    )}
+    <ul class="row__tags" aria-label="Tools">
+      {tags.map((t) => <li class="chip chip--soft">{t}</li>)}
+    </ul>
+    <p class="row__links">
+      <a class="btn" href={`${base}/projects/${work.slug}/`}>Read the write-up <span class="dot" aria-hidden="true">→</span></a>
+      {work.url && <a class="btn" href={work.url}>View code <span aria-hidden="true">↗</span><span class="visually-hidden"> for {work.title} on GitHub</span></a>}
+    </p>
+  </div>
+  <a class="row__media" href={`${base}/projects/${work.slug}/`} tabindex="-1" aria-hidden="true">
+    {cover
+      ? <Shot shot={cover} alt="" caption label={`~/${work.name}`} />
+      : <div class="row__placeholder card mono"><span>~/{work.name}</span><span>$ {work.languages.slice(0, 3).join(' + ') || 'code'}</span></div>}
+  </a>
+</article>
+
+<style>
+  .row { display: grid; gap: var(--s-6); align-items: center; padding-block: var(--s-8); border-top: 2px dashed rgba(17, 18, 16, 0.2); }
+  .row:first-of-type { border-top: 0; padding-top: 0; }
+  .row__meta { font-size: 0.8125rem; color: var(--muted); margin-bottom: var(--s-3); }
+  h3 { font-size: var(--step-3); font-weight: 800; font-stretch: 108%; letter-spacing: -0.03em; margin-bottom: var(--s-4); }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent-deep); }
+  .row__badges { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-4); }
+  .row__tldr { font-size: var(--step-1); line-height: 1.45; max-width: 46ch; }
+  .row__nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-3); margin: 0 0 var(--s-4); max-width: 520px; }
+  .row__nums div { background: var(--surface); border: var(--border); border-radius: 10px; padding: 10px 14px; box-shadow: var(--shadow-sm); }
+  .row__nums dd { margin: 0; display: grid; gap: 2px; }
+  .row__nums strong { font: 800 1.5rem/1.1 var(--sans); font-stretch: 105%; letter-spacing: -0.02em; }
+  .row__nums span { font-size: 0.8125rem; color: var(--muted); line-height: 1.3; }
+  .row__tags { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: 0 0 var(--s-5); }
+  .row__links { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0; }
+  .row__media { display: block; transition: transform 200ms var(--ease); }
+  .row__media:hover { transform: translate(-2px, -2px) rotate(-0.4deg); }
+  .row__placeholder { display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; aspect-ratio: 16 / 10; padding: var(--s-5); background: var(--term); color: var(--term-text); font-size: 0.9rem; }
+  @media (min-width: 960px) {
+    .row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s-8); }
+    .row:nth-of-type(even) .row__text { order: 2; }
+  }
+  .row[hidden] { display: none; }
+  .row__media { perspective: 1200px; }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .row__media > :global(.shot) { transform-origin: 50% 100%; animation: settle linear both; }
+      .row .row__media > :global(.shot) { animation-timeline: view(); animation-range: entry 0% cover 40%; }
+      @keyframes settle { from { transform: rotateX(28deg) translateY(60px) scale(0.92); } to { transform: none; } }
+      .row__text { animation: rise linear both; }
+      .row > .row__text { animation-timeline: view(); animation-range: entry 0% cover 30%; }
+      @keyframes rise { from { transform: translateY(40px); } to { transform: none; } }
+    }
+  }
+</style>

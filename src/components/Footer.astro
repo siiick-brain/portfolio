@@ -1,0 +1,18 @@
+---
+import { site } from '../lib/data';
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="wrap foot__row">
+    <p>{site.name}, {site.location}</p>
+    <p><a href="#main">Back to top ↑</a></p>
+  </div>
+  <p class="visually-hidden">© {year} {site.name}</p>
+</footer>
+
+<style>
+  .foot { border-top: var(--border); background: var(--bg); }
+  .foot__row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); justify-content: space-between; align-items: center; padding-block: var(--s-6); font-size: var(--step--1); color: var(--muted); }
+  .foot__row p { margin: 0; }
+  .foot .mono { font-size: 0.75rem; }
+</style>

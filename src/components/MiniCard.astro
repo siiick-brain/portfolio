@@ -1,0 +1,33 @@
+---
+import { groupsFor, pitchFor, skills, type Work } from '../lib/data';
+interface Props { work: Work }
+const { work } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const pitch = pitchFor(work.name);
+const used = new Set(work.skills);
+const rarity = (n: string) => skills.find((s) => s.name === n)?.projectCount ?? 99;
+const tags = (pitch?.stack?.filter((t) => used.has(t)) ?? (work.skills.length ? [...work.skills].sort((a, b) => rarity(a) - rarity(b)) : work.languages)).slice(0, 3);
+---
+<article class="mini card" data-groups={groupsFor(work).join(' ')} aria-labelledby={`m-${work.slug}`}>
+  <p class="mini__path mono" aria-hidden="true">~/{work.name}</p>
+  <h3 id={`m-${work.slug}`}><a href={`${base}/projects/${work.slug}/`}>{work.title}</a></h3>
+  <p class="mini__tldr">{pitch?.hook ?? work.tldr}</p>
+  <p class="mini__foot">
+    {work.status === 'learning' && <span class="badge badge--plain">Learning project</span>}
+    {work.status === 'in-progress' && <span class="badge badge--warn">In progress</span>}
+    {work.localOnly && <span class="badge badge--plain">Source code unpublished</span>}
+    {tags.map((t) => <span class="chip chip--soft">{t}</span>)}
+  </p>
+</article>
+
+<style>
+  .mini { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .mini__path { margin: 0; padding: 10px 16px; background: var(--term); color: var(--accent); font-size: 0.75rem; border-bottom: var(--border); }
+  h3 { font-size: var(--step-1); margin: var(--s-4) var(--s-4) var(--s-2); }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ' →'; color: var(--accent-deep); }
+  h3 a:hover { text-decoration: underline; }
+  .mini__tldr { margin: 0 var(--s-4) var(--s-4); color: var(--muted); font-size: 0.9375rem; flex: 1; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mini__foot { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0 var(--s-4) var(--s-4); }
+  .mini[hidden] { display: none; }
+</style>
