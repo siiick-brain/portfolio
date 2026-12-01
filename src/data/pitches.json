@@ -461,32 +461,6 @@
     ],
     "opening": "The server checks for out-of-range movement, replayed input, excessive speed, teleports and aim snaps. The latest full run passed 125 of 125 C++ tests at 91.5% line coverage."
   },
-  "retail-sales-data-warehouse": {
-    "source": "README: intro, What it covers, What I'd add next",
-    "hook": "A star schema for answering questions about retail sales with SQL.",
-    "problem": "Raw transactional data is hard to analyse. A warehouse reshapes it so questions like revenue by month or top products take one query.",
-    "built": [
-      "An ETL pipeline: extract from CSV, transform in Python, load into SQL",
-      "One fact table and four dimension tables (date, product, customer, store)",
-      "Analytical SQL for revenue by month, top products, store performance and customer segments"
-    ],
-    "proves": [
-      "Design a star schema",
-      "Write ETL in Python",
-      "Write analytical SQL"
-    ],
-    "results": [],
-    "limits": "Runs locally on SQLite. The schema is plain ANSI SQL so it would load into Snowflake unchanged.",
-    "roles": [
-      "Data Engineering"
-    ],
-    "ask": [
-      {
-        "q": "Would this work in a cloud warehouse?",
-        "a": "The schema is plain ANSI SQL, so it loads into Snowflake unchanged, and the ETL script documents how the local load would be swapped for COPY INTO or an Azure Data Factory pipeline."
-      }
-    ]
-  },
   "sales-kpi-reporting-automation": {
     "source": "README: intro, What it does, What I'd add next",
     "hook": "Turns warehouse data into a formatted Excel report with charts.",
@@ -524,31 +498,6 @@
     "roles": [
       "Cloud Engineering",
       "SOC Analysis"
-    ]
-  },
-  "failed-login-counter": {
-    "source": "README: intro, What it counts, Privacy",
-    "hook": "A command-line tool that counts failed SSH logins by source IP address.",
-    "problem": "Brute-force login attempts show up in auth logs as many failed passwords from the same address.",
-    "built": [
-      "Counts lines containing 'Failed password' by source IPv4 address",
-      "Sorts results by count and handles lines without a valid address",
-      "Includes a sample log so real logs never need to be shared"
-    ],
-    "proves": [
-      "Parse and analyse security logs",
-      "Write small, tested Python tools"
-    ],
-    "results": [],
-    "limits": "A learning project. It reads a log file; it does not monitor in real time or block anything.",
-    "roles": [
-      "SOC Analysis"
-    ],
-    "ask": [
-      {
-        "q": "What about privacy with real logs?",
-        "a": "Real authentication logs contain usernames and IP addresses, so the project ships a sample log and the README says to keep real logs private."
-      }
     ]
   }
 }

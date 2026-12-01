@@ -38,17 +38,10 @@
   },
   "sales-kpi-reporting-automation": {
     "title": "Sales KPI Reporting Automation",
-    "summary": "Turns SQL results from the Retail Sales Data Warehouse into a formatted Excel report that a non-technical stakeholder can understand in a few seconds."
+    "summary": "Turns SQL results from a SQLite sales warehouse into a formatted Excel report that a non-technical stakeholder can understand in a few seconds."
   },
   "it-ops-automation-toolkit": {
     "title": "IT Ops Automation Toolkit",
     "summary": "Three Python scripts that automate checks I used to do by hand in customer support: is a system reachable, why is access or a service failing, and what do the records say went wrong."
-  },
-  "retail-sales-data-warehouse": {
-    "title": "Retail Sales Data Warehouse",
-    "summary": "Synthetic retail sales data extracted, reshaped into a star schema and loaded into a local warehouse that can answer business questions. Built to learn the full path from raw source to query."
-  },
-  "failed-login-counter": {
-    "title": "Failed Login Counter"
   }
 }

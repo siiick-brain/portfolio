@@ -63,14 +63,6 @@
     "order": 8,
     "decidedAt": "2026-11-27"
   },
-  "retail-sales-data-warehouse": {
-    "included": true,
-    "status": "complete",
-    "source": "personal",
-    "featured": false,
-    "order": 9,
-    "decidedAt": "2026-11-27"
-  },
   "sales-kpi-reporting-automation": {
     "included": true,
     "status": "complete",
@@ -85,14 +77,6 @@
     "source": "personal",
     "featured": false,
     "order": 11,
-    "decidedAt": "2026-11-27"
-  },
-  "failed-login-counter": {
-    "included": true,
-    "status": "learning",
-    "source": "personal",
-    "featured": false,
-    "order": 12,
     "decidedAt": "2026-11-27"
   },
   "Kiln-Infrastructure-Factory": {
