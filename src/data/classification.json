@@ -44,18 +44,6 @@
     "tags": [],
     "confidence": 0.5
   },
-  "failed-login-counter": {
-    "primary": "security",
-    "tags": [],
-    "confidence": 0.15
-  },
-  "retail-sales-data-warehouse": {
-    "primary": "data",
-    "tags": [
-      "cloud"
-    ],
-    "confidence": 0.48
-  },
   "sales-kpi-reporting-automation": {
     "primary": "data",
     "tags": [
