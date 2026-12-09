@@ -189,19 +189,6 @@
       "license": "MIT"
     },
     {
-      "name": "Calculator",
-      "description": "",
-      "language": "Python",
-      "topics": [],
-      "html_url": "https://github.com/siiick-brain/Calculator",
-      "homepage": null,
-      "default_branch": "main",
-      "created_at": "2026-10-18T23:44:25Z",
-      "pushed_at": "2026-10-18T23:47:32Z",
-      "stargazers_count": 0,
-      "license": "MIT"
-    },
-    {
       "name": "sales-kpi-reporting-automation",
       "description": "",
       "language": "Python",
