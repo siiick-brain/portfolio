@@ -460,44 +460,5 @@
       "OpenSSL"
     ],
     "opening": "The server checks for out-of-range movement, replayed input, excessive speed, teleports and aim snaps. The latest full run passed 125 of 125 C++ tests at 91.5% line coverage."
-  },
-  "sales-kpi-reporting-automation": {
-    "source": "README: intro, What it does, What I'd add next",
-    "hook": "Turns warehouse data into a formatted Excel report with charts.",
-    "problem": "Data in a warehouse only helps if someone who isn't technical can use it.",
-    "built": [
-      "Queries the warehouse directly, no manual copy and paste",
-      "Calculates revenue, order count, average order value and active customers",
-      "Builds a formatted workbook with bar charts for monthly revenue and top products"
-    ],
-    "proves": [
-      "Automate reporting with Python",
-      "Present data for business users"
-    ],
-    "results": [],
-    "limits": "A static export for now. Next would be period-over-period comparisons and a scheduled daily run.",
-    "roles": [
-      "Data Engineering"
-    ]
-  },
-  "it-ops-automation-toolkit": {
-    "source": "README: Scripts, Why I built these three, What I'd add next",
-    "hook": "Three Python scripts for checking reachability, service health and logs.",
-    "problem": "Support work repeats the same checks every day. Scripts make them faster and consistent.",
-    "built": [
-      "network_monitor.py: checks whether hosts are reachable",
-      "api_health_check.py: checks service health",
-      "log_parser.py: groups errors from log files"
-    ],
-    "proves": [
-      "Automate operational checks with Python",
-      "Turn real support experience into tooling"
-    ],
-    "results": [],
-    "limits": "Scripts run on demand. Next would be scheduling them with alerts and combining them into one CLI.",
-    "roles": [
-      "Cloud Engineering",
-      "SOC Analysis"
-    ]
   }
 }

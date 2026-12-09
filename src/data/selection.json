@@ -63,22 +63,6 @@
     "order": 8,
     "decidedAt": "2026-11-27"
   },
-  "sales-kpi-reporting-automation": {
-    "included": true,
-    "status": "complete",
-    "source": "personal",
-    "featured": false,
-    "order": 10,
-    "decidedAt": "2026-11-27"
-  },
-  "it-ops-automation-toolkit": {
-    "included": true,
-    "status": "complete",
-    "source": "personal",
-    "featured": false,
-    "order": 11,
-    "decidedAt": "2026-11-27"
-  },
   "Kiln-Infrastructure-Factory": {
     "included": false,
     "decidedAt": "2026-11-27"
