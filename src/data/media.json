@@ -115,6 +115,14 @@
   ],
   "AegisGuard": [
     {
+      "src": "docs/images/gameplay.gif",
+      "caption": "Godot client HUD during a three-bot match"
+    },
+    {
+      "src": "docs/images/detection-rates.svg",
+      "caption": "Detection rate per cheat and preset from the lab evaluation"
+    },
+    {
       "src": "benchmarks/results/spatial-query-percentiles.svg",
       "caption": "Spatial query latency percentiles from the benchmarks"
     }

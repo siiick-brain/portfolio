@@ -27,7 +27,7 @@
     "demo": null
   },
   "results": [
-    "not measured yet"
+    "CI on main: all 41 security contract tests pass. Lint, strict type checks, the secret scan and the dependency audit pass. Tests run with an 85% line coverage floor."
   ],
   "decisions": [
     "needs input"

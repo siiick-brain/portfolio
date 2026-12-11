@@ -413,38 +413,47 @@
     "opening": "In the slow-response test on a local k3d cluster, tuning cut failed requests from 30.8% to 11.6%. Rolling back a bad release with git revert took 7 seconds to get healthy again."
   },
   "AegisGuard": {
-    "source": "README: intro, What it detects, Security controls and limits, Roadmap",
-    "hook": "A C++ game server that validates movement and combat on the server.",
-    "problem": "Online games trust the server, not the client. The server has to validate every input and reject impossible movement or replayed traffic.",
+    "source": "README: intro, What it detects, Scenario output, Evaluation, Security controls and limits, Testing",
+    "hook": "A C++ game server that owns movement and combat and flags cheating from the server side.",
+    "problem": "Online games cannot trust the client. The server has to validate every input itself. It also has to spot speed hacks, aimbots and replayed traffic without kicking honest players.",
     "built": [
-      "An authoritative server simulation for movement, health and hit results",
-      "Checks for out-of-range movement, replayed input, excessive speed, teleports and aim snaps",
-      "TLS 1.3, bounded protocol frames, expiring session credentials and rate limits",
-      "Deterministic tests and a spatial query benchmark"
+      "An authoritative fixed-tick server simulation for movement, health and hit results",
+      "Detection for speed, teleports, aim snaps, inhuman aim precision, trigger timing, clock tampering, replayed input and floods",
+      "A response ladder from observe to review, throttle and disconnect, where one weak signal can never reach disconnect",
+      "TLS 1.3 with bounded frames, expiring session credentials, rate limits and a hash-chained evidence log",
+      "A Godot client plus a bot simulator used to evaluate the detectors against written predictions"
     ],
     "proves": [
       "Write modern C++ with security in mind",
-      "Design and validate a network protocol",
-      "Think about abuse cases and rate limiting"
+      "Design detection that weighs false positives as seriously as misses",
+      "Measure results honestly, including the cases it gets wrong"
     ],
     "results": [
       {
-        "value": "125/125",
-        "label": "C++ tests passed in the latest full run"
+        "value": "205/205",
+        "label": "CTest entries passed, 91.7% line coverage"
       },
       {
-        "value": "91.5%",
-        "label": "line coverage (target 90%)"
+        "value": "0 of 208",
+        "label": "legitimate lab runs restricted or kicked"
+      },
+      {
+        "value": "2.85 ms",
+        "label": "tick p99 at 16 clients against a 16.6 ms tick"
       }
     ],
-    "limits": "In progress. The detector only observes, it has not been calibrated on real gameplay, and the service is not meant for public traffic yet.",
+    "limits": "In progress. All results come from a simulator on one machine, not real players. Subtle aim snaps are missed. Only 3 of 10 subtle triggerbots are caught within a 60 s fight. There is no production credential issuance or certificate rotation yet, so it is not for public traffic.",
     "roles": [
       "Security"
     ],
     "ask": [
       {
         "q": "Does a detection signal mean a player is cheating?",
-        "a": "No. The detector records protocol violations, not intent. It only observes and does not ban anyone, and no real-player false positive rate has been measured."
+        "a": "No. A signal records a protocol or movement anomaly, not intent. Disconnect needs repeated observations of one signal plus at least two of another inside the window."
+      },
+      {
+        "q": "How do you know it does not punish honest players?",
+        "a": "In the lab evaluation none of 208 legitimate runs was restricted or kicked. Those are simulator runs on one machine. No real-player false positive rate has been measured."
       },
       {
         "q": "Who decides where a player is?",
@@ -452,14 +461,15 @@
       }
     ],
     "stack": [
-      "C++",
+      "C++20",
       "CMake",
+      "OpenSSL (TLS 1.3)",
       "GoogleTest",
-      "Sanitizers (ASan/UBSan)",
-      "Fuzzing",
-      "OpenSSL"
+      "Sanitizers (UBSan)",
+      "Godot",
+      "Python"
     ],
-    "opening": "The server checks for out-of-range movement, replayed input, excessive speed, teleports and aim snaps. The latest full run passed 125 of 125 C++ tests at 91.5% line coverage."
+    "opening": "The server owns movement and combat. Each detector feeds a graded response ladder, so one noisy signal never kicks a player."
   },
   "secure-ai-gateway": {
     "source": "README, SECURITY.md, docs/architecture.md, docs/contracts, CI",
@@ -497,11 +507,11 @@
       },
       {
         "q": "Can a document trick the model into leaking something?",
-        "a": "Retrieved text goes into the prompt as marked-off data, a trained classifier scores it for injection, and the model has no tools to call. Every citation in the answer is checked against the records the user was actually given."
+        "a": "Retrieved text goes into the prompt as marked-off data. A trained classifier scores it for injection. The model has no tools to call. Every citation in the answer is checked against the records the user was actually given."
       },
       {
         "q": "Is any real patient data involved?",
-        "a": "No. Every record is generated from a fixed seed, and patients appear only as codes."
+        "a": "No. Every record is generated from a fixed seed. Patients appear only as codes."
       }
     ],
     "stack": [
@@ -514,6 +524,6 @@
       "Docker Compose",
       "GitHub Actions"
     ],
-    "opening": "Every security rule the gateway promises has an acceptance test, and CI fails if one is missing, skipped or failing. All 41 pass."
+    "opening": "Every security rule the gateway promises has an acceptance test. CI fails if one is missing, skipped or failing."
   }
 }
