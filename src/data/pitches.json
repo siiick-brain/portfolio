@@ -460,5 +460,60 @@
       "OpenSSL"
     ],
     "opening": "The server checks for out-of-range movement, replayed input, excessive speed, teleports and aim snaps. The latest full run passed 125 of 125 C++ tests at 91.5% line coverage."
+  },
+  "secure-ai-gateway": {
+    "source": "README, SECURITY.md, docs/architecture.md, docs/contracts, CI",
+    "hook": "A question answering gateway over patient records that only answers from records you are allowed to read.",
+    "problem": "A RAG system that puts every record in one index can leak a record to the wrong person through the nearest match, a prompt injection or a permission change that lands mid-request. In a healthcare setting that is a breach.",
+    "built": [
+      "Access checks inside the retrieval SQL, so the vector search never sees a record the user may not read",
+      "Permission rechecks before the model call and before the answer is released, so a revoke mid-request withholds the answer",
+      "A signed, hash-chained audit log per tenant that never stores prompt or record text",
+      "Envelope encryption with keys held in SoftHSM, key rotation that survives a crash, Keycloak login and SCIM provisioning"
+    ],
+    "proves": [
+      "Design access control for an AI system, not just the API in front of it",
+      "Write security requirements as tests that CI enforces",
+      "Handle keys, audit trails and failure modes the way a regulated system needs"
+    ],
+    "results": [
+      {
+        "value": "41/41",
+        "label": "security contract tests passing in CI"
+      },
+      {
+        "value": "85%",
+        "label": "minimum line coverage CI enforces"
+      }
+    ],
+    "limits": "All data is synthetic and it runs locally with Docker Compose. Tests and CI use a deterministic fake model; a local Ollama model is optional. It has not been deployed or load tested outside the included benchmark.",
+    "roles": [
+      "Security"
+    ],
+    "ask": [
+      {
+        "q": "What happens if someone loses access while their question is being answered?",
+        "a": "The gateway checks their grants again right before the model call and again before the answer goes out. If the grant is gone, the answer is withheld and the audit log records why."
+      },
+      {
+        "q": "Can a document trick the model into leaking something?",
+        "a": "Retrieved text goes into the prompt as marked-off data, a trained classifier scores it for injection, and the model has no tools to call. Every citation in the answer is checked against the records the user was actually given."
+      },
+      {
+        "q": "Is any real patient data involved?",
+        "a": "No. Every record is generated from a fixed seed, and patients appear only as codes."
+      }
+    ],
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL + pgvector",
+      "LangGraph",
+      "Keycloak",
+      "SoftHSM (PKCS#11)",
+      "Docker Compose",
+      "GitHub Actions"
+    ],
+    "opening": "Every security rule the gateway promises has an acceptance test, and CI fails if one is missing, skipped or failing. All 41 pass."
   }
 }

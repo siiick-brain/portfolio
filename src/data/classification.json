@@ -1,4 +1,21 @@
 {
+  "secure-ai-gateway": {
+    "primary": "security",
+    "tags": [],
+    "confidence": 0.2
+  },
+  "AegisGuard": {
+    "primary": "security",
+    "tags": [
+      "game-dev"
+    ],
+    "confidence": 0.4
+  },
+  "Bastion-Pipeline": {
+    "primary": "devsecops",
+    "tags": [],
+    "confidence": 1
+  },
   "kiln-infra-factory": {
     "primary": "cloud",
     "tags": [],
@@ -6,11 +23,6 @@
   },
   "Vigil-SOC-Lab": {
     "primary": "security",
-    "tags": [],
-    "confidence": 1
-  },
-  "Bastion-Pipeline": {
-    "primary": "devsecops",
     "tags": [],
     "confidence": 1
   },
@@ -38,10 +50,5 @@
     "primary": "devsecops",
     "tags": [],
     "confidence": 0.88
-  },
-  "AegisGuard": {
-    "primary": "security",
-    "tags": [],
-    "confidence": 0.5
   }
 }

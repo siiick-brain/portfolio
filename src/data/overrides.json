@@ -35,5 +35,8 @@
   },
   "AegisGuard": {
     "title": "AegisGuard"
+  },
+  "secure-ai-gateway": {
+    "title": "Secure AI Gateway"
   }
 }

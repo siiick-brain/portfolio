@@ -1,0 +1,175 @@
+{
+  "name": "secure-ai-gateway",
+  "pushed_at": "2026-12-11T05:12:51Z",
+  "source": "readme-template",
+  "tldr": "A retrieval-augmented question answering gateway for a healthcare-style setting.",
+  "purpose": "A retrieval-augmented question answering gateway for a healthcare-style setting. Users sign in through Keycloak and ask questions about patient records. The gateway answers only from records the caller is authorized to read, and it keeps that promise when permissions change mid-request, when a dependency fails and when two workers act on the same data at once.",
+  "audience": "needs input",
+  "role": "solo",
+  "stack": [
+    {
+      "name": "Python",
+      "why": "needs input"
+    }
+  ],
+  "architecture": [
+    "needs input"
+  ],
+  "mermaid": null,
+  "features": [
+    "needs input"
+  ],
+  "howToRun": {
+    "code": [
+      "python scripts/dev_secrets.py        # random local secrets into secrets/, ignored by Git\ndocker compose --profile test build tests\ndocker compose up --wait             # PostgreSQL with pgvector, Keycloak\ndocker compose --profile test run --rm --entrypoint alembic tests upgrade head\ndocker compose --profile test run --rm --entrypoint python tests scripts/demo.py",
+      "docker compose --profile test run --rm tests -m \"not contract\"\ndocker compose --profile test run --rm --entrypoint python tests scripts/contract_gate.py"
+    ],
+    "demo": null
+  },
+  "results": [
+    "not measured yet"
+  ],
+  "decisions": [
+    "needs input"
+  ],
+  "security": [
+    "The repository has a SECURITY.md with a reporting policy."
+  ],
+  "testing": [
+    "68 test files in the repository, for example tests/agent/fakes.py and tests/agent/test_graph_routing.py.",
+    "CI workflows: ci.yml, security-db-update.yml.",
+    "Last CI run (ci): success."
+  ],
+  "lessons": [
+    "needs input"
+  ],
+  "nextSteps": [
+    "The security contracts are defined in docs/contracts/ and each one has an acceptance test listed in docs/contract-tests.md."
+  ],
+  "interview": [
+    {
+      "q": "Why did you design it this way?",
+      "a": "needs input"
+    },
+    {
+      "q": "What happens when a part of it fails?",
+      "a": "needs input"
+    },
+    {
+      "q": "How would this scale to ten times the load or data?",
+      "a": "needs input"
+    },
+    {
+      "q": "What are the security considerations?",
+      "a": "The repository has a SECURITY.md with a reporting policy."
+    },
+    {
+      "q": "How do you know it works?",
+      "a": "68 test files in the repository, for example tests/agent/fakes.py and tests/agent/test_graph_routing.py. CI workflows: ci.yml, security-db-update.yml."
+    },
+    {
+      "q": "What would you change if you started again?",
+      "a": "needs input"
+    },
+    {
+      "q": "Why Python and not an alternative?",
+      "a": "needs input"
+    },
+    {
+      "q": "Tell me about a bug you had to debug here.",
+      "a": "needs input"
+    }
+  ],
+  "evidence": {
+    "readme": "https://github.com/siiick-brain/secure-ai-gateway/blob/main/README.md",
+    "tests": [
+      "https://github.com/siiick-brain/secure-ai-gateway/blob/main/tests/agent/fakes.py",
+      "https://github.com/siiick-brain/secure-ai-gateway/blob/main/tests/agent/test_graph_routing.py",
+      "https://github.com/siiick-brain/secure-ai-gateway/blob/main/tests/agent/test_ollama_model.py"
+    ],
+    "workflows": [
+      "https://github.com/siiick-brain/secure-ai-gateway/blob/main/.github/workflows/ci.yml",
+      "https://github.com/siiick-brain/secure-ai-gateway/blob/main/.github/workflows/security-db-update.yml"
+    ],
+    "ci": "https://github.com/siiick-brain/secure-ai-gateway/actions/runs/48718970979",
+    "security": "https://github.com/siiick-brain/secure-ai-gateway/blob/main/SECURITY.md"
+  },
+  "checks": {
+    "score": 72,
+    "label": "readme score",
+    "items": [
+      {
+        "id": "purpose",
+        "label": "Clear purpose in the first README paragraph",
+        "pass": true,
+        "weight": 12
+      },
+      {
+        "id": "setup",
+        "label": "Setup instructions",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "demo",
+        "label": "Screenshots or demo",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "diagram",
+        "label": "Architecture diagram",
+        "pass": false,
+        "weight": 8
+      },
+      {
+        "id": "tests",
+        "label": "Tests",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "ci",
+        "label": "CI/CD with a passing last run",
+        "pass": true,
+        "weight": 10
+      },
+      {
+        "id": "packaging",
+        "label": "Docker or IaC",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "security",
+        "label": "Security notes",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "license",
+        "label": "License",
+        "pass": false,
+        "weight": 4
+      },
+      {
+        "id": "releases",
+        "label": "Releases or tags",
+        "pass": true,
+        "weight": 6
+      },
+      {
+        "id": "commits",
+        "label": "Recent, steady commits with clear messages",
+        "pass": true,
+        "weight": 8
+      },
+      {
+        "id": "results",
+        "label": "Measured results",
+        "pass": false,
+        "weight": 8
+      }
+    ]
+  }
+}

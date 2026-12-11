@@ -1,7 +1,7 @@
 {
   "version": 2,
   "name": "Bastion-Pipeline",
-  "pushed_at": "2026-11-26T06:46:30Z",
+  "pushed_at": "2026-12-10T06:47:15Z",
   "topics": [
     "argocd",
     "cosign",
@@ -478,11 +478,11 @@
   },
   "apiAvailable": true,
   "ci": {
-    "workflow": "scheduled-scans",
+    "workflow": "ci",
     "status": "completed",
     "conclusion": "failure",
-    "at": "2026-11-30T13:37:50Z",
-    "url": "https://github.com/siiick-brain/Bastion-Pipeline/actions/runs/46429793669"
+    "at": "2026-12-10T06:48:44Z",
+    "url": "https://github.com/siiick-brain/Bastion-Pipeline/actions/runs/48490200176"
   },
   "releases": [
     {
@@ -501,7 +501,7 @@
     "v0.2.0"
   ],
   "issues": [],
-  "pulls": 38,
+  "pulls": 44,
   "milestones": [],
   "contributors": [
     "siiick-brain"

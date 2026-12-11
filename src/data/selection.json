@@ -74,5 +74,13 @@
   "portfolio": {
     "included": false,
     "decidedAt": "2026-11-30"
+  },
+  "secure-ai-gateway": {
+    "included": true,
+    "status": "complete",
+    "source": "personal",
+    "featured": true,
+    "order": 9,
+    "decidedAt": "2026-12-11"
   }
 }

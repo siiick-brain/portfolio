@@ -1,6 +1,6 @@
 {
   "name": "AegisGuard",
-  "pushed_at": "2026-10-27T00:42:29Z",
+  "pushed_at": "2026-12-10T19:20:57Z",
   "source": "readme-template",
   "tldr": "AegisGuard is a C++20 server-side game simulation and protocol validator for authoritative movement and combat.",
   "purpose": "AegisGuard is a C++20 server-side game simulation and protocol validator for authoritative movement and combat.",
@@ -8,15 +8,15 @@
   "role": "solo",
   "stack": [
     {
+      "name": "GDScript",
+      "why": "needs input"
+    },
+    {
       "name": "C++",
       "why": "needs input"
     },
     {
       "name": "Python",
-      "why": "needs input"
-    },
-    {
-      "name": "PowerShell",
       "why": "needs input"
     }
   ],
@@ -41,7 +41,7 @@
     "needs input"
   ],
   "security": [
-    "The service has no production credential issuance, certificate rotation, player provisioning or state replication. The detector is observe-only and has not been calibrated on real gameplay. Do not expose the current service to public traffic.",
+    "There is no production credential issuance or certificate rotation. Thresholds have not been calibrated on real gameplay. Do not expose the service to public traffic. A ZAP baseline of the admin endpoint reported 0 FAIL after two fixes, recorded in docs/security/zap-baseline.md.",
     "The game listener uses TLS 1.3 and bounded protocol frames.",
     "Sessions use server-issued 256-bit credentials with expiry and revocation.",
     "Sequence checks and per-connection plus shared per-IP rate limits reject replayed or excessive input.",
@@ -49,22 +49,20 @@
     "The repository has a SECURITY.md with a reporting policy."
   ],
   "testing": [
-    "43 test files in the repository, for example tests/CMakeLists.txt and tests/fuzz/config_fuzz.cpp.",
-    "CI workflows: ci.yml, codeql.yml, scorecard.yml.",
-    "Last CI run (OpenSSF Scorecard): success.",
-    "The latest recorded complete local CTest run passed 125 of 125 tests. Python discovery passed 28 tests and two subtests. A fresh coverage build passed the same 125 CTest tests and measured 91.5% line coverage, 81.0% branch coverage and 97.5% function coverage for the defined core-source scope. The required line and branch thresholds are 90% and 80%."
+    "64 test files in the repository, for example client/tests/test_client.gd and client/tests/test_client.gd.uid.",
+    "CI workflows: assurance.yml, ci.yml, codeql.yml, release.yml, scorecard.yml.",
+    "Last CI run (Assurance): success.",
+    "On 2026-12-01 CTest passed 205 of 205 entries, including the Python suite of 33 tests. The simulator and evaluator suite passed 18 tests. The Godot client passed 5 GUT tests with 74 asserts plus the keyword, structure and export checks in scripts/test-client.ps1. Coverage of the core sources was 91.7 percent of lines and 80.3 percent of branches against a 90 and 80 percent gate. A GCC build with the undefined behaviour sanitizer in trap mode also passed all 205 entries. AddressSanitizer and libFuzzer need Clang and were not run locally."
   ],
   "lessons": [
     "needs input"
   ],
   "nextSteps": [
-    "Integrate with a specific game's server loop, player lifecycle and replication path.",
-    "Match movement, combat, collision, respawn and match rules to the target game.",
-    "Add outbound state replication and client-facing acknowledgments through the selected game's existing network protocol.",
-    "Define production credential issuance and certificate provisioning plus rotation before any public deployment.",
-    "Evaluate detection thresholds against representative, consented gameplay data.",
-    "Verify load, soak, recovery, sanitizer, fuzzing and container security checks on supported release environments.",
-    "Define telemetry retention and deletion controls before collecting persistent player data."
+    "Detect subtle triggerbots faster. Each reaction sample needs a new target alignment, so detection takes 15 to 59 s and caught 3 of 10 subtle runs.",
+    "Integrate with a specific game's player lifecycle and production network.",
+    "Define production credential issuance plus certificate provisioning and rotation.",
+    "Evaluate thresholds on representative, consented gameplay data.",
+    "Define telemetry retention and deletion before collecting persistent player data."
   ],
   "interview": [
     {
@@ -81,18 +79,18 @@
     },
     {
       "q": "What are the security considerations?",
-      "a": "The service has no production credential issuance, certificate rotation, player provisioning or state replication. The detector is observe-only and has not been calibrated on real gameplay. Do not expose the current service to public traffic. The game listener uses TLS 1.3 and bounded protocol frames."
+      "a": "There is no production credential issuance or certificate rotation. Thresholds have not been calibrated on real gameplay. Do not expose the service to public traffic. A ZAP baseline of the admin endpoint reported 0 FAIL after two fixes, recorded in docs/security/zap-baseline.md. The game listener uses TLS 1.3 and bounded protocol frames."
     },
     {
       "q": "How do you know it works?",
-      "a": "43 test files in the repository, for example tests/CMakeLists.txt and tests/fuzz/config_fuzz.cpp. CI workflows: ci.yml, codeql.yml, scorecard.yml."
+      "a": "64 test files in the repository, for example client/tests/test_client.gd and client/tests/test_client.gd.uid. CI workflows: assurance.yml, ci.yml, codeql.yml, release.yml, scorecard.yml."
     },
     {
       "q": "What would you change if you started again?",
       "a": "needs input"
     },
     {
-      "q": "Why C++ and not an alternative?",
+      "q": "Why GDScript and not an alternative?",
       "a": "needs input"
     },
     {
@@ -103,16 +101,18 @@
   "evidence": {
     "readme": "https://github.com/siiick-brain/AegisGuard/blob/main/README.md",
     "tests": [
-      "https://github.com/siiick-brain/AegisGuard/blob/main/tests/CMakeLists.txt",
-      "https://github.com/siiick-brain/AegisGuard/blob/main/tests/fuzz/config_fuzz.cpp",
-      "https://github.com/siiick-brain/AegisGuard/blob/main/tests/fuzz/corpus/config/invalid-config"
+      "https://github.com/siiick-brain/AegisGuard/blob/main/client/tests/test_client.gd",
+      "https://github.com/siiick-brain/AegisGuard/blob/main/client/tests/test_client.gd.uid",
+      "https://github.com/siiick-brain/AegisGuard/blob/main/tests/CMakeLists.txt"
     ],
     "workflows": [
+      "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/assurance.yml",
       "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/ci.yml",
       "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/codeql.yml",
+      "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/release.yml",
       "https://github.com/siiick-brain/AegisGuard/blob/main/.github/workflows/scorecard.yml"
     ],
-    "ci": "https://github.com/siiick-brain/AegisGuard/actions/runs/46459130374",
+    "ci": "https://github.com/siiick-brain/AegisGuard/actions/runs/48627052657",
     "security": "https://github.com/siiick-brain/AegisGuard/blob/main/SECURITY.md"
   },
   "checks": {

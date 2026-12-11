@@ -1,6 +1,6 @@
 {
   "name": "Bastion-Pipeline",
-  "pushed_at": "2026-11-26T06:46:30Z",
+  "pushed_at": "2026-12-10T06:47:15Z",
   "source": "readme-template",
   "tldr": "Secure software delivery pipeline: hash-locked builds, hardened container, SBOMs, keyless signing, provenance verification, release gate, GitOps on kind and signed updates with PKCS#11.",
   "purpose": "A secure software delivery pipeline you can clone, run and break on purpose. The payload is small (a FastAPI notes service and a Windows package). The pipeline is the product: hash-locked builds, a hardened container, scanning gates, SBOMs, keyless signing, provenance verification, a release gate, GitOps deployment and signed updates.",
@@ -53,7 +53,7 @@
   "testing": [
     "21 test files in the repository, for example app/test_main.py and firmware-sim/tests/test_boot_sim.py.",
     "CI workflows: ci.yml, dast-demo.yml, oidc-demo.yml, release.yml, scheduled-scans.yml, security.yml, windows.yml, _build-test.yml.",
-    "Last CI run (scheduled-scans): failure."
+    "Last CI run (ci): failure."
   ],
   "lessons": [
     "No cloud account, no production cluster, no real HSM and no real secure boot. SoftHSM and the firmware simulator are labelled as software. See known limitations."
@@ -110,7 +110,7 @@
       "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/windows.yml",
       "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/.github/workflows/_build-test.yml"
     ],
-    "ci": "https://github.com/siiick-brain/Bastion-Pipeline/actions/runs/46429793669",
+    "ci": "https://github.com/siiick-brain/Bastion-Pipeline/actions/runs/48490200176",
     "security": "https://github.com/siiick-brain/Bastion-Pipeline/blob/main/SECURITY.md"
   },
   "checks": {
